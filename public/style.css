@@ -572,6 +572,9 @@ footer {
   border-radius: 12px;
   color: #ffffff;
   text-align: left;
+  line-height: 1.7;
+white-space: pre-wrap;
+overflow-wrap: break-word;
 }
 
 .ai-input {
