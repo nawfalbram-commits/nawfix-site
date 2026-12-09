@@ -534,3 +534,92 @@ footer {
     margin: 30px 15px;
   }
 }
+/* NAWFIX AI Assistant */
+.ai-assistant {
+  padding: 80px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #111827, #1e1b4b);
+  color: #ffffff;
+}
+
+.ai-assistant .section-heading {
+  margin-bottom: 35px;
+}
+
+.ai-assistant .section-heading h2 {
+  font-size: 2.2rem;
+  margin: 15px 0;
+}
+
+.ai-assistant .section-heading p {
+  color: #cbd5e1;
+}
+
+.ai-box {
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 25px;
+  background: #1f2937;
+  border: 1px solid #6366f1;
+  border-radius: 16px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+}
+
+.ai-message {
+  padding: 18px;
+  margin-bottom: 20px;
+  background: #374151;
+  border-radius: 12px;
+  color: #ffffff;
+  text-align: left;
+}
+
+.ai-input {
+  display: flex;
+  gap: 10px;
+}
+
+.ai-input input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #64748b;
+  border-radius: 8px;
+  background: #111827;
+  color: #ffffff;
+}
+
+.ai-input button {
+  padding: 14px 22px;
+  border: none;
+  border-radius: 8px;
+  background: #6366f1;
+  color: #ffffff;
+  font-weight: bold;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.ai-note {
+  margin-top: 15px;
+  color: #a5b4fc;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .ai-assistant {
+    padding: 55px 15px;
+  }
+
+  .ai-assistant .section-heading h2 {
+    font-size: 1.7rem;
+  }
+
+  .ai-box {
+    padding: 18px;
+  }
+
+  .ai-input {
+    flex-direction: column;
+  }
+}

@@ -144,3 +144,41 @@ function changeLanguage(lang) {
 
 // Default language
 changeLanguage("fr");
+// NAWFIX AI - temporary chat interface
+document.addEventListener("DOMContentLoaded", function () {
+  const input = document.querySelector(".ai-input input");
+  const sendButton = document.querySelector(".ai-input button");
+  const aiBox = document.querySelector(".ai-box");
+
+  if (!input || !sendButton || !aiBox) return;
+
+  sendButton.addEventListener("click", function () {
+    const question = input.value.trim();
+
+    if (!question) {
+      input.focus();
+      return;
+    }
+
+    const userMessage = document.createElement("div");
+    userMessage.className = "ai-message";
+    userMessage.textContent = question;
+    userMessage.style.background = "#4338ca";
+    userMessage.style.marginTop = "12px";
+    aiBox.insertBefore(userMessage, aiBox.querySelector(".ai-input"));
+
+    const reply = document.createElement("div");
+    reply.className = "ai-message";
+    reply.textContent =
+      "Thank you for your question! NAWFIX AI is being prepared. Real AI answers will be available soon.";
+    aiBox.insertBefore(reply, aiBox.querySelector(".ai-input"));
+
+    input.value = "";
+  });
+
+  input.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") {
+      sendButton.click();
+    }
+  });
+});
