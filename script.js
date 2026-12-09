@@ -144,41 +144,54 @@ function changeLanguage(lang) {
 
 // Default language
 changeLanguage("fr");
-// NAWFIX AI - temporary chat interface
+// NAWFIX AI - Chat connected to local backend
 document.addEventListener("DOMContentLoaded", function () {
-  const input = document.querySelector(".ai-input input");
-  const sendButton = document.querySelector(".ai-input button");
-  const aiBox = document.querySelector(".ai-box");
+    const input = document.querySelector(".ai-input input");
+    const sendButton = document.querySelector(".ai-input button");
+    const aiBox = document.querySelector(".ai-box");
 
-  if (!input || !sendButton || !aiBox) return;
+    if (!input || !sendButton || !aiBox) return;
 
-  sendButton.addEventListener("click", function () {
-    const question = input.value.trim();
+    async function sendQuestion() {
+        const question = input.value.trim();
+        if (!question) return;
 
-    if (!question) {
-      input.focus();
-      return;
+        const userMessage = document.createElement("div");
+        userMessage.className = "ai-message";
+        userMessage.textContent = question;
+        userMessage.style.background = "#4338ca";
+        userMessage.style.marginTop = "12px";
+        aiBox.insertBefore(userMessage, aiBox.querySelector(".ai-input"));
+
+        input.value = "";
+        sendButton.disabled = true;
+
+        const reply = document.createElement("div");
+        reply.className = "ai-message";
+        reply.textContent = "NAWFIX AI is thinking...";
+        aiBox.insertBefore(reply, aiBox.querySelector(".ai-input"));
+
+        try {
+            const response = await fetch("http://localhost:3000/api/chat", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ question })
+            });
+
+            if (!response.ok) throw new Error("Server error");
+
+            const data = await response.json();
+            reply.textContent = data.reply || "No reply received.";
+        } catch (error) {
+            reply.textContent = "Cannot connect to NAWFIX server. Please try again.";
+        } finally {
+            sendButton.disabled = false;
+        }
     }
 
-    const userMessage = document.createElement("div");
-    userMessage.className = "ai-message";
-    userMessage.textContent = question;
-    userMessage.style.background = "#4338ca";
-    userMessage.style.marginTop = "12px";
-    aiBox.insertBefore(userMessage, aiBox.querySelector(".ai-input"));
+    sendButton.addEventListener("click", sendQuestion);
 
-    const reply = document.createElement("div");
-    reply.className = "ai-message";
-    reply.textContent =
-      "Thank you for your question! NAWFIX AI is being prepared. Real AI answers will be available soon.";
-    aiBox.insertBefore(reply, aiBox.querySelector(".ai-input"));
-
-    input.value = "";
-  });
-
-  input.addEventListener("keydown", function (event) {
-    if (event.key === "Enter") {
-      sendButton.click();
-    }
-  });
+    input.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") sendQuestion();
+    });
 });
