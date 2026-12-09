@@ -54,11 +54,21 @@ app.post("/api/chat", async (req, res) => {
     });
 
     const response = await ai.models.generateContent({
-     model: "gemini-3.5-flash-lite",
-      contents: `You are NAWFIX AI, a helpful multilingual assistant. Reply in the same language as the user.
+  model: "gemini-3.5-flash-lite",
+  contents: question,
+  config: {
+    systemInstruction: `You are NAWFIX AI, the professional assistant of NAWFIX, a Moroccan Digital and AI agency.
 
-User question: ${question}`
-    });
+Reply in the user's language, including Moroccan Darija and Arabizi.
+Be friendly, professional and clear.
+Use short paragraphs and plain text.
+Do not use Markdown symbols or asterisks.
+Help customers understand NAWFIX.
+Never invent services, prices or promises.
+If information is missing, ask for clarification.
+Protect users' privacy and personal information.`
+  }
+});
 
     res.json({
       reply: response.text || "No response received."
