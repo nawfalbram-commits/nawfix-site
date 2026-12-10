@@ -151,7 +151,58 @@ document.addEventListener("DOMContentLoaded", function () {
     const aiBox = document.querySelector(".ai-box");
 
     if (!input || !sendButton || !aiBox) return;
+function saveChatMessage(role, text) {
+    try {
+        const history = JSON.parse(
+            localStorage.getItem("nawfix_chat") || "[]"
+        );
 
+        history.push({ role, text });
+
+        localStorage.setItem(
+            "nawfix_chat",
+            JSON.stringify(history)
+        );
+    } catch (error) {
+        console.warn("Chat history error", error);
+    }
+}try {
+    const history = JSON.parse(
+        localStorage.getItem("nawfix_chat") || "[]"
+    );
+
+    history.forEach(item => {
+        const message = document.createElement("div");
+        message.className = "ai-message";
+        message.textContent = item.text;
+
+        if (item.role === "user") {
+            message.style.background = "#4338ca";
+            message.style.marginTop = "12px";
+        }
+
+        aiBox.insertBefore(
+            message,
+            aiBox.querySelector(".ai-input")
+        );
+    });
+} catch (error) {
+    console.warn("History error", error);
+}const clearButton = document.createElement("button");
+clearButton.type = "button";
+clearButton.textContent = "Clear Chat 🗑️";
+clearButton.style.cssText = "background:#374151;color:white;padding:10px 15px;border:0;border-radius:8px;cursor:pointer;margin-bottom:15px;";
+
+aiBox.insertBefore(clearButton, aiBox.querySelector(".ai-input"));
+
+clearButton.addEventListener("click", function () {
+    if (sendButton.disabled) return;
+
+    if (confirm("Delete chat history?")) {
+        localStorage.removeItem("nawfix_chat");
+        location.reload();
+    }
+});
     async function sendQuestion() {
         const question = input.value.trim();
         if (!question) return;
@@ -159,6 +210,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const userMessage = document.createElement("div");
         userMessage.className = "ai-message";
         userMessage.textContent = question;
+        saveChatMessage("user", question);
         userMessage.style.background = "#4338ca";
         userMessage.style.marginTop = "12px";
         aiBox.insertBefore(userMessage, aiBox.querySelector(".ai-input"));
@@ -182,6 +234,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const data = await response.json();
             reply.textContent = data.reply || "No reply received.";
+            if (data.reply) saveChatMessage("assistant", data.reply);
         } catch (error) {
             reply.textContent = "Cannot connect to NAWFIX server. Please try again.";
         } finally {
