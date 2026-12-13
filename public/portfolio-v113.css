@@ -1,0 +1,284 @@
+.nwp-section {
+    background: #080c18;
+    color: #f8fafc;
+    padding: 90px 6%;
+    font-family: Arial,sans-serif;
+}
+.nwp-wrap {
+    max-width: 1200px;
+    margin: auto;
+}
+.nwp-label {
+    color: #a78bfa;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: bold;
+}
+.nwp-section h2 {
+    font-size: clamp(28px,4vw,46px);
+    line-height: 1.2;
+    margin: 20px 0;
+    color: #fff;
+}
+.nwp-section p {
+    color: #bfc9dd;
+    line-height: 1.7;
+}
+.nwp-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 24px;
+    margin-top: 40px;
+}
+.nwp-card {
+    min-width: 0;
+    background: #131b2e;
+    border: 1px solid #303c58;
+    border-radius: 22px;
+    padding: 24px;
+    transition: transform .3s,border-color .3s;
+}
+.nwp-card:hover {
+    transform: translateY(-6px);
+    border-color: #818cf8;
+}
+.nwp-cover {
+    height: 180px;
+    border-radius: 16px;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    font-size: 25px;
+    font-weight: bold;
+    color: white;
+}
+.nwp-immo {
+    background: linear-gradient(135deg,#124e46,#0e7490);
+}
+.nwp-shop {
+    background: linear-gradient(135deg,#7c2d12,#be185d);
+}
+.nwp-ai {
+    background: linear-gradient(135deg,#4338ca,#0284c7);
+}
+.nwp-card h3 {
+    color: #fff;
+    margin: 22px 0 12px;
+}
+.nwp-btn {
+    display: inline-block;
+    background: linear-gradient(135deg,#6d28d9,#2563eb);
+    border: 0;
+    padding: 13px 20px;
+    border-radius: 12px;
+    color: white !important;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 8px 0;
+}
+.nwp-btn:focus-visible {
+    outline: 3px solid #38bdf8;
+}
+.nwp-section [data-nwp-lang] {
+    display: none;
+}
+.nwp-section [data-nwp-lang="fr"] {
+    display: inline;
+}
+html:lang(en) .nwp-section [data-nwp-lang="fr"],
+html:lang(ar) .nwp-section [data-nwp-lang="fr"] {
+    display: none;
+}
+html:lang(en) .nwp-section [data-nwp-lang="en"],
+html:lang(ar) .nwp-section [data-nwp-lang="ar"] {
+    display: inline;
+}
+.nwp-demo {
+    background: #080c18;
+    margin: 0;
+}
+.nwp-demo article {
+    margin: 35px 0;
+    scroll-margin-top: 20px;
+}
+.nwp-demo select,
+.nwp-demo input {
+    background: #0c1324;
+    border: 1px solid #475569;
+    color: #fff;
+    padding: 13px;
+    border-radius: 10px;
+    max-width: 100%;
+}
+.nwp-demo [hidden] {
+    display: none !important;
+}
+@media(max-width:850px) {
+    .nwp-grid {
+        grid-template-columns: 1fr;
+    }
+    .nwp-section {
+        padding: 55px 5%;
+    }
+}
+@media(prefers-reduced-motion:reduce) {
+    .nwp-card {
+        transition: none;
+    }
+    .nwp-card:hover {
+        transform: none;
+    }
+}
+
+/* NAWFIX V11.4 PREMIUM */
+
+.nwp-section {
+    background: radial-gradient(
+        ellipse at top right,
+        #20203d,
+        #080c18 60%
+    );
+}
+
+.nwp-card {
+    box-sizing: border-box;
+    box-shadow: 0 18px 50px #00000025;
+}
+
+.nwp-cover {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    box-sizing: border-box;
+    padding: 24px;
+    text-align: start;
+    font-size: clamp(19px,2vw,28px);
+    letter-spacing: -.5px;
+    height: 230px;
+    background-repeat: no-repeat;
+    background-position: center, right 12px top 8px;
+    background-size: cover, auto 78%;
+}
+
+.nwp-immo {
+    background-color: #123c35;
+    background-image:
+        linear-gradient(0deg,#102e28 3%,transparent 65%),
+        url("portfolio-assets/immo.svg");
+}
+
+.nwp-shop {
+    background-color: #512340;
+    background-image:
+        linear-gradient(0deg,#391529 3%,transparent 65%),
+        url("portfolio-assets/shop.svg");
+}
+
+.nwp-ai {
+    background-color: #202857;
+    background-image:
+        linear-gradient(0deg,#141b40 3%,transparent 65%),
+        url("portfolio-assets/ai.svg");
+}
+
+.nwp-demo article {
+    padding: clamp(20px,4vw,42px);
+    margin-block: 45px;
+}
+
+.nwp-demo article .nwp-cover {
+    height: 290px;
+}
+
+.nwp-demo #immo {
+    background: #102b27;
+    border-color: #477769;
+}
+
+.nwp-demo #shop {
+    background: #291a2e;
+    border-color: #71436c;
+}
+
+.nwp-demo #ai {
+    background: #191e3a;
+    border-color: #515c9c;
+}
+
+.nwp-demo #immo .nwp-grid .nwp-card::before,
+.nwp-demo #shop .nwp-grid .nwp-card::before {
+    content: "";
+    display: block;
+    height: 170px;
+    border-radius: 12px;
+    background-color: #ffffff08;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 85% 85%;
+}
+
+.nwp-demo [data-property="villa"]::before {
+    background-image: url("portfolio-assets/immo.svg");
+}
+
+.nwp-demo [data-property="apartment"]::before {
+    background-image: url("portfolio-assets/apartment.svg");
+}
+
+.nwp-demo #shop .nwp-card:nth-child(1)::before {
+    background-image: url("portfolio-assets/headphones.svg");
+}
+
+.nwp-demo #shop .nwp-card:nth-child(2)::before {
+    background-image: url("portfolio-assets/bag.svg");
+}
+
+.nwp-demo #shop .nwp-card:nth-child(3)::before {
+    background-image: url("portfolio-assets/watch.svg");
+}
+
+.nwp-demo #cart,
+.nwp-demo #answer:not(:empty) {
+    padding: 22px;
+    border-radius: 16px;
+    background: #ffffff08;
+    border: 1px solid #818cf855;
+}
+
+.nwp-project-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 35px 0;
+}
+
+.nwp-project-nav a {
+    color: #e2e8f0;
+    background: #1c2540;
+    border: 1px solid #414d70;
+    border-radius: 30px;
+    padding: 13px 22px;
+    text-decoration: none;
+}
+
+.nwp-project-nav a:hover {
+    border-color: #a78bfa;
+}
+
+@media(max-width:850px) {
+    .nwp-cover,
+    .nwp-demo article .nwp-cover {
+        height: 210px;
+        padding: 18px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .nwp-card {
+        transition: none;
+        transform: none !important;
+    }
+}
+
+/* END NAWFIX V11.4 PREMIUM */

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demande de devis | NAWFIX</title>
+<link rel="stylesheet" href="devis-v116.css">
+<script src="devis-v116.js" defer></script>
+</head>
+<body>
+<main class="nwq-container">
+
+<a class="nwq-brand" href="index.html">NAWFIX<span>.</span></a>
+
+<div class="nwq-card">
+
+<span class="nwq-label">NAWFIX / NEW PROJECT</span>
+
+<h1>Parlons de votre projet.</h1>
+
+<p>Decrivez vos besoins pour demander un devis personnalise.</p>
+
+<form name="nawfix-devis"
+      id="quote-form"
+      method="POST"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+      action="/devis-merci.html">
+
+<input type="hidden" name="form-name" value="nawfix-devis">
+
+<p hidden>
+<label>Ne pas remplir :
+<input name="bot-field" tabindex="-1" autocomplete="off">
+</label>
+</p>
+
+<label for="email">Email professionnel *</label>
+<input id="email" name="email" type="email"
+       maxlength="254" required>
+
+<label for="service">Service souhaite *</label>
+<select id="service" name="service" required>
+<option value="">Choisir un service</option>
+<option value="starter">Site Web Professionnel</option>
+<option value="business">Boutique E-commerce</option>
+<option value="ai">AI &amp; Automation</option>
+<option value="branding">Identite visuelle</option>
+<option value="marketing">Email Marketing</option>
+<option value="other">Autre projet</option>
+</select>
+
+<label for="budget">Budget indicatif</label>
+<select id="budget" name="budget">
+<option value="non-defini">A definir</option>
+<option value="1000-2500">1 000 - 2 500 MAD</option>
+<option value="2500-5000">2 500 - 5 000 MAD</option>
+<option value="5000-10000">5 000 - 10 000 MAD</option>
+<option value="10000+">Plus de 10 000 MAD</option>
+</select>
+
+<label for="message">Description du projet *</label>
+<textarea id="message" name="message"
+          maxlength="1500" required
+          placeholder="Decrivez votre projet..."></textarea>
+
+<p class="nwq-note">
+Les informations sont destinees au traitement de votre
+demande via Netlify Forms. Ne transmettez pas de mot de
+passe, de document personnel ou de donnees sensibles.
+Aucune inscription automatique a une newsletter.
+</p>
+
+<button class="nwq-button" type="submit">
+Envoyer ma demande
+</button>
+
+<p id="status" role="status"></p>
+
+</form>
+</div>
+
+<a class="nwq-button" href="index.html#nawfix-pricing">
+Retour aux offres
+</a>
+
+</main>
+</body>
+</html>

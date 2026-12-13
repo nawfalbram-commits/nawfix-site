@@ -1,0 +1,87 @@
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    background: #080c18;
+    color: #f8fafc;
+    font-family: Arial,sans-serif;
+    min-height: 100vh;
+}
+.nwq-container {
+    max-width: 850px;
+    margin: auto;
+    padding: 45px 20px;
+}
+.nwq-brand {
+    font-size: 28px;
+    font-weight: 900;
+    color: white;
+    text-decoration: none;
+}
+.nwq-brand span {
+    color: #818cf8;
+}
+.nwq-card {
+    background: linear-gradient(145deg,#1c2540,#111827);
+    border: 1px solid #374568;
+    border-radius: 24px;
+    padding: clamp(22px,5vw,45px);
+    margin-top: 30px;
+}
+.nwq-label {
+    color: #a78bfa;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+h1 {
+    font-size: clamp(28px,5vw,46px);
+    line-height: 1.2;
+}
+p {
+    color: #bdc9df;
+    line-height: 1.7;
+}
+label {
+    display: block;
+    margin: 22px 0 9px;
+    font-weight: bold;
+}
+input, select, textarea {
+    width: 100%;
+    padding: 15px;
+    background: #0b1222;
+    color: white;
+    border: 1px solid #475569;
+    border-radius: 12px;
+    font: inherit;
+}
+textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid #818cf8;
+}
+.nwq-button {
+    display: inline-block;
+    padding: 16px 26px;
+    background: linear-gradient(135deg,#6d28d9,#2563eb);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font: inherit;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    margin-top: 24px;
+}
+.nwq-note {
+    font-size: 13px;
+}
+#status {
+    color: #67e8f9;
+}
+[hidden] {
+    display: none !important;
+}
