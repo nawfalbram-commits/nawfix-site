@@ -1,0 +1,212 @@
+/* NAWFIX V11 PREMIUM DESIGN */
+
+:root {
+    --v11-blue: #38bdf8;
+    --v11-indigo: #6366f1;
+    --v11-radius: 22px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+body .hero {
+    background-image:
+        radial-gradient(ellipse at 15% 20%,
+        rgba(56,189,248,.13), transparent 45%),
+        radial-gradient(ellipse at 85% 70%,
+        rgba(99,102,241,.14), transparent 45%);
+}
+
+body .hero h1 {
+    line-height: 1.12;
+    text-wrap: balance;
+}
+
+body .hero p {
+    line-height: 1.8;
+}
+
+body .service-card,
+body .feature-card,
+body .project-card {
+    border-radius: var(--v11-radius);
+    border: 1px solid rgba(148,163,184,.22);
+    box-shadow: 0 12px 35px rgba(0,0,0,.10);
+    transition: box-shadow .3s ease,
+                border-color .3s ease,
+                transform .3s ease;
+}
+
+@media (hover: hover) {
+    body .service-card:hover,
+    body .feature-card:hover,
+    body .project-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--v11-blue);
+        box-shadow: 0 18px 45px rgba(56,189,248,.15);
+    }
+}
+
+body .btn-primary,
+body .cta-button,
+body .hero-btn {
+    border-radius: 12px;
+    background: linear-gradient(135deg,#0369a1,#4338ca);
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(37,99,235,.22);
+    transition: box-shadow .25s ease;
+}
+
+body .btn-primary:hover,
+body .cta-button:hover,
+body .hero-btn:hover {
+    box-shadow: 0 12px 32px rgba(56,189,248,.35);
+}
+
+body .section-title {
+    text-wrap: balance;
+    line-height: 1.2;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--v11-blue);
+    outline-offset: 4px;
+}
+
+@media (max-width: 768px) {
+    body .hero h1 {
+        font-size: clamp(2rem,7vw,3.5rem);
+        overflow-wrap: anywhere;
+    }
+
+    body .hero p {
+        font-size: 1rem;
+    }
+
+    body .service-card,
+    body .project-card {
+        border-radius: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    body .service-card,
+    body .feature-card,
+    body .project-card,
+    body .btn-primary,
+    body .cta-button,
+    body .hero-btn {
+        transition: none;
+        transform: none;
+    }
+}
+
+/* END NAWFIX V11 */
+
+/* NAWFIX V11.1 REDESIGN */
+
+body {
+    background: #080c18 !important;
+}
+
+body .hero,
+body section:has(h1) {
+    position: relative;
+    min-height: 85vh;
+    background-color: #080c18 !important;
+    background-image:
+        radial-gradient(ellipse at 85% 30%,
+        rgba(124,58,237,.28),transparent 50%),
+        radial-gradient(ellipse at 10% 80%,
+        rgba(14,165,233,.22),transparent 50%),
+        linear-gradient(rgba(148,163,184,.06) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(148,163,184,.06) 1px,transparent 1px)
+        !important;
+    background-size: auto,auto,48px 48px,48px 48px !important;
+}
+
+body h1 {
+    font-size: clamp(2.6rem,6vw,5rem) !important;
+    line-height: 1.12 !important;
+    letter-spacing: -.035em !important;
+    max-width: 1000px;
+    color: #f8fafc;
+}
+
+body h1 span {
+    background-image: linear-gradient(
+        110deg,#a78bfa,#818cf8,#38bdf8
+    ) !important;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+body header,
+body .navbar {
+    background-color: rgba(8,12,24,.94) !important;
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(129,140,248,.2);
+}
+
+body .service-card,
+body .feature-card,
+body .project-card {
+    background: linear-gradient(
+        145deg,#151c30,#0c1220
+    ) !important;
+    border: 1px solid rgba(129,140,248,.25) !important;
+    border-radius: 24px !important;
+    padding: 30px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.2);
+}
+
+body .service-card h3,
+body .project-card h3 {
+    color: #f8fafc;
+}
+
+body .service-card p,
+body .project-card p {
+    color: #cbd5e1;
+}
+
+body .btn-primary,
+body .cta-button,
+body .hero-btn,
+body .nav-cta {
+    background: linear-gradient(
+        120deg,#6d28d9,#2563eb
+    ) !important;
+    color: white !important;
+    border-radius: 14px !important;
+    box-shadow: 0 8px 30px rgba(99,102,241,.3);
+}
+
+@media (max-width:768px) {
+    body h1 {
+        font-size: clamp(2.4rem,9vw,3.8rem) !important;
+    }
+
+    body .hero,
+    body section:has(h1) {
+        min-height: 70vh;
+    }
+
+    body .service-card {
+        padding: 22px;
+    }
+}
+
+/* END NAWFIX V11.1 REDESIGN */

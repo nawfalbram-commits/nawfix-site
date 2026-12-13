@@ -1,0 +1,69 @@
+/* NAWFIX V11.5 PRICING */
+
+#nawfix-pricing {
+    background: radial-gradient(
+        ellipse at top,#202344,#080c18 65%
+    );
+}
+
+.nwf-price-card {
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+.nwf-price-card h3 {
+    font-size: 23px;
+    line-height: 1.3;
+}
+
+.nwf-price {
+    font-size: clamp(30px,4vw,42px);
+    font-weight: 800;
+    color: #67e8f9;
+    margin: 18px 0;
+}
+
+.nwf-plan {
+    color: #a78bfa;
+    letter-spacing: 2px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.nwf-price-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 30px;
+}
+
+.nwf-price-card li {
+    padding: 12px 0;
+    border-bottom: 1px solid #ffffff15;
+    color: #dbe4f4;
+    line-height: 1.5;
+}
+
+.nwf-price-card li::before {
+    content: "\2713";
+    color: #67e8f9;
+    margin-inline-end: 10px;
+}
+
+.nwf-price-card .nwp-btn {
+    margin-top: auto;
+    text-align: center;
+}
+
+.nwf-price-note {
+    font-size: 13px;
+    margin-top: 26px;
+}
+
+.nwf-business {
+    border-color: #818cf8;
+    background: linear-gradient(
+        145deg,#25234b,#131b2e
+    );
+}
