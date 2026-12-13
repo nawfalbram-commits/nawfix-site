@@ -626,3 +626,42 @@ overflow-wrap: break-word;
     flex-direction: column;
   }
 }
+/* NAWFIX AI ONLINE LAUNCHER */
+
+.nawfix-ai-launcher {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    z-index: 900;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #5145cd;
+    color: #ffffff;
+    padding: 14px 20px;
+    border-radius: 40px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 8px 28px #0004;
+    transition: background .2s;
+}
+
+.nawfix-ai-launcher:hover {
+    background: #4035b5;
+    color: #ffffff;
+}
+
+.nawfix-ai-launcher:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .nawfix-ai-launcher {
+        bottom: 14px;
+        left: 12px;
+        font-size: 12px;
+        padding: 12px 15px;
+    }
+}
