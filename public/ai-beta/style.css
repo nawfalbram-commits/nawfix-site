@@ -1,0 +1,132 @@
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#080d18;
+ color:#e8edf8;
+ font-family:Arial,sans-serif;
+ line-height:1.6
+}
+
+.app{
+ max-width:960px;
+ margin:28px auto;
+ padding:24px
+}
+
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #253047;
+ padding-bottom:18px;
+ flex-wrap:wrap
+}
+
+.brand{
+ font-size:26px;
+ font-weight:900;
+ letter-spacing:3px
+}
+
+.brand span{color:#8590ff}
+
+header small,footer,.note,.privacy{
+ color:#a1adc4
+}
+
+.intro{padding:20px 0}
+
+h1{
+ font-size:clamp(25px,5vw,42px);
+ line-height:1.2;
+ margin:12px 0
+}
+
+#status{
+ color:#75d9b3;
+ font-size:13px
+}
+
+.toolbar,.actions{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap
+}
+
+button,select,textarea{
+ font:inherit;
+ border:1px solid #33415d;
+ border-radius:10px;
+ background:#161e30;
+ color:#fff;
+ padding:11px
+}
+
+button{cursor:pointer}
+button:hover{background:#303d69}
+button:disabled{opacity:.45;cursor:default}
+
+#send{
+ background:#6269e8;
+ font-weight:bold;
+ min-width:120px
+}
+
+.privacy{
+ display:flex;
+ align-items:center;
+ gap:9px;
+ margin-top:15px
+}
+
+.note{font-size:12px}
+
+#chat{
+ min-height:320px;
+ max-height:540px;
+ overflow:auto;
+ background:#101625;
+ border:1px solid #253047;
+ border-radius:18px;
+ padding:20px;
+ margin:20px 0
+}
+
+.message{
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+ padding:14px;
+ border-radius:12px;
+ margin-bottom:15px
+}
+
+.user{background:#29388c;margin-left:10%}
+.assistant{background:#202b3f;margin-right:10%}
+
+.message button{
+ display:block;
+ margin-top:10px;
+ font-size:12px;
+ padding:5px 9px
+}
+
+textarea{
+ width:100%;
+ resize:vertical
+}
+
+.actions{justify-content:flex-end;margin-top:10px}
+
+footer{
+ font-size:12px;
+ text-align:center;
+ margin-top:24px
+}
+
+@media(max-width:600px){
+ .app{margin:0;padding:14px}
+ #chat{padding:10px}
+ .message{margin-left:0;margin-right:0}
+}
