@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NAWFIX Restaurant Manager</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d0d0d;color:white;font-family:Arial,sans-serif}
+header{padding:25px;border-bottom:1px solid #51432c;color:#d4af70;letter-spacing:3px;font-weight:bold}
+main{max-width:1000px;margin:auto;padding:20px}
+h1,h2,h3{color:#d4af70}
+section,article{padding:22px;background:#191919;border:1px solid #51432c;border-radius:16px;margin-bottom:18px}
+input{width:100%;padding:15px;margin:7px 0 15px;background:#242424;color:white;border:1px solid #80663d;border-radius:10px;font-size:16px}
+button,a.action{display:inline-block;padding:13px;margin:5px 5px 5px 0;border:0;border-radius:10px;background:#d4af70;color:#111;font-weight:bold;cursor:pointer;text-decoration:none}
+button:disabled{opacity:.45;cursor:wait}
+a{color:#d4af70}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stats strong{font-size:32px;color:#d4af70}
+.muted{color:#aaa}
+#status{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+
+<header>NAWFIX CENTRAL SYSTEM</header>
+
+<main>
+<h1>Restaurant Manager</h1>
+<p class="muted">SMART RESTAURANT 360 | V1.11.2</p>
+
+<section id="loginPanel">
+<h2>Connexion administrateur</h2>
+
+<form id="login">
+<label for="email">Email</label>
+<input id="email" type="email" autocomplete="username" required>
+
+<label for="password">Mot de passe</label>
+<input id="password" type="password"
+autocomplete="current-password" required>
+
+<button type="submit">Connexion</button>
+</form>
+</section>
+
+<p id="status" role="status"></p>
+
+<div id="app" hidden>
+
+<div class="stats">
+<section>Restaurants<br><strong id="total">0</strong></section>
+<section>Menus en ligne<br><strong id="online">0</strong></section>
+</div>
+
+<section>
+<h2>Nouveau restaurant</h2>
+
+<form id="create">
+<label for="name">Nom du restaurant</label>
+<input id="name" minlength="2" maxlength="120" required>
+
+<label for="slug">Identifiant du restaurant</label>
+<input id="slug" placeholder="cafe-exemple"
+pattern="[a-z0-9]+(-[a-z0-9]+)*"
+maxlength="80" required>
+
+<label for="owner">Email du proprietaire</label>
+<input id="owner" type="email" required>
+
+<p class="muted">
+Le compte proprietaire doit deja exister dans Supabase.
+</p>
+
+<button type="submit">Creer le restaurant</button>
+</form>
+</section>
+
+<h2>Mes restaurants</h2>
+<button id="refresh">Actualiser</button>
+<button id="logout">Deconnexion</button>
+
+<div id="restaurants"></div>
+
+</div>
+</main>
+
+<script>
+const url='https://jmhzwdgtibrbjzjcuaxa.supabase.co';
+const key='sb_publishable_a-NzNU-I_rMOH7pkN-nCgQ_Oeb3wId0';
+
+let token=null;
+const $=id=>document.getElementById(id);
+
+function status(text,error=false){
+$('status').textContent=text;
+$('status').style.color=error?'#ff8888':'#79d98b';
+}
+
+async function api(path,options={}){
+const headers={apikey:key};
+
+if(token)headers.Authorization='Bearer '+token;
+
+if(options.body)headers['Content-Type']='application/json';
+
+const response=await fetch(url+path,{
+...options,headers,cache:'no-store'
+});
+
+const text=await response.text();
+
+let data=null;
+try{data=JSON.parse(text)}catch(e){}
+
+if(!response.ok){
+throw Error(data?.message || 'HTTP '+response.status);
+}
+
+return data;
+}
+
+function rpc(name,data={}){
+return api('/rest/v1/rpc/'+name,{
+method:'POST',
+body:JSON.stringify(data)
+});
+}
+
+function reset(){
+token=null;
+$('app').hidden=true;
+$('loginPanel').hidden=false;
+$('password').value='';
+$('create').reset();
+$('restaurants').replaceChildren();
+}
+
+function menuLink(slug,admin=false){
+const link=new URL('index.html',location.href);
+link.searchParams.set('restaurant',slug);
+link.searchParams.set('cloud','1');
+
+if(admin)link.searchParams.set('admin','1');
+
+return link.href;
+}
+
+async function loadRestaurants(){
+
+const rows=await api(
+'/rest/v1/smart_restaurants?select=slug,name,published&order=name.asc'
+);
+
+$('total').textContent=rows.length;
+$('online').textContent=rows.filter(r=>r.published).length;
+
+$('restaurants').replaceChildren();
+
+for(const r of rows){
+
+const card=document.createElement('article');
+
+const title=document.createElement('h3');
+title.textContent=r.name;
+
+const state=document.createElement('p');
+state.textContent=r.published?'En ligne':'Brouillon';
+state.style.color=r.published?'#79d98b':'#d4af70';
+
+const slug=document.createElement('p');
+slug.textContent=r.slug;
+slug.className='muted';
+
+const menu=document.createElement('a');
+menu.className='action';
+menu.textContent='Voir le menu';
+menu.href=menuLink(r.slug);
+
+const owner=document.createElement('a');
+owner.className='action';
+owner.textContent='Espace proprietaire';
+owner.href=menuLink(r.slug,true);
+
+const publish=document.createElement('button');
+
+publish.textContent=r.published?'Suspendre':'Publier';
+
+publish.onclick=async()=>{
+if(!confirm(publish.textContent+' : '+r.name+' ?'))return;
+
+publish.disabled=true;
+
+try{
+await rpc('smart_publish_restaurant',{
+p_slug:r.slug,
+p_published:!r.published
+});
+
+status('Publication actualisee');
+await loadRestaurants();
+
+}catch(e){
+status(e.message,true);
+}finally{
+publish.disabled=false;
+}
+};
+
+card.append(title,state,slug,menu,owner,publish);
+$('restaurants').appendChild(card);
+}
+}
+
+$('login').onsubmit=async e=>{
+e.preventDefault();
+
+const button=e.target.querySelector('button');
+button.disabled=true;
+token=null;
+
+try{
+
+const session=await api('/auth/v1/token?grant_type=password',{
+method:'POST',
+body:JSON.stringify({
+email:$('email').value.trim(),
+password:$('password').value
+})
+});
+
+$('password').value='';
+token=session.access_token;
+
+if(!token || await rpc('smart_is_admin')!==true){
+throw Error('Acces administrateur refuse');
+}
+
+await loadRestaurants();
+
+$('loginPanel').hidden=true;
+$('app').hidden=false;
+
+status('NAWFIX CENTRAL CLOUD CONNECTED');
+
+}catch(e){
+reset();
+status(e.message,true);
+}finally{
+button.disabled=false;
+}
+};
+
+$('create').onsubmit=async e=>{
+e.preventDefault();
+
+if(!token)return;
+
+const button=e.target.querySelector('button');
+button.disabled=true;
+
+try{
+
+await rpc('smart_create_restaurant',{
+p_slug:$('slug').value.trim(),
+p_name:$('name').value.trim(),
+p_owner_email:$('owner').value.trim()
+});
+
+e.target.reset();
+status('Restaurant cree en brouillon');
+await loadRestaurants();
+
+}catch(e){
+status(e.message,true);
+}finally{
+button.disabled=false;
+}
+};
+
+$('refresh').onclick=async()=>{
+try{await loadRestaurants()}
+catch(e){status(e.message,true)}
+};
+
+$('logout').onclick=async()=>{
+try{
+await api('/auth/v1/logout?scope=local',{method:'POST'});
+}catch(e){}
+finally{
+reset();
+status('Deconnecte');
+}
+};
+</script>
+
+</body>
+</html>
