@@ -176,3 +176,48 @@ html[lang="ar"] .nr-card [lang="ar"]{display:inline}
 @media(prefers-reduced-motion:reduce){
  .nr-card *{animation:none!important;transition:none!important}
 }
+/* NAWFIX CINEMATIC FIX */
+
+.nr-phone {
+    top: 6%;
+    left: 18%;
+    transform-origin: top left;
+    transform: scale(.82) rotate(-9deg);
+    animation: nrCinema 5s ease-in-out;
+}
+
+.nr-card:hover .nr-phone,
+.nr-card:focus-within .nr-phone {
+    animation: nrCinema 5s ease-in-out;
+}
+
+.nr-qr {
+    right: 14%;
+    bottom: 17%;
+    transition: transform .6s ease;
+}
+
+.nr-card:hover .nr-qr {
+    transform: translateY(-5px) rotate(3deg);
+}
+
+@keyframes nrCinema {
+    0%,100% {
+        transform: scale(.82) rotate(-9deg);
+    }
+    50% {
+        transform: translateY(-5px) scale(.82) rotate(-5deg);
+    }
+}
+
+@media(max-width:360px) {
+    .nr-phone { left: 7%; }
+    .nr-qr { right: 6%; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .nr-card * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
