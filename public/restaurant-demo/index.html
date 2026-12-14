@@ -3,106 +3,477 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NAWFIX Restaurant | Solution digitale</title>
+<title>NAWFIX Restaurant | Demo</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101114;color:#fff;font-family:Arial,sans-serif}
-main{max-width:1100px;margin:auto;padding:25px}
-header{padding:20px 0;border-bottom:1px solid #51442f}
-.logo{color:#d4b06a;font-size:30px;font-weight:bold;letter-spacing:5px}
-small{color:#bbb}
-.hero{padding:65px 0}
-h1{font-size:clamp(32px,6vw,58px);margin:15px 0}
-h2{color:#d4b06a}
-p{line-height:1.7;color:#ccc}
-.gold{color:#d4b06a}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.card{background:#202126;border:1px solid #51442f;border-radius:18px;padding:25px}
-button,a.btn{display:inline-block;background:#d4b06a;color:#111;padding:16px 24px;border:0;border-radius:12px;font-weight:bold;text-decoration:none;cursor:pointer;margin:6px 0}
-button:disabled{opacity:.5;cursor:default}
-.demo{margin:35px 0}
-#status{font-size:25px;color:#d4b06a}
-footer{padding:30px 0;color:#999}
+html{scroll-behavior:smooth}
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#0f1115;
+    color:#fff
+}
+a{text-decoration:none}
+main{
+    max-width:1180px;
+    margin:auto;
+    padding:24px
+}
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    padding:12px 0 22px;
+    border-bottom:1px solid rgba(212,176,106,.25)
+}
+.logo{
+    color:#d4b06a;
+    font-size:30px;
+    font-weight:800;
+    letter-spacing:4px
+}
+.top-link{
+    color:#d4b06a;
+    border:1px solid rgba(212,176,106,.35);
+    padding:12px 18px;
+    border-radius:12px
+}
+.hero{
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:28px;
+    align-items:center;
+    padding:50px 0 30px
+}
+.tag{
+    color:#d4b06a;
+    letter-spacing:3px;
+    font-size:13px;
+    text-transform:uppercase
+}
+h1{
+    font-size:clamp(34px,6vw,60px);
+    line-height:1.05;
+    margin:12px 0 18px
+}
+.lead{
+    color:#d2d2d2;
+    line-height:1.8;
+    font-size:17px;
+    max-width:640px
+}
+.hero-actions{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-top:25px
+}
+.btn{
+    display:inline-block;
+    padding:15px 22px;
+    border-radius:12px;
+    font-weight:700;
+    transition:.2s ease
+}
+.btn-gold{
+    background:#d4b06a;
+    color:#111
+}
+.btn-dark{
+    border:1px solid rgba(212,176,106,.35);
+    color:#fff;
+    background:rgba(255,255,255,.03)
+}
+.btn:hover{transform:translateY(-1px)}
+
+.visual-card{
+    background:linear-gradient(180deg,#171a20,#121419);
+    border:1px solid rgba(212,176,106,.28);
+    border-radius:24px;
+    padding:22px;
+    box-shadow:0 20px 60px rgba(0,0,0,.35)
+}
+.visual-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:18px
+}
+.visual-title{
+    color:#d4b06a;
+    font-weight:800;
+    letter-spacing:1px
+}
+.mock-grid{
+    display:grid;
+    grid-template-columns:1fr 180px;
+    gap:18px;
+    align-items:stretch
+}
+.menu-phone{
+    background:#0f1115;
+    border:1px solid rgba(212,176,106,.25);
+    border-radius:24px;
+    padding:18px
+}
+.phone-bar{
+    width:70px;
+    height:6px;
+    border-radius:999px;
+    background:#333;
+    margin:0 auto 18px
+}
+.menu-screen{
+    display:grid;
+    gap:12px
+}
+.menu-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:14px;
+    background:#171a1f;
+    border:1px solid rgba(255,255,255,.05);
+    border-radius:16px;
+    padding:12px 14px
+}
+.menu-item strong{
+    display:block;
+    font-size:15px
+}
+.menu-item span{
+    color:#cfcfcf;
+    font-size:13px
+}
+.price{
+    color:#d4b06a;
+    font-weight:800;
+    white-space:nowrap
+}
+.qr-side{
+    display:flex;
+    flex-direction:column;
+    gap:16px
+}
+.qr-box{
+    background:#fff;
+    border-radius:18px;
+    padding:14px;
+    display:grid;
+    place-items:center;
+    min-height:180px
+}
+.fake-qr{
+    width:130px;
+    height:130px;
+    background:
+      linear-gradient(90deg,#000 10px,transparent 10px) 0 0/26px 26px,
+      linear-gradient(#000 10px,transparent 10px) 0 0/26px 26px,
+      linear-gradient(90deg,transparent 16px,#000 16px,#000 20px,transparent 20px) 0 0/26px 26px,
+      linear-gradient(transparent 16px,#000 16px,#000 20px,transparent 20px) 0 0/26px 26px,
+      #fff;
+    border:8px solid #000;
+    position:relative
+}
+.fake-qr:before,
+.fake-qr:after{
+    content:"";
+    position:absolute;
+    width:24px;
+    height:24px;
+    border:8px solid #000;
+    background:#fff
+}
+.fake-qr:before{top:8px;left:8px}
+.fake-qr:after{bottom:8px;right:8px}
+.qr-label{
+    background:#171a20;
+    border:1px solid rgba(212,176,106,.25);
+    border-radius:16px;
+    padding:16px;
+    text-align:center
+}
+.qr-label strong{
+    display:block;
+    color:#d4b06a;
+    margin-bottom:6px
+}
+.qr-label p{
+    margin:0;
+    color:#cfcfcf;
+    font-size:14px;
+    line-height:1.6
+}
+
+.section{
+    margin-top:32px;
+    background:#17191d;
+    border:1px solid rgba(212,176,106,.25);
+    border-radius:22px;
+    padding:28px
+}
+.section h2{
+    color:#d4b06a;
+    margin:0 0 12px
+}
+.features{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:16px;
+    margin-top:18px
+}
+.feature{
+    background:#111318;
+    border:1px solid rgba(255,255,255,.05);
+    border-radius:18px;
+    padding:18px
+}
+.feature h3{
+    margin:0 0 8px;
+    color:#fff
+}
+.feature p{
+    margin:0;
+    color:#cfcfcf;
+    line-height:1.6
+}
+
+.demo-box{
+    margin-top:18px;
+    background:#111318;
+    border:1px solid rgba(212,176,106,.22);
+    border-radius:20px;
+    padding:24px
+}
+.order-card{
+    background:#181b22;
+    border:1px solid rgba(255,255,255,.05);
+    border-radius:18px;
+    padding:18px;
+    margin-top:14px
+}
+.status{
+    font-size:28px;
+    color:#d4b06a;
+    font-weight:800;
+    margin:12px 0
+}
+.demo-actions{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-top:14px
+}
+footer{
+    text-align:center;
+    color:#999;
+    padding:28px 0 10px
+}
+footer a{color:#d4b06a}
+
+@media (max-width: 900px){
+    .hero{
+        grid-template-columns:1fr;
+        padding-top:32px
+    }
+    .mock-grid{
+        grid-template-columns:1fr
+    }
+    .qr-box{min-height:150px}
+}
 </style>
 </head>
 <body>
 <main>
+
 <header>
-<div class="logo">NAWFIX</div>
-<small>RESTAURANT SOLUTIONS</small>
+    <div class="logo">NAWFIX</div>
+    <a class="top-link" href="/">Retour au site</a>
 </header>
 
 <section class="hero">
-<small class="gold">SOLUTION DIGITALE POUR RESTAURANTS</small>
-<h1>Votre restaurant.<br>
-<span class="gold">Plus intelligent.</span></h1>
+    <div>
+        <div class="tag">Solution digitale pour restaurants</div>
+        <h1>Menu digital, QR Code et commandes en ligne.</h1>
+        <p class="lead">
+            NAWFIX Restaurant aide les restaurants a digitaliser leur menu,
+            simplifier la prise de commande, suivre les livraisons
+            et gerer leur activite depuis une interface moderne.
+        </p>
 
-<p>Digitalisez votre menu, vos commandes,
-vos livraisons et votre gestion quotidienne
-avec une solution centralisee.</p>
+        <div class="hero-actions">
+            <a class="btn btn-gold" href="#demo">Tester la demo</a>
+            <a class="btn btn-dark" href="/#contact">Demander une demonstration</a>
+        </div>
+    </div>
 
-<a class="btn" href="#demo">Tester la demo</a>
-<a class="btn" href="/#contact">Demander une demonstration</a>
+    <div class="visual-card">
+        <div class="visual-top">
+            <div class="visual-title">NAWFIX Restaurant</div>
+            <div style="color:#cfcfcf;font-size:13px">Digital Menu + QR</div>
+        </div>
+
+        <div class="mock-grid">
+            <div class="menu-phone">
+                <div class="phone-bar"></div>
+                <div class="menu-screen">
+                    <div class="menu-item">
+                        <div>
+                            <strong>Burger Atlas</strong>
+                            <span>Burger premium maison</span>
+                        </div>
+                        <div class="price">40 DH</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div>
+                            <strong>Pizza Royal</strong>
+                            <span>Pizza creme fraiche & fromage</span>
+                        </div>
+                        <div class="price">55 DH</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div>
+                            <strong>Tacos Poulet</strong>
+                            <span>Tacos croustillant</span>
+                        </div>
+                        <div class="price">35 DH</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div>
+                            <strong>Jus Orange</strong>
+                            <span>Boisson fraiche</span>
+                        </div>
+                        <div class="price">18 DH</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="qr-side">
+                <div class="qr-box">
+                    <img src="qr-demo.png" alt="QR Code NAWFIX Demo" style="width:100%;max-width:185px;height:auto">
+                </div>
+
+                <div class="qr-label">
+                    <strong>QR Digital</strong>
+                    <p>Scannez ce QR Code pour ouvrir la demonstration NAWFIX Restaurant.</p>
+                </div>
+            </div>
+        </div>
+    </div>
 </section>
 
-<div class="grid">
-<div class="card"><h2>Menu QR</h2><p>Carte digitale multilingue.</p></div>
-<div class="card"><h2>Commandes</h2><p>Gestion centralisee des commandes.</p></div>
-<div class="card"><h2>Live Tracking</h2><p>Suivi du statut des commandes.</p></div>
-<div class="card"><h2>Livraison</h2><p>Gestion des livreurs.</p></div>
-<div class="card"><h2>Recus PDF</h2><p>Documents de commande.</p></div>
-<div class="card"><h2>Analytics</h2><p>Statistiques commerciales.</p></div>
-</div>
+<section class="section" id="demo">
+    <h2>Tester la demo</h2>
+    <p style="color:#cfcfcf;line-height:1.8;margin:0">
+        Simulation simple du parcours d'une commande dans un restaurant.
+    </p>
 
-<section class="card demo" id="demo">
-<h2>Demonstration interactive</h2>
-<p>Simulation avec des donnees fictives.</p>
-<h3>Commande DEMO-001</h3>
-<p>Burger Atlas x 2</p>
-<p>Total : 80 DH</p>
-<div id="status" role="status">Commande recue</div>
-<button id="next">Etape suivante</button>
-<button id="reset">Recommencer</button>
+    <div class="demo-box">
+        <h3 style="margin:0 0 8px">Commande DEMO-001</h3>
+        <div class="order-card">
+            <div><strong>Client :</strong> Atlas Client</div>
+            <div style="margin-top:8px"><strong>Produits :</strong> 2x Burger Atlas + 1x Jus Orange</div>
+            <div style="margin-top:8px"><strong>Total :</strong> 98 DH</div>
+            <div class="status" id="status">Commande recue</div>
+            <div id="desc" style="color:#cfcfcf;line-height:1.7">
+                La commande vient d'etre envoyee par le client.
+            </div>
+
+            <div class="demo-actions">
+                <button class="btn btn-gold" id="next" type="button">Etape suivante</button>
+                <button class="btn btn-dark" id="reset" type="button">Recommencer</button>
+            </div>
+        </div>
+    </div>
 </section>
 
-<section class="card">
-<h2>Vous gerez un restaurant ?</h2>
-<p>Decouvrez une solution adaptee a vos besoins.</p>
-<a class="btn" href="/#contact">Contacter NAWFIX</a>
+<section class="section">
+    <h2>Fonctionnalites principales</h2>
+    <div class="features">
+        <div class="feature">
+            <h3>Menu QR</h3>
+            <p>Le client consulte le menu digital via smartphone.</p>
+        </div>
+        <div class="feature">
+            <h3>Commandes</h3>
+            <p>Reception et suivi des commandes en temps reel.</p>
+        </div>
+        <div class="feature">
+            <h3>Livraison</h3>
+            <p>Gestion simple du statut et des livreurs.</p>
+        </div>
+        <div class="feature">
+            <h3>Recu PDF</h3>
+            <p>Generation automatique des recus et documents.</p>
+        </div>
+    </div>
 </section>
 
-<footer>NAWFIX Restaurant - Maroc |
-<a class="gold" href="/">Accueil</a>
+<footer>
+    NAWFIX Restaurant Â· Maroc Â· <a href="/">Retour a l'accueil</a>
 </footer>
+
 </main>
 
 <script>
-const states=[
- 'Commande recue',
- 'Commande acceptee',
- 'En preparation',
- 'Commande prete',
- 'En livraison',
- 'Commande terminee'
+const steps = [
+    {
+        title:'Commande recue',
+        desc:"La commande vient d'etre envoyee par le client."
+    },
+    {
+        title:'Commande acceptee',
+        desc:"Le restaurant a accepte la commande."
+    },
+    {
+        title:'En preparation',
+        desc:"La cuisine prepare la commande."
+    },
+    {
+        title:'Commande prete',
+        desc:"La commande est prete pour retrait ou livraison."
+    },
+    {
+        title:'En livraison',
+        desc:"Le livreur est en route vers le client."
+    },
+    {
+        title:'Commande terminee',
+        desc:"La commande a ete livree avec succes."
+    }
 ];
 
-let step=0;
-const next=document.getElementById('next');
+let current = 0;
 
-function render(){
- document.getElementById('status').textContent=states[step];
- next.disabled=step===states.length-1;
+const statusEl = document.getElementById('status');
+const descEl = document.getElementById('desc');
+const nextBtn = document.getElementById('next');
+const resetBtn = document.getElementById('reset');
+
+function renderStep(){
+    statusEl.textContent = steps[current].title;
+    descEl.textContent = steps[current].desc;
+    nextBtn.disabled = current === steps.length - 1;
+    nextBtn.style.opacity = current === steps.length - 1 ? '.5' : '1';
 }
 
-next.onclick=()=>{
- if(step<states.length-1)step++;
- render();
+nextBtn.onclick = () => {
+    if (current < steps.length - 1) {
+        current++;
+        renderStep();
+    }
 };
 
-document.getElementById('reset').onclick=()=>{
- step=0;
- render();
+resetBtn.onclick = () => {
+    current = 0;
+    renderStep();
 };
+
+renderStep();
 </script>
 </body>
 </html>
