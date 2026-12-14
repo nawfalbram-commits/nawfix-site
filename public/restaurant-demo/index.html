@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NAWFIX Restaurant | Solution digitale</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101114;color:#fff;font-family:Arial,sans-serif}
+main{max-width:1100px;margin:auto;padding:25px}
+header{padding:20px 0;border-bottom:1px solid #51442f}
+.logo{color:#d4b06a;font-size:30px;font-weight:bold;letter-spacing:5px}
+small{color:#bbb}
+.hero{padding:65px 0}
+h1{font-size:clamp(32px,6vw,58px);margin:15px 0}
+h2{color:#d4b06a}
+p{line-height:1.7;color:#ccc}
+.gold{color:#d4b06a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:#202126;border:1px solid #51442f;border-radius:18px;padding:25px}
+button,a.btn{display:inline-block;background:#d4b06a;color:#111;padding:16px 24px;border:0;border-radius:12px;font-weight:bold;text-decoration:none;cursor:pointer;margin:6px 0}
+button:disabled{opacity:.5;cursor:default}
+.demo{margin:35px 0}
+#status{font-size:25px;color:#d4b06a}
+footer{padding:30px 0;color:#999}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="logo">NAWFIX</div>
+<small>RESTAURANT SOLUTIONS</small>
+</header>
+
+<section class="hero">
+<small class="gold">SOLUTION DIGITALE POUR RESTAURANTS</small>
+<h1>Votre restaurant.<br>
+<span class="gold">Plus intelligent.</span></h1>
+
+<p>Digitalisez votre menu, vos commandes,
+vos livraisons et votre gestion quotidienne
+avec une solution centralisee.</p>
+
+<a class="btn" href="#demo">Tester la demo</a>
+<a class="btn" href="/#contact">Demander une demonstration</a>
+</section>
+
+<div class="grid">
+<div class="card"><h2>Menu QR</h2><p>Carte digitale multilingue.</p></div>
+<div class="card"><h2>Commandes</h2><p>Gestion centralisee des commandes.</p></div>
+<div class="card"><h2>Live Tracking</h2><p>Suivi du statut des commandes.</p></div>
+<div class="card"><h2>Livraison</h2><p>Gestion des livreurs.</p></div>
+<div class="card"><h2>Recus PDF</h2><p>Documents de commande.</p></div>
+<div class="card"><h2>Analytics</h2><p>Statistiques commerciales.</p></div>
+</div>
+
+<section class="card demo" id="demo">
+<h2>Demonstration interactive</h2>
+<p>Simulation avec des donnees fictives.</p>
+<h3>Commande DEMO-001</h3>
+<p>Burger Atlas x 2</p>
+<p>Total : 80 DH</p>
+<div id="status" role="status">Commande recue</div>
+<button id="next">Etape suivante</button>
+<button id="reset">Recommencer</button>
+</section>
+
+<section class="card">
+<h2>Vous gerez un restaurant ?</h2>
+<p>Decouvrez une solution adaptee a vos besoins.</p>
+<a class="btn" href="/#contact">Contacter NAWFIX</a>
+</section>
+
+<footer>NAWFIX Restaurant - Maroc |
+<a class="gold" href="/">Accueil</a>
+</footer>
+</main>
+
+<script>
+const states=[
+ 'Commande recue',
+ 'Commande acceptee',
+ 'En preparation',
+ 'Commande prete',
+ 'En livraison',
+ 'Commande terminee'
+];
+
+let step=0;
+const next=document.getElementById('next');
+
+function render(){
+ document.getElementById('status').textContent=states[step];
+ next.disabled=step===states.length-1;
+}
+
+next.onclick=()=>{
+ if(step<states.length-1)step++;
+ render();
+};
+
+document.getElementById('reset').onclick=()=>{
+ step=0;
+ render();
+};
+</script>
+</body>
+</html>
