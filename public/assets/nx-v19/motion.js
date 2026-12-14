@@ -1,0 +1,7 @@
+(()=>{'use strict';const body=document.body,button=document.querySelector('.nx19-motion');if(!body.hasAttribute('data-nx19')||!button)return;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');let paused=reduced.matches;
+const labels={fr:['Mettre les animations en pause','Relancer les animations'],en:['Pause animations','Resume animations'],ar:['إيقاف الحركة مؤقتاً','استئناف الحركة']};
+const images=[...document.querySelectorAll('.nx18-hero-image,.nx18-service-image > img,.nx19-photo img,.nx19-detail img,.nx-preview-card .nx-photo img')];
+function refresh(){body.classList.toggle('nx19-paused',paused||document.hidden||reduced.matches);button.hidden=reduced.matches;button.setAttribute('aria-pressed',String(paused));const text=labels[document.documentElement.lang]||labels.fr;button.querySelector('span').textContent=text[paused?1:0];}
+if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{for(const e of entries)e.target.classList.toggle('nx19-visible',e.isIntersecting);},{threshold:.12});images.forEach((img,i)=>{img.classList.add('nx19-moving');img.style.animationDelay=`-${(i%5)*1.1}s`;observer.observe(img);});body.classList.add('nx19-ready');button.addEventListener('click',()=>{paused=!paused;refresh();});reduced.addEventListener('change',()=>{paused=reduced.matches;refresh();});document.addEventListener('visibilitychange',refresh);new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});refresh();}
+})();

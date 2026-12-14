@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Découvrez les services NAWFIX, estimez votre projet digital et explorez nos démonstrations interactives.">
+<title>Business Studio | NAWFIX</title>
+<style>
+:root{
+--gold:#d4af37;
+--bg:#090909;
+--panel:#141414;
+--border:#393125;
+--muted:#b5b5b5;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;
+background:var(--bg);
+color:#f5f5f5;
+font-family:Arial,sans-serif;
+line-height:1.7
+}
+a{color:var(--gold);text-decoration:none}
+nav{
+padding:24px 6%;
+border-bottom:1px solid var(--border);
+display:flex;align-items:center;
+justify-content:space-between;
+flex-wrap:wrap;gap:16px
+}
+.logo{
+font-size:24px;
+letter-spacing:4px;
+font-weight:800
+}
+button,input,select{font:inherit}
+button,.btn{
+display:inline-block;
+background:var(--gold);
+color:#111;
+border:1px solid var(--gold);
+border-radius:7px;
+padding:13px 22px;
+font-weight:bold;
+cursor:pointer
+}
+.outline{
+background:transparent;
+color:var(--gold)
+}
+.hero{
+padding:100px 6%;
+text-align:center;
+background:radial-gradient(ellipse at top,#42351d,#090909 70%)
+}
+.hero h1{
+font-family:Georgia,serif;
+font-size:clamp(40px,7vw,85px);
+line-height:1.12;
+margin:25px auto;
+max-width:1000px
+}
+.hero p{max-width:760px;margin:20px auto}
+.gold{color:var(--gold)}
+p{color:var(--muted)}
+section{
+padding:60px 6%;
+max-width:1500px;
+margin:auto
+}
+h2{font-size:clamp(26px,4vw,42px)}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));
+gap:20px
+}
+.card{
+background:var(--panel);
+border:1px solid var(--border);
+padding:28px;
+border-radius:15px
+}
+.card:hover{border-color:#86713a}
+.price{
+color:var(--gold);
+font-size:30px;
+font-weight:bold
+}
+.layout{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:22px
+}
+label{display:block;margin:14px 0 6px}
+input:not([type="checkbox"]),select{
+width:100%;
+background:#202020;
+color:#fff;
+border:1px solid #494235;
+border-radius:7px;
+padding:13px
+}
+input[type="checkbox"]{
+accent-color:var(--gold)
+}
+.option{
+display:flex;
+align-items:center;
+gap:10px;
+padding:12px 0
+}
+.result{
+background:#1d190f;
+border:1px solid #66552c;
+padding:25px;
+margin-top:20px;
+border-radius:10px;
+overflow-wrap:anywhere
+}
+details{
+border-bottom:1px solid #333;
+padding:20px 0
+}
+summary{cursor:pointer;font-weight:bold}
+footer{
+text-align:center;
+padding:40px;
+border-top:1px solid var(--border)
+}
+:focus-visible{
+outline:3px solid #fff;
+outline-offset:4px
+}
+[dir="rtl"]{font-family:Tahoma,Arial,sans-serif}
+[dir="rtl"] h1{font-family:Tahoma,Arial,sans-serif}
+@media(max-width:750px){
+.layout{grid-template-columns:1fr}
+.hero{padding:65px 6%}
+section{padding:40px 5%}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+}
+</style>
+
+<link rel="canonical" href="https://www.nawfix.com/business/">
+<meta property="og:title" content="Business Studio | NAWFIX Maroc">
+<meta property="og:description" content="Decouvrez nos services, estimez votre projet digital et explorez les solutions professionnelles NAWFIX.">
+<meta property="og:url" content="https://www.nawfix.com/business/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NAWFIX">
+</head>
+
+<body>
+
+<nav>
+<a class="logo" href="../index.html">NAWFIX.</a>
+<a href="../portfolio/index.html">Portfolio</a>
+<a href="../devis.html"
+data-fr="Demander un devis"
+data-en="Request a quote"
+data-ar="اطلب عرض سعر"></a>
+
+<select id="language" aria-label="Language" style="width:auto">
+<option value="fr">FR</option>
+<option value="en">EN</option>
+<option value="ar">AR</option>
+</select>
+</nav>
+
+<header class="hero">
+<span class="gold">NAWFIX / BUSINESS STUDIO</span>
+<h1>
+<span data-fr="Votre entreprise."
+data-en="Your business."
+data-ar="مشروعك."></span>
+<br>
+<span class="gold"
+data-fr="Notre expertise."
+data-en="Our expertise."
+data-ar="خبرتنا."></span>
+</h1>
+
+<p data-fr="Des solutions digitales adaptées à vos objectifs, votre activité et votre budget."
+data-en="Digital solutions tailored to your goals, business and budget."
+data-ar="حلول رقمية تناسب أهدافك ونشاطك وميزانيتك."></p>
+
+<a class="btn" href="#estimate"
+data-fr="Estimer mon projet"
+data-en="Estimate my project"
+data-ar="احسب تكلفة مشروعك"></a>
+
+<a class="btn outline" href="#services"
+data-fr="Nos services"
+data-en="Our services"
+data-ar="خدماتنا"></a>
+</header>
+
+<section id="services">
+<span class="gold">01 / EXPERTISE</span>
+<h2 data-fr="Solutions professionnelles"
+data-en="Professional solutions"
+data-ar="حلول احترافية"></h2>
+
+<div class="grid">
+
+<article class="card">
+<span class="gold">01 / WEB</span>
+<h3 data-fr="Création de sites web"
+data-en="Website development"
+data-ar="إنشاء المواقع الإلكترونية"></h3>
+<p data-fr="Sites vitrines, pages commerciales, portfolios et présence professionnelle."
+data-en="Business websites, landing pages and professional portfolios."
+data-ar="مواقع تعريفية وصفحات تجارية ومعارض أعمال احترافية."></p>
+</article>
+
+<article class="card">
+<span class="gold">02 / E-COMMERCE</span>
+<h3 data-fr="Boutiques en ligne"
+data-en="Online stores"
+data-ar="المتاجر الإلكترونية"></h3>
+<p data-fr="Catalogue, recherche, panier et intégration des commandes selon vos besoins."
+data-en="Product catalogues, search, shopping carts and order integration."
+data-ar="عرض المنتجات والبحث وسلة التسوق وربط الطلبات حسب الحاجة."></p>
+<a href="../portfolio/shop/index.html">SHOP DEMO</a>
+</article>
+
+<article class="card">
+<span class="gold">03 / AI</span>
+<h3 data-fr="Automatisation & IA"
+data-en="Automation & AI"
+data-ar="الأتمتة والذكاء الاصطناعي"></h3>
+<p data-fr="Assistants, automatisation des tâches et intégrations selon faisabilité."
+data-en="Assistants, workflow automation and integrations subject to feasibility."
+data-ar="مساعدات ذكية وأتمتة المهام وربط الأنظمة حسب الإمكانيات."></p>
+<a href="../ai-beta/index.html">AI BETA</a>
+</article>
+
+<article class="card">
+<span class="gold">04 / BRANDING</span>
+<h3 data-fr="Identité visuelle"
+data-en="Brand identity"
+data-ar="الهوية البصرية"></h3>
+<p data-fr="Direction artistique, couleurs et identité cohérente pour votre marque."
+data-en="Art direction, colour systems and consistent brand identity."
+data-ar="تصميم هوية بصرية وألوان متناسقة لعلامتك التجارية."></p>
+</article>
+
+<article class="card">
+<span class="gold">05 / MARKETING</span>
+<h3 data-fr="Visibilité digitale"
+data-en="Digital visibility"
+data-ar="التسويق الرقمي"></h3>
+<p data-fr="Stratégie de contenu, référencement de base et préparation des campagnes."
+data-en="Content strategy, basic SEO and campaign preparation."
+data-ar="استراتيجية المحتوى وتحسين الظهور والتحضير للحملات الإعلانية."></p>
+</article>
+
+<article class="card">
+<span class="gold">06 / BOOKING</span>
+<h3 data-fr="Gestion des réservations"
+data-en="Booking systems"
+data-ar="أنظمة الحجز"></h3>
+<p data-fr="Calendriers, rendez-vous et outils de gestion adaptés à votre activité."
+data-en="Calendars, appointment scheduling and business management tools."
+data-ar="تقويم إلكتروني وحجز المواعيد وأدوات تنظيم النشاط."></p>
+<a href="../portfolio/booking/index.html">BOOKING DEMO</a>
+</article>
+
+</div>
+</section>
+
+<section id="estimate">
+<span class="gold">02 / SMART DEVIS</span>
+<h2 data-fr="Estimez votre projet"
+data-en="Estimate your project"
+data-ar="تقدير تكلفة المشروع"></h2>
+
+<div class="layout">
+
+<div class="card">
+<label for="plan"
+data-fr="Type de projet"
+data-en="Project type"
+data-ar="نوع المشروع"></label>
+
+<select id="plan">
+<option value="1490"
+data-fr="Starter — Site vitrine"
+data-en="Starter — Basic website"
+data-ar="موقع تعريفي"></option>
+
+<option value="3490"
+data-fr="Business — Site professionnel"
+data-en="Business — Professional website"
+data-ar="موقع احترافي"></option>
+
+<option value="custom"
+data-fr="Premium — Digital & IA"
+data-en="Premium — Digital & AI"
+data-ar="حلول متقدمة وذكاء اصطناعي"></option>
+</select>
+
+<label class="option">
+<input class="extra" type="checkbox" value="400">
+<span data-fr="Page supplémentaire (+400 DH)"
+data-en="Additional page (+400 DH)"
+data-ar="صفحة إضافية (+400 درهم)"></span>
+</label>
+
+<label class="option">
+<input class="extra" type="checkbox" value="600">
+<span data-fr="Langue supplémentaire (+600 DH)"
+data-en="Additional language (+600 DH)"
+data-ar="لغة إضافية (+600 درهم)"></span>
+</label>
+
+<label class="option">
+<input class="extra" type="checkbox" value="800">
+<span data-fr="Module personnalisé simple (+800 DH)"
+data-en="Simple custom module (+800 DH)"
+data-ar="وظيفة إضافية بسيطة (+800 درهم)"></span>
+</label>
+
+</div>
+
+<div class="card">
+<h3 data-fr="Estimation indicative"
+data-en="Indicative estimate"
+data-ar="التكلفة التقديرية"></h3>
+
+<div class="result">
+<div class="price" id="estimateTotal"
+aria-live="polite"></div>
+</div>
+
+<p data-fr="Les options et leurs prix sont illustratifs. Le prix final, les frais récurrents et les fonctionnalités seront confirmés dans un devis personnalisé."
+data-en="Options and prices are illustrative. Final pricing, recurring costs and features require a personalised quote."
+data-ar="الخيارات والأسعار تقريبية. يتم تأكيد الثمن النهائي والتكاليف المتكررة والوظائف في عرض سعر خاص."></p>
+
+<a class="btn" href="../devis.html"
+data-fr="Demander un devis officiel"
+data-en="Request an official quote"
+data-ar="اطلب عرض سعر رسمي"></a>
+</div>
+
+</div>
+</section>
+
+<section id="simulator">
+<span class="gold">03 / BUSINESS SIMULATOR</span>
+<h2 data-fr="Simulez votre potentiel commercial"
+data-en="Simulate your business potential"
+data-ar="محاكاة الإمكانيات التجارية"></h2>
+
+<div class="layout">
+
+<div class="card">
+
+<label for="visitors"
+data-fr="Visiteurs mensuels"
+data-en="Monthly visitors"
+data-ar="عدد الزوار شهرياً"></label>
+<input id="visitors" type="number"
+min="0" max="10000000" value="1000">
+
+<label for="conversion"
+data-fr="Taux de conversion hypothétique (%)"
+data-en="Hypothetical conversion rate (%)"
+data-ar="نسبة التحويل الافتراضية (%)"></label>
+<input id="conversion" type="number"
+min="0" max="100" step="0.1" value="2">
+
+<label for="average"
+data-fr="Valeur moyenne d'une commande (DH)"
+data-en="Average order value (DH)"
+data-ar="متوسط قيمة الطلب بالدرهم"></label>
+<input id="average" type="number"
+min="0" max="1000000" value="350">
+
+</div>
+
+<div class="card">
+
+<p data-fr="Commandes mensuelles simulées"
+data-en="Simulated monthly orders"
+data-ar="عدد الطلبات الشهرية الافتراضية"></p>
+
+<div class="price" id="orders"></div>
+
+<p data-fr="Chiffre d'affaires brut simulé"
+data-en="Simulated gross revenue"
+data-ar="رقم المعاملات الإجمالي الافتراضي"></p>
+
+<div class="result">
+<div class="price" id="potential"
+aria-live="polite"></div>
+</div>
+
+<p data-fr="Scénario mathématique uniquement. Aucun résultat garanti. Les dépenses, taxes et autres coûts ne sont pas déduits."
+data-en="Mathematical scenario only. No guaranteed results. Expenses, taxes and other costs are not deducted."
+data-ar="محاكاة حسابية فقط دون ضمان النتائج. المصاريف والضرائب والتكاليف الأخرى غير مخصومة."></p>
+
+</div>
+</div>
+</section>
+
+<section id="assistant">
+<span class="gold">04 / SMART ASSISTANT</span>
+
+<h2 data-fr="Quelle solution vous convient ?"
+data-en="Which solution suits your business?"
+data-ar="ما الحل المناسب لمشروعك؟"></h2>
+
+<div class="card">
+
+<label for="goal"
+data-fr="Votre objectif principal"
+data-en="Your main objective"
+data-ar="هدفك الرئيسي"></label>
+
+<select id="goal">
+
+<option value="web"
+data-fr="Présenter mon entreprise"
+data-en="Present my business"
+data-ar="التعريف بشركتي"></option>
+
+<option value="shop"
+data-fr="Vendre mes produits"
+data-en="Sell my products"
+data-ar="بيع منتجاتي"></option>
+
+<option value="immo"
+data-fr="Présenter des biens immobiliers"
+data-en="Show real estate listings"
+data-ar="عرض العقارات"></option>
+
+<option value="booking"
+data-fr="Organiser mes rendez-vous"
+data-en="Manage appointments"
+data-ar="تنظيم المواعيد"></option>
+
+<option value="ai"
+data-fr="Automatiser mes tâches"
+data-en="Automate my tasks"
+data-ar="أتمتة المهام"></option>
+
+</select>
+
+<div class="result">
+<h3 class="gold" id="recommendation"></h3>
+<p id="recommendationText" aria-live="polite"></p>
+<a class="btn" id="recommendationLink"
+data-fr="Découvrir la solution"
+data-en="Explore the solution"
+data-ar="اكتشف الحل"></a>
+</div>
+
+<p data-fr="Assistant d'orientation basé sur des règles. Aucun message n'est transmis."
+data-en="Rule-based guidance assistant. No messages are transmitted."
+data-ar="مساعد توجيهي يعتمد على قواعد محددة دون إرسال رسائل."></p>
+</div>
+</section>
+
+<section id="faq">
+<span class="gold">05 / FAQ & CONFIANCE</span>
+
+<h2 data-fr="Questions fréquentes"
+data-en="Frequently asked questions"
+data-ar="الأسئلة الشائعة"></h2>
+
+<div class="card">
+
+<details>
+<summary data-fr="Combien coûte un site web ?"
+data-en="How much does a website cost?"
+data-ar="كم يكلف إنشاء موقع إلكتروني؟"></summary>
+
+<p data-fr="Les offres débutent à 1 490 DH. Le devis final dépend des fonctionnalités et du périmètre convenu."
+data-en="Offers start at 1,490 DH. Final pricing depends on agreed features and scope."
+data-ar="تبدأ العروض من 1490 درهماً حسب الوظائف ونطاق العمل المتفق عليه."></p>
+</details>
+
+<details>
+<summary data-fr="Les démonstrations sont-elles réelles ?"
+data-en="Are the demos real businesses?"
+data-ar="هل المشاريع التجريبية شركات حقيقية؟"></summary>
+
+<p data-fr="IMMO, SHOP et BOOKING sont des concepts interactifs avec des données fictives."
+data-en="IMMO, SHOP and BOOKING are interactive concepts using fictional data."
+data-ar="هذه المشاريع نماذج تفاعلية تستخدم بيانات افتراضية."></p>
+</details>
+
+<details>
+<summary data-fr="Puis-je personnaliser mon site ?"
+data-en="Can I customise my website?"
+data-ar="هل يمكن تخصيص موقعي؟"></summary>
+
+<p data-fr="Le design, les couleurs, les contenus et les fonctionnalités peuvent être adaptés selon le devis."
+data-en="Design, colours, content and features can be tailored to the agreed quote."
+data-ar="يمكن تخصيص التصميم والألوان والمحتوى والوظائف حسب عرض السعر."></p>
+</details>
+
+<details>
+<summary data-fr="Comment commencer ?"
+data-en="How do I get started?"
+data-ar="كيف أبدأ مشروعي؟"></summary>
+
+<p data-fr="Présentez votre activité via le formulaire de devis. Le périmètre et les conditions seront ensuite définis."
+data-en="Describe your business using the quote form. Scope and terms can then be agreed."
+data-ar="قدم معلومات نشاطك عبر استمارة طلب عرض السعر، ثم يتم تحديد نطاق العمل والشروط."></p>
+</details>
+
+<details>
+<summary data-fr="Mes données sont-elles envoyées ?"
+data-en="Is my information submitted?"
+data-ar="هل يتم إرسال بياناتي؟"></summary>
+
+<p data-fr="Les calculateurs de cette page fonctionnent localement dans votre navigateur, sans transmettre les valeurs saisies."
+data-en="The calculators on this page work locally in your browser without submitting entered values."
+data-ar="تعمل الحاسبات داخل متصفحك دون إرسال القيم المدخلة."></p>
+</details>
+
+</div>
+</section>
+
+<section style="text-align:center">
+<h2 data-fr="Construisons votre avenir digital."
+data-en="Build your digital future."
+data-ar="لنبن مستقبلك الرقمي."></h2>
+
+<a class="btn" href="../devis.html"
+data-fr="Démarrer mon projet"
+data-en="Start my project"
+data-ar="ابدأ مشروعك"></a>
+
+<a class="btn outline" href="../portfolio/index.html">
+Portfolio
+</a>
+</section>
+
+<footer>
+<h3 class="gold">NAWFIX.</h3>
+<p>Digital & AI Agency — MAROC</p>
+<a href="../index.html"
+data-fr="Retour à l'accueil"
+data-en="Back to homepage"
+data-ar="العودة إلى الرئيسية"></a>
+<p>&copy; 2026 NAWFIX</p>
+
+<p>
+<a href="../trust/index.html"
+data-fr="Centre de confiance"
+data-en="Trust Center"
+data-ar="مركز الثقة">
+Centre de confiance
+</a>
+</p></footer>
+
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+let lang="fr";
+
+const labels={
+fr:{custom:"Sur devis",month:"DH / mois"},
+en:{custom:"Custom quote",month:"DH / month"},
+ar:{custom:"حسب عرض السعر",month:"درهم / شهر"}
+};
+
+const solutions={
+web:{
+name:"NAWFIX WEB",
+url:"../portfolio/index.html",
+fr:"Un site professionnel pour présenter votre activité.",
+en:"A professional website to showcase your business.",
+ar:"موقع احترافي للتعريف بنشاطك."
+},
+shop:{
+name:"NAWFIX SHOP",
+url:"../portfolio/shop/index.html",
+fr:"Une boutique avec catalogue et panier interactif.",
+en:"An online store with catalogue and shopping cart.",
+ar:"متجر إلكتروني مع كتالوج وسلة تسوق."
+},
+immo:{
+name:"NAWFIX IMMO",
+url:"../portfolio/immo/index.html",
+fr:"Une plateforme immobilière avec recherche et filtres.",
+en:"A real estate platform with search and filters.",
+ar:"منصة عقارية مع البحث والتصفية."
+},
+booking:{
+name:"NAWFIX BOOKING",
+url:"../portfolio/booking/index.html",
+fr:"Un système de réservation et de gestion des rendez-vous.",
+en:"An appointment booking and management system.",
+ar:"نظام لتنظيم وحجز المواعيد."
+},
+ai:{
+name:"NAWFIX AI",
+url:"../ai-beta/index.html",
+fr:"Des solutions d'assistance et d'automatisation adaptées.",
+en:"Tailored assistance and automation solutions.",
+ar:"حلول المساعدة والأتمتة حسب احتياجاتك."
+}
+};
+
+function money(n){
+return new Intl.NumberFormat(
+lang==="ar"?"ar-MA":lang==="en"?"en-GB":"fr-MA",
+{maximumFractionDigits:2}
+).format(n);
+}
+
+function number(id,max){
+const n=Number($(id).value);
+return Number.isFinite(n)?Math.min(max,Math.max(0,n)):0;
+}
+
+function estimate(){
+const plan=$("plan").value;
+let extras=0;
+
+document.querySelectorAll(".extra:checked").forEach(e=>{
+extras+=Number(e.value);
+});
+
+$("estimateTotal").textContent=plan==="custom"
+?labels[lang].custom
+:money(Number(plan)+extras)+" DH";
+}
+
+function simulate(){
+const visitors=number("visitors",10000000);
+const rate=number("conversion",100);
+const average=number("average",1000000);
+
+const orders=visitors*rate/100;
+
+$("orders").textContent=money(orders);
+$("potential").textContent=
+money(orders*average)+" "+labels[lang].month;
+}
+
+function recommend(){
+const item=solutions[$("goal").value];
+$("recommendation").textContent=item.name;
+$("recommendationText").textContent=item[lang];
+$("recommendationLink").href=item.url;
+}
+
+function translate(value){
+lang=["fr","en","ar"].includes(value)?value:"fr";
+
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+
+document.querySelectorAll("[data-fr]").forEach(el=>{
+el.textContent=el.dataset[lang]||el.dataset.fr;
+});
+
+$("language").value=lang;
+estimate();
+simulate();
+recommend();
+}
+
+$("language").addEventListener("change",e=>translate(e.target.value));
+$("plan").addEventListener("change",estimate);
+$("goal").addEventListener("change",recommend);
+
+document.querySelectorAll(".extra").forEach(e=>{
+e.addEventListener("change",estimate);
+});
+
+["visitors","conversion","average"].forEach(id=>{
+$(id).addEventListener("input",simulate);
+});
+
+const requested=new URLSearchParams(location.search).get("lang");
+translate(requested||"fr");
+
+</script>
+<script id="nx-v165-navigation">
+(function(){
+    function updateLinks(){
+        const lang = document.documentElement.lang || "fr";
+
+        document.querySelectorAll("a[href]").forEach(a=>{
+            const href = a.getAttribute("href");
+
+            if(!/(?:^|\/)(?:business|trust)\/index\.html(?:[?#]|$)/i.test(href)){
+                return;
+            }
+
+            const parts = href.split("#");
+            const path = parts[0].split("?")[0];
+            const params = new URLSearchParams(
+                parts[0].split("?")[1] || ""
+            );
+
+            params.set("lang",lang);
+
+            a.setAttribute(
+                "href",
+                path+"?"+params.toString()+
+                (parts.length>1?"#"+parts[1]:"")
+            );
+        });
+    }
+
+    new MutationObserver(updateLinks).observe(
+        document.documentElement,
+        {attributes:true,attributeFilter:["lang"]}
+    );
+
+    updateLinks();
+})();
+</script></body>
+</html>

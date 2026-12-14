@@ -1,60 +1,47 @@
 <!DOCTYPE html>
+
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>NAWFIX AI Online Beta</title>
-<link rel="stylesheet" href="/ai-beta/style.css">
-<script src="/ai-beta/app.js" defer></script>
-</head>
-<body>
-
+<link href="style.css" rel="stylesheet"/>
+<script defer="" src="app.js"></script>
+<link href="../assets/nx-v17/executive-fix.css" rel="stylesheet"/></head>
+<body class="nx-ai">
 <main class="app">
-
 <header>
-    <div class="brand">NAWFIX<span> AI</span></div>
-    <small>V9.4 / Online Beta</small>
-</header>
-
+<div class="brand">NAWFIX<span> AI</span></div>
+<small>V9.4 / Online Beta</small>
+<a class="nx-ai-home" href="../index.html">← NAWFIX</a></header>
 <section class="intro">
-    <h1>Votre assistant intelligent.</h1>
-    <p>Business. Code. Marketing. Creativity.</p>
-    <div id="status" role="status">Connexion...</div>
+<h1>Votre assistant intelligent.</h1>
+<p>Business. Code. Marketing. Creativity.</p>
+<div id="status" role="status">Connexion...</div>
 </section>
-
 <div class="toolbar">
-    <label for="mode">Mode IA</label>
-
-    <select id="mode"><option value="general">Assistant Online</option></select>
-
-    <button id="clear" type="button">Nouvelle discussion</button>
-    <button id="export" type="button">Exporter</button>
+<label for="mode">Mode IA</label>
+<select id="mode"><option value="general">Assistant Online</option></select>
+<button id="clear" type="button">Nouvelle discussion</button>
+<button id="export" type="button">Exporter</button>
 </div>
-
 <label class="privacy">
-    <input type="checkbox" id="memory">
+<input id="memory" type="checkbox"/>
     Memoriser cette conversation sur cet appareil (7 jours).
 </label>
-
 <p class="note">Les messages sont transmis au service IA en ligne. 
     Ne partagez pas de mots de passe ou de donnees sensibles.
     Les reponses IA peuvent contenir des erreurs.
 </p>
-
-<section id="chat" aria-label="Conversation" aria-live="polite"></section>
-
+<section aria-label="Conversation" aria-live="polite" id="chat"></section>
 <form id="form">
-    <textarea id="question" maxlength="4000" rows="3"
-        placeholder="Posez votre question..." required></textarea>
-
-    <div class="actions">
-        <button id="stop" type="button" disabled>Arreter</button>
-        <button id="send" type="submit">Envoyer</button>
-    </div>
+<textarea id="question" maxlength="4000" placeholder="Posez votre question..." required="" rows="3"></textarea>
+<div class="actions">
+<button disabled="" id="stop" type="button">Arreter</button>
+<button id="send" type="submit">Envoyer</button>
+</div>
 </form>
-
-<footer>NAWFIX AI - Intelligence & Innovation - MAROC</footer>
-
+<footer>NAWFIX AI - Intelligence &amp; Innovation - MAROC</footer>
 </main>
 </body>
 </html>

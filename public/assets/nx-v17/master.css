@@ -1,0 +1,281 @@
+:root{
+--nx17-gold:#d4af37;
+--nx17-dark:#090909;
+--nx17-panel:#151515;
+--nx17-line:#403725;
+}
+
+#nx-business-v16.nx17{
+max-width:none;
+margin:0;
+padding:36px 0;
+border:0;
+border-radius:0;
+background:transparent;
+}
+
+#nx17-master{
+max-width:1440px;
+margin:auto;
+}
+
+#nx17-master h2{
+font-family:Georgia,serif;
+font-size:clamp(34px,5vw,65px);
+line-height:1.15;
+margin:20px 0;
+}
+
+[dir="rtl"] #nx17-master h2{
+font-family:Tahoma,Arial,sans-serif;
+}
+
+.nx17-kicker{
+color:var(--nx17-gold);
+font-size:12px;
+letter-spacing:2px;
+font-weight:700;
+}
+
+.nx17-reel{
+margin:35px 0;
+border:1px solid var(--nx17-line);
+border-radius:18px;
+background:#0b0b0b;
+overflow:hidden;
+}
+
+.nx17-reel video{
+display:block;
+width:100%;
+height:auto;
+}
+
+.nx17-screen{
+overflow:hidden;
+aspect-ratio:16/9;
+background:#111;
+}
+
+.nx17-slide{
+width:100%;
+height:100%;
+display:block;
+object-fit:cover;
+object-position:top center;
+}
+
+.nx17-slide[hidden]{
+display:none!important;
+}
+
+.nx17-reel-bar{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px;
+padding:14px 20px;
+color:var(--nx17-gold);
+font-size:12px;
+}
+
+#nx17-play{
+background:#191919;
+color:var(--nx17-gold);
+border:1px solid var(--nx17-line);
+border-radius:6px;
+padding:10px 16px;
+font:inherit;
+cursor:pointer;
+}
+
+.nx17-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));
+gap:24px;
+margin:35px 0;
+}
+
+.nx17-card{
+background:var(--nx17-panel);
+border:1px solid var(--nx17-line);
+border-radius:15px;
+overflow:hidden;
+transition:border-color .25s,transform .25s;
+}
+
+.nx17-card:hover{
+border-color:var(--nx17-gold);
+transform:translateY(-4px);
+}
+
+.nx17-picture{
+display:block;
+aspect-ratio:16/10;
+overflow:hidden;
+background:#111;
+}
+
+.nx17-picture img{
+display:block;
+width:100%;
+height:100%;
+object-fit:cover;
+object-position:top center;
+transition:transform .5s ease;
+}
+
+.nx17-card:hover img{
+transform:scale(1.035);
+}
+
+.nx17-content{
+padding:24px;
+}
+
+.nx17-content h3{
+font-size:23px;
+margin:10px 0 18px;
+}
+
+.nx17-actions{
+display:flex;
+flex-wrap:wrap;
+gap:12px;
+margin-top:30px;
+}
+
+.nx17-primary,
+.nx17-secondary{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+min-height:48px;
+padding:12px 23px;
+border:1px solid var(--nx17-gold);
+border-radius:7px;
+font-weight:700;
+line-height:1.4;
+text-align:center;
+text-decoration:none;
+}
+
+.nx17-primary{
+background:var(--nx17-gold);
+color:#101010;
+}
+
+.nx17-secondary{
+background:transparent;
+color:var(--nx17-gold);
+}
+
+.nx17-notice{
+font-size:13px;
+color:#bdbdbd;
+}
+
+.preview.nx17-preview{
+height:auto;
+aspect-ratio:16/10;
+overflow:hidden;
+}
+
+.nx17-preview img{
+display:block;
+width:100%;
+height:100%;
+object-fit:cover;
+object-position:top center;
+}
+
+.nx17-request{
+display:inline-block;
+margin:10px 5px 0 0;
+}
+
+body[data-nx17-quote]{
+color:#f4f4f4!important;
+background:#090909!important;
+color-scheme:dark;
+}
+
+body[data-nx17-quote] #quote-form{
+background:#141414!important;
+color:#f4f4f4!important;
+border:1px solid #50442c;
+border-radius:16px;
+padding:clamp(18px,4vw,35px);
+}
+
+body[data-nx17-quote] #quote-form label{
+color:#f4f4f4!important;
+}
+
+body[data-nx17-quote] #quote-form input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=submit]),
+body[data-nx17-quote] #quote-form textarea,
+body[data-nx17-quote] #quote-form select{
+box-sizing:border-box;
+max-width:100%;
+background:#202020!important;
+color:#f4f4f4!important;
+border:1px solid #665635!important;
+border-radius:7px;
+}
+
+body[data-nx17-quote] #quote-form button[type=submit],
+body[data-nx17-quote] #quote-form input[type=submit]{
+background:var(--nx17-gold)!important;
+color:#101010!important;
+border:1px solid var(--nx17-gold)!important;
+border-radius:7px;
+min-height:48px;
+font-weight:bold;
+}
+
+body[data-nx17-quote] #quote-form a{
+color:var(--nx17-gold)!important;
+}
+
+#nx17-master a:focus-visible,
+#nx17-play:focus-visible,
+body[data-nx17-quote] :focus-visible{
+outline:3px solid #fff;
+outline-offset:4px;
+}
+
+@media(max-width:650px){
+.nx17-grid{
+grid-template-columns:1fr;
+}
+.nx17-actions{
+flex-direction:column;
+}
+.nx17-actions a{
+width:100%;
+}
+.nx17-content{
+padding:20px;
+}
+.nx17-reel-bar{
+padding:10px;
+}
+}
+
+@media(prefers-reduced-motion:no-preference){
+.nx17-slide:not([hidden]){
+animation:nx17Fade .65s ease;
+}
+@keyframes nx17Fade{
+from{opacity:.5}
+to{opacity:1}
+}
+}
+
+@media(prefers-reduced-motion:reduce){
+.nx17-card,
+.nx17-picture img{
+transition:none;
+transform:none!important;
+}
+}
