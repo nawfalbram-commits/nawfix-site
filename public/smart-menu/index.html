@@ -1,0 +1,879 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAWFIX Smart Menu</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d0d0d;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px;display:flex;justify-content:space-between;align-items:center}
+.logo{color:#d4af70;font-size:22px;font-weight:bold;letter-spacing:3px}
+button,select{cursor:pointer;padding:12px;border:1px solid #705c38;border-radius:10px;background:#191919;color:#d4af70}
+.hero{text-align:center;padding:80px 20px;background:linear-gradient(#0007,#000c),url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1400') center/cover}
+.hero h1{font-family:Georgia,serif;font-size:clamp(38px,7vw,75px);color:#f0d4a0;margin:18px 0}
+.gold{color:#d4af70}
+main{max-width:1100px;margin:auto;padding:24px}
+.filters{display:flex;gap:8px;overflow:auto;padding:12px 0 24px}
+.active{background:#d4af70;color:#111}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.item{background:#191919;border:1px solid #423725;border-radius:18px;overflow:hidden;transition:transform .3s}
+.item:hover{transform:translateY(-4px)}
+.item img{width:100%;height:190px;object-fit:cover}
+.info{padding:18px}
+.price{font-size:23px;font-weight:bold;color:#d4af70}
+.qr{text-align:center;background:#191919;border:1px solid #423725;padding:30px;margin-top:35px;border-radius:18px}
+#qrcode{display:inline-block;background:white;padding:12px;border-radius:8px}
+footer{text-align:center;padding:35px;color:#999}
+</style>
+<!-- NAWFIX_PREMIUM_V12 -->
+<style>
+#searchMenu{
+width:100%;
+padding:17px;
+margin:10px 0;
+background:#181818;
+border:1px solid #80663d;
+border-radius:14px;
+color:white;
+font-size:16px;
+outline-color:#d4af70;
+}
+header{flex-wrap:wrap;gap:10px}
+.item{box-shadow:0 8px 28px #0005}
+.filters button{white-space:nowrap}
+.qr button{margin:15px}
+#menu:empty:after{
+content:"Aucun resultat / No results";
+color:#d4af70;
+padding:20px;
+}
+@media(max-width:600px){
+header{padding:14px}
+.hero{padding:40px 15px}
+.hero h1{font-size:42px}
+main{padding:14px}
+.grid{grid-template-columns:1fr;gap:14px}
+.item{display:flex;align-items:center}
+.item img{width:38%;height:135px}
+.info{flex:1;padding:14px}
+.info h3{font-size:16px}
+.price{font-size:20px}
+.qr{padding:20px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">NAWFIX</div>
+<select id="lang" aria-label="Language">
+<option value="0">FR</option>
+<option value="1">EN</option>
+<option value="2">AR</option>
+</select>
+</header>
+
+<section class="hero">
+<div class="gold">SMART MENU EXPERIENCE</div>
+<h1>Maison Safran</h1>
+<p id="subtitle"></p>
+</section>
+
+<main>
+<h2 id="heading" class="gold"></h2>
+<input id="searchMenu" type="search" aria-label="Recherche"><div class="filters" id="filters"></div>
+<div class="grid" id="menu"></div>
+
+<section class="qr">
+<h2 class="gold">SMART QR CODE</h2>
+<div id="qrcode"></div>
+<p id="qrstatus"></p>
+<small>www.nawfix.com/smart-menu/</small>
+</section>
+</main>
+
+<footer>Powered by NAWFIX Smart Menu | Demo 2026</footer>
+
+<script>
+const categories=[
+['Tout','All','الكل'],
+['Petit-dejeuner','Breakfast','فطور'],
+['Plats','Meals','أطباق'],
+['Desserts','Desserts','حلويات'],
+['Boissons','Drinks','مشروبات']
+];
+
+const dishes=[
+{
+name:['Petit-dejeuner Signature','Signature Breakfast','فطور مميز'],
+price:45,cat:1,
+photo:'1533089860892-a7c6f0a88666'
+},
+{
+name:['Burger Signature','Signature Burger','برغر مميز'],
+price:65,cat:2,
+photo:'1568901346375-23c9450c58cd'
+},
+{
+name:['Pizza Maison','Homemade Pizza','بيتزا الدار'],
+price:60,cat:2,
+photo:'1574071318508-1cdbab80d002'
+},
+{
+name:['Pancakes Gourmands','Pancakes','بان كيك'],
+price:35,cat:3,
+photo:'1528207776546-365bb710ee93'
+},
+{
+name:['Cappuccino','Cappuccino','كابتشينو'],
+price:25,cat:4,
+photo:'1509042239860-f550ce710b93'
+},
+{
+name:["Jus d'orange",'Orange Juice','عصير البرتقال'],
+price:20,cat:4,
+photo:'1600271886742-f049cd451bba'
+}
+];
+
+// NAWFIX_MULTI_V13
+
+const restaurants = {
+'maison-safran': {
+name:'Maison Safran'
+},
+'cafe-atlas': {
+name:'Cafe Atlas'
+}
+};
+
+const requestedRestaurant =
+new URLSearchParams(location.search).get('restaurant');
+
+const restaurantId =
+Object.prototype.hasOwnProperty.call(
+restaurants,requestedRestaurant
+)
+? requestedRestaurant : 'maison-safran';
+
+const restaurant = restaurants[restaurantId];
+
+const publicMenuUrl =
+'https://www.nawfix.com/smart-menu/?restaurant='
++ encodeURIComponent(restaurantId) + '&cloud=1';
+
+document.title = restaurant.name + ' | NAWFIX';
+document.querySelector('.hero h1').textContent =
+restaurant.name;
+
+document.querySelector('.qr small').textContent =
+publicMenuUrl;
+
+if(restaurantId==='cafe-atlas'){
+dishes.splice(0,dishes.length,
+{
+name:['Petit-dejeuner Atlas','Atlas Breakfast','فطور أطلس'],
+price:30,cat:1,
+photo:'1533089860892-a7c6f0a88666'
+},
+{
+name:['Burger Atlas','Atlas Burger','برغر أطلس'],
+price:40,cat:2,
+photo:'1568901346375-23c9450c58cd'
+},
+{
+name:['Pancakes','Pancakes','بان كيك'],
+price:25,cat:3,
+photo:'1528207776546-365bb710ee93'
+},
+{
+name:['Cappuccino','Cappuccino','كابتشينو'],
+price:18,cat:4,
+photo:'1509042239860-f550ce710b93'
+}
+);
+}
+
+// NAWFIX_CLOUD_V175
+
+const cloudMode =
+/* NAWFIX_QR_V177 */
+(new URLSearchParams(location.search).get('cloud')==='1' ||
+(location.protocol==='https:' &&
+!['localhost','127.0.0.1'].includes(location.hostname)));
+
+const cloudUrl =
+'https://jmhzwdgtibrbjzjcuaxa.supabase.co';
+
+const cloudKey =
+'sb_publishable_a-NzNU-I_rMOH7pkN-nCgQ_Oeb3wId0';
+
+function escapeMenuText(value){
+return String(value).replace(/[&<>"']/g,c=>({
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
+}[c]));
+}
+
+if(cloudMode){
+dishes.length=0;
+}
+
+let language=0;
+let category=0;
+
+function normalizeText(value){
+return String(value).normalize('NFD')
+.replace(/[\u0300-\u036f]/g,'').toLowerCase();
+}
+
+function matchesSearch(d){
+const q=normalizeText(document.getElementById('searchMenu').value.trim());
+return d.name.some(n=>normalizeText(n).includes(q));
+}
+
+document.getElementById('searchMenu')
+.addEventListener('input',()=>render());
+
+function render(){
+document.documentElement.lang=['fr','en','ar'][language];
+document.documentElement.dir=language===2?'rtl':'ltr';
+
+document.getElementById('subtitle').textContent=[
+'Une experience gourmande.',
+'A delicious experience.',
+'تجربة ذوق مميزة'
+][language];
+
+document.getElementById('heading').textContent=[
+'Notre carte','Our Menu','قائمة الطعام'
+][language];
+
+document.getElementById('filters').innerHTML=
+categories.map((c,i)=>`<button class="${category===i?'active':''}" onclick="choose(${i})">${c[language]}</button>`).join('');
+
+document.getElementById('menu').innerHTML=
+dishes.filter(d=>d.available!==false&&(category===0||d.cat===category)&&matchesSearch(d))
+.map(d=>`
+<article class="item">
+<img loading="lazy" alt="${escapeMenuText(d.name[language])}" src="https://images.unsplash.com/photo-${d.photo}?w=600&auto=format&fit=crop">
+<div class="info">
+<h3>${escapeMenuText(d.name[language])}</h3>
+<div class="price">${d.price} DH</div>
+</div>
+</article>
+`).join('');
+}
+
+function choose(i){
+category=i;
+render();
+}
+
+document.getElementById('lang').onchange=e=>{
+language=Number(e.target.value);
+render();
+};
+
+render();
+
+if(typeof QRCode!=='undefined'){
+new QRCode(document.getElementById('qrcode'),{
+text:publicMenuUrl,
+width:160,
+height:160
+});
+}
+
+document.getElementById('qrstatus').textContent=
+'Scannez pour consulter le menu en ligne.';
+</script>
+<!-- NAWFIX_ADMIN_V11 -->
+<script>
+if(!cloudMode && (location.protocol==='file:' || ['localhost','127.0.0.1'].includes(location.hostname))){
+
+// NAWFIX_DATABASE_V15
+const central=location.origin==='http://127.0.0.1:3031';
+const api='/api/menu?restaurant='+encodeURIComponent(restaurantId);
+const key=restaurantId==='maison-safran'?'nawfix-menu-demo-v11':'nawfix-menu-'+restaurantId;
+
+try{
+const saved=central?null:JSON.parse(localStorage.getItem(key)||'null');
+if(Array.isArray(saved)){
+dishes.forEach((d,i)=>{
+const s=saved[i];
+if(s && Number.isFinite(s.price) && s.price>=0){
+d.price=s.price;
+d.available=s.available!==false;
+}
+});
+}
+}catch(e){}
+
+render();
+
+const btn=document.createElement('button');
+btn.textContent='Administration';
+btn.style.margin='10px';
+document.querySelector('header').appendChild(btn);
+
+const panel=document.createElement('section');
+
+panel.style.cssText='display:none;max-width:900px;margin:20px auto;padding:25px;background:#191919;border:1px solid #d4af70;border-radius:20px';
+
+panel.innerHTML=`
+<h2 class="gold">NAWFIX BUSINESS STUDIO</h2>
+<p>Gestion du menu - Demo locale</p>
+<div id="adminRows"></div>
+<button id="saveMenu">Enregistrer</button>
+<button id="closeAdmin">Fermer</button>
+<p id="adminStatus"></p>`;
+
+document.querySelector('main').prepend(panel);
+
+function openAdmin(){
+panel.style.display='block';
+
+document.getElementById('adminRows').innerHTML=
+dishes.map((d,i)=>`
+<div style="padding:18px;border-bottom:1px solid #494033">
+<h3>${d.name[0]}</h3>
+<label>Prix (DH)</label>
+<input id="price${i}" type="number" min="0" step="0.5"
+value="${d.price}"
+style="width:100px;padding:10px;border-radius:8px">
+<label style="margin:10px">
+<input id="available${i}" type="checkbox"
+${d.available!==false?'checked':''}>
+Disponible
+</label>
+</div>`).join('');
+
+panel.scrollIntoView({behavior:'smooth'});
+}
+
+const ready = central ? fetch(api)
+.then(r=>{
+if(!r.ok) throw Error('Database unavailable');
+return r.json();
+})
+.then(data=>{
+if(Array.isArray(data.values)){
+data.values.forEach((v,i)=>{
+if(dishes[i]) Object.assign(dishes[i],v);
+});
+render();
+}
+return true;
+})
+.catch(()=>false) : Promise.resolve(true);
+
+btn.onclick=async()=>{
+if(!(await ready)){
+alert('Base de donnees indisponible');
+return;
+}
+openAdmin();
+};
+
+document.getElementById('closeAdmin').onclick=()=>{
+panel.style.display='none';
+};
+
+document.getElementById('saveMenu').onclick=async()=>{
+const values=dishes.map((d,i)=>({
+price:document.getElementById('price'+i).valueAsNumber,
+available:document.getElementById('available'+i).checked
+}));
+
+if(values.some(v=>!Number.isFinite(v.price)||v.price<0)){
+document.getElementById('adminStatus').textContent='Prix invalide';
+return;
+}
+
+if(central){
+try{
+const code = document.getElementById('restaurantAccess').value.trim();
+
+if(!code){
+document.getElementById('adminStatus').textContent =
+'Veuillez saisir votre code restaurant.';
+return;
+}
+
+const response=await fetch(api,{
+method:'PUT',
+headers:{'Content-Type':'application/json','X-NAWFIX-Access':code},
+body:JSON.stringify(values)
+});
+if(response.status===401){
+document.getElementById('adminStatus').textContent =
+'Code restaurant incorrect.';
+return;
+}
+if(!response.ok) throw Error('Save failed');
+}catch(e){
+document.getElementById('adminStatus').textContent=
+'Erreur de sauvegarde SQLite';
+return;
+}
+}
+
+values.forEach((v,i)=>Object.assign(dishes[i],v));
+
+let saved=true;
+try{
+if(!central) localStorage.setItem(key,JSON.stringify(values));
+}catch(e){saved=false;}
+
+render();
+
+document.getElementById('adminStatus').textContent=
+saved?(central?'SQLite : sauvegarde reussie !':'Modifications enregistrees localement !'):
+'Modifications appliquees pour cette session.';
+};
+}
+</script>
+<script>
+function updateSearchLanguage(){
+document.getElementById('searchMenu').placeholder=[
+'Rechercher un plat...',
+'Search for a dish...',
+'ابحث عن طبق...'
+][language];
+}
+updateSearchLanguage();
+
+document.getElementById('lang')
+.addEventListener('change',updateSearchLanguage);
+
+const qrButton=document.createElement('button');
+qrButton.textContent='Telecharger QR Code';
+document.querySelector('.qr').appendChild(qrButton);
+
+qrButton.onclick=()=>{
+const source=document.querySelector('#qrcode canvas');
+
+if(!source){
+alert('QR Code indisponible');
+return;
+}
+
+const canvas=document.createElement('canvas');
+canvas.width=source.width*3+144;
+canvas.height=source.height*3+144;
+
+const ctx=canvas.getContext('2d');
+ctx.fillStyle='white';
+ctx.fillRect(0,0,canvas.width,canvas.height);
+ctx.imageSmoothingEnabled=false;
+ctx.drawImage(source,72,72,source.width*3,source.height*3);
+
+const a=document.createElement('a');
+a.download='NAWFIX-SMART-MENU-QR.png';
+a.href=canvas.toDataURL('image/png');
+a.click();
+};
+</script>
+<script>
+if(!cloudMode && (location.protocol==='file:' || ['localhost','127.0.0.1'].includes(location.hostname))){
+
+const studio=document.createElement('section');
+
+studio.style.cssText=
+'padding:20px;margin-bottom:20px;background:#191919;border:1px solid #80663d;border-radius:16px';
+
+studio.innerHTML=`
+<h2 class="gold">NAWFIX RESTAURANT STUDIO</h2>
+<p>Gestion multi-restaurants - Demo locale</p>
+<label for="restaurantSelect">Restaurant : </label>
+<select id="restaurantSelect"></select>
+<p>Restaurant actif : <strong id="activeRestaurant"></strong></p>`;
+
+document.querySelector('main').prepend(studio);
+
+const select=document.getElementById('restaurantSelect');
+
+Object.entries(restaurants).forEach(([id,r])=>{
+select.add(new Option(r.name,id));
+});
+
+select.value=restaurantId;
+
+document.getElementById('activeRestaurant')
+.textContent=restaurant.name;
+
+select.onchange=()=>{
+const url=new URL(location.href);
+url.searchParams.set('restaurant',select.value);
+location.href=url.href;
+};
+}
+</script>
+<!-- NAWFIX_SECURITY_V16 -->
+<script>
+if(!cloudMode && location.origin==='http://127.0.0.1:3031'){
+const save=document.getElementById('saveMenu');
+
+if(save){
+const input=document.createElement('input');
+input.type='password';
+input.id='restaurantAccess';
+input.placeholder='Code restaurant';
+input.setAttribute('aria-label','Code restaurant');
+input.autocomplete='off';
+input.style.cssText=
+'display:block;width:100%;padding:14px;margin:15px 0;background:#222;color:white;border:1px solid #d4af70;border-radius:10px';
+
+save.before(input);
+}
+}
+</script>
+<script>
+if(cloudMode){
+
+const status=document.createElement('div');
+
+status.style.cssText=
+'padding:15px;margin-bottom:20px;border:1px solid #80663d;border-radius:12px;background:#191919;color:#d4af70';
+
+document.querySelector('main').prepend(status);
+
+async function loadCloudMenu(){
+
+status.textContent='Connexion NAWFIX CLOUD...';
+
+try{
+
+const url=new URL(
+cloudUrl+'/rest/v1/smart_menu_items'
+);
+
+url.searchParams.set(
+'restaurant_id','eq.'+restaurantId
+);
+
+url.searchParams.set(
+'select',
+'item_id,name_fr,name_en,name_ar,category,price,available,photo'
+);
+
+url.searchParams.set('available','eq.true');
+url.searchParams.set('order','item_id.asc');
+
+const response=await fetch(url,{
+headers:{apikey:cloudKey},
+cache:'no-store'
+});
+
+if(!response.ok){
+throw new Error('HTTP '+response.status);
+}
+
+const data=await response.json();
+
+const items=data.map(p=>({
+id:p.item_id,
+name:[p.name_fr,p.name_en,p.name_ar],
+price:Number(p.price),
+cat:Number(p.category),
+available:p.available,
+photo:/^[0-9]+-[a-f0-9]+$/.test(p.photo||'')
+?p.photo:'1517248135467-4c7edcad34c4'
+}));
+
+dishes.splice(0,dishes.length,...items);
+
+render();
+
+status.textContent=
+'NAWFIX CLOUD ONLINE | '+items.length+' produits';
+
+status.style.color='#79d98b';
+
+}catch(error){
+
+dishes.length=0;
+render();
+
+status.textContent=
+'Connexion impossible. Actualisez la page.';
+
+status.style.color='#ff7777';
+
+console.error(error);
+}
+}
+
+loadCloudMenu();
+}
+</script>
+<!-- NAWFIX_AUTH_V176 -->
+
+<style>
+#cloudAdmin{
+max-width:850px;
+margin:20px auto;
+padding:25px;
+background:#191919;
+border:1px solid #d4af70;
+border-radius:20px;
+}
+#cloudAdmin input:not([type=checkbox]){
+width:100%;
+padding:14px;
+margin:8px 0;
+border:1px solid #80663d;
+border-radius:10px;
+background:#222;
+color:white;
+font-size:16px;
+}
+#cloudAdmin article{
+padding:18px;
+border-bottom:1px solid #51432c;
+}
+#cloudAdmin button{
+margin:10px 0;
+}
+</style>
+
+<script>
+if(cloudMode &&
+new URLSearchParams(location.search).get('admin')==='1'){
+
+(()=>{
+let token=null;
+
+const panel=document.createElement('section');
+panel.id='cloudAdmin';
+
+panel.innerHTML=`
+<h2 class="gold">NAWFIX RESTAURANT STUDIO</h2>
+<p>Espace restaurant</p>
+
+<form id="cloudLogin">
+<input id="loginEmail" type="email"
+placeholder="Email professionnel"
+autocomplete="username" required>
+
+<input id="loginPassword" type="password"
+placeholder="Mot de passe"
+autocomplete="current-password" required>
+
+<button type="submit">Connexion</button>
+</form>
+
+<p id="authStatus" role="status"></p>
+
+<div id="cloudProducts"></div>
+
+<button id="cloudLogout" hidden>
+Deconnexion
+</button>
+
+<a id="publicPreview" style="color:#d4af70">
+Voir le menu client
+</a>
+`;
+
+document.querySelector('main').prepend(panel);
+
+const $=id=>document.getElementById(id);
+
+const preview=new URL(location.href);
+preview.searchParams.delete('admin');
+$('publicPreview').href=preview.href;
+
+async function request(path,options={}){
+const headers={
+apikey:cloudKey,
+...(options.headers||{})
+};
+
+if(token){
+headers.Authorization='Bearer '+token;
+}
+
+const response=await fetch(cloudUrl+path,{
+...options,headers,cache:'no-store'
+});
+
+if(!response.ok){
+throw Error('HTTP '+response.status);
+}
+
+if(response.status===204)return null;
+return response.json();
+}
+
+function reset(){
+token=null;
+$('cloudProducts').replaceChildren();
+$('cloudLogin').hidden=false;
+$('cloudLogout').hidden=true;
+$('loginPassword').value='';
+}
+
+$('cloudLogin').onsubmit=async e=>{
+e.preventDefault();
+
+const submit=e.target.querySelector('button');
+submit.disabled=true;
+
+$('authStatus').textContent='Connexion...';
+
+try{
+const password=$('loginPassword').value;
+$('loginPassword').value='';
+
+const session=await request(
+'/auth/v1/token?grant_type=password',{
+method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({
+email:$('loginEmail').value.trim(),
+password
+})
+});
+
+token=session.access_token;
+
+if(!token)throw Error('Session invalide');
+
+const membership=await request(
+'/rest/v1/smart_restaurant_members?select=restaurant_id&restaurant_id=eq.'+
+encodeURIComponent(restaurantId)
+);
+
+if(!membership.length){
+throw Error('Acces refuse pour ce restaurant');
+}
+
+const products=await request(
+'/rest/v1/smart_menu_items?restaurant_id=eq.'+
+encodeURIComponent(restaurantId)+
+'&select=item_id,name_fr,price,available&order=item_id.asc'
+);
+
+$('cloudProducts').replaceChildren();
+
+products.forEach(p=>{
+const row=document.createElement('article');
+
+const title=document.createElement('h3');
+title.textContent=p.name_fr;
+
+const price=document.createElement('input');
+price.type='number';
+price.min='0';
+price.max='100000';
+price.step='0.01';
+price.value=p.price;
+price.setAttribute('aria-label','Prix en DH');
+
+const available=document.createElement('input');
+available.type='checkbox';
+available.checked=p.available;
+
+const label=document.createElement('label');
+label.append(available,' Disponible');
+
+const save=document.createElement('button');
+save.textContent='Enregistrer';
+
+const message=document.createElement('p');
+message.setAttribute('role','status');
+
+save.onclick=async()=>{
+if(!token)return;
+
+if(!price.value || !price.checkValidity()){
+message.textContent='Prix invalide';
+return;
+}
+
+save.disabled=true;
+
+try{
+const result=await request(
+'/rest/v1/smart_menu_items?restaurant_id=eq.'+
+encodeURIComponent(restaurantId)+
+'&item_id=eq.'+encodeURIComponent(p.item_id),{
+method:'PATCH',
+headers:{
+'Content-Type':'application/json',
+'Prefer':'return=representation'
+},
+body:JSON.stringify({
+price:Number(price.value),
+available:available.checked
+})
+});
+
+if(!Array.isArray(result)||result.length!==1){
+throw Error('Modification refusee');
+}
+
+message.textContent='Enregistre dans NAWFIX CLOUD';
+message.style.color='#79d98b';
+
+}catch(error){
+message.textContent='Erreur : '+error.message;
+message.style.color='#ff7777';
+}finally{
+save.disabled=false;
+}
+};
+
+row.append(title,price,label,
+document.createElement('br'),save,message);
+
+$('cloudProducts').appendChild(row);
+});
+
+$('cloudLogin').hidden=true;
+$('cloudLogout').hidden=false;
+$('authStatus').textContent=
+'Connecte : '+restaurant.name;
+$('authStatus').style.color='#79d98b';
+
+}catch(error){
+reset();
+$('authStatus').textContent=
+'Connexion refusee : '+error.message;
+$('authStatus').style.color='#ff7777';
+}finally{
+submit.disabled=false;
+}
+};
+
+$('cloudLogout').onclick=async()=>{
+try{
+await request('/auth/v1/logout?scope=local',{
+method:'POST'
+});
+}catch(error){}
+finally{
+reset();
+$('authStatus').textContent='Deconnecte';
+}
+};
+
+})();
+}
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
