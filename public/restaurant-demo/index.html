@@ -3,477 +3,341 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NAWFIX Restaurant | Demo</title>
-<style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-    margin:0;
-    font-family:Arial,sans-serif;
-    background:#0f1115;
-    color:#fff
-}
-a{text-decoration:none}
-main{
-    max-width:1180px;
-    margin:auto;
-    padding:24px
-}
-header{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:20px;
-    padding:12px 0 22px;
-    border-bottom:1px solid rgba(212,176,106,.25)
-}
-.logo{
-    color:#d4b06a;
-    font-size:30px;
-    font-weight:800;
-    letter-spacing:4px
-}
-.top-link{
-    color:#d4b06a;
-    border:1px solid rgba(212,176,106,.35);
-    padding:12px 18px;
-    border-radius:12px
-}
-.hero{
-    display:grid;
-    grid-template-columns:1.1fr .9fr;
-    gap:28px;
-    align-items:center;
-    padding:50px 0 30px
-}
-.tag{
-    color:#d4b06a;
-    letter-spacing:3px;
-    font-size:13px;
-    text-transform:uppercase
-}
-h1{
-    font-size:clamp(34px,6vw,60px);
-    line-height:1.05;
-    margin:12px 0 18px
-}
-.lead{
-    color:#d2d2d2;
-    line-height:1.8;
-    font-size:17px;
-    max-width:640px
-}
-.hero-actions{
-    display:flex;
-    gap:14px;
-    flex-wrap:wrap;
-    margin-top:25px
-}
-.btn{
-    display:inline-block;
-    padding:15px 22px;
-    border-radius:12px;
-    font-weight:700;
-    transition:.2s ease
-}
-.btn-gold{
-    background:#d4b06a;
-    color:#111
-}
-.btn-dark{
-    border:1px solid rgba(212,176,106,.35);
-    color:#fff;
-    background:rgba(255,255,255,.03)
-}
-.btn:hover{transform:translateY(-1px)}
-
-.visual-card{
-    background:linear-gradient(180deg,#171a20,#121419);
-    border:1px solid rgba(212,176,106,.28);
-    border-radius:24px;
-    padding:22px;
-    box-shadow:0 20px 60px rgba(0,0,0,.35)
-}
-.visual-top{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    margin-bottom:18px
-}
-.visual-title{
-    color:#d4b06a;
-    font-weight:800;
-    letter-spacing:1px
-}
-.mock-grid{
-    display:grid;
-    grid-template-columns:1fr 180px;
-    gap:18px;
-    align-items:stretch
-}
-.menu-phone{
-    background:#0f1115;
-    border:1px solid rgba(212,176,106,.25);
-    border-radius:24px;
-    padding:18px
-}
-.phone-bar{
-    width:70px;
-    height:6px;
-    border-radius:999px;
-    background:#333;
-    margin:0 auto 18px
-}
-.menu-screen{
-    display:grid;
-    gap:12px
-}
-.menu-item{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:14px;
-    background:#171a1f;
-    border:1px solid rgba(255,255,255,.05);
-    border-radius:16px;
-    padding:12px 14px
-}
-.menu-item strong{
-    display:block;
-    font-size:15px
-}
-.menu-item span{
-    color:#cfcfcf;
-    font-size:13px
-}
-.price{
-    color:#d4b06a;
-    font-weight:800;
-    white-space:nowrap
-}
-.qr-side{
-    display:flex;
-    flex-direction:column;
-    gap:16px
-}
-.qr-box{
-    background:#fff;
-    border-radius:18px;
-    padding:14px;
-    display:grid;
-    place-items:center;
-    min-height:180px
-}
-.fake-qr{
-    width:130px;
-    height:130px;
-    background:
-      linear-gradient(90deg,#000 10px,transparent 10px) 0 0/26px 26px,
-      linear-gradient(#000 10px,transparent 10px) 0 0/26px 26px,
-      linear-gradient(90deg,transparent 16px,#000 16px,#000 20px,transparent 20px) 0 0/26px 26px,
-      linear-gradient(transparent 16px,#000 16px,#000 20px,transparent 20px) 0 0/26px 26px,
-      #fff;
-    border:8px solid #000;
-    position:relative
-}
-.fake-qr:before,
-.fake-qr:after{
-    content:"";
-    position:absolute;
-    width:24px;
-    height:24px;
-    border:8px solid #000;
-    background:#fff
-}
-.fake-qr:before{top:8px;left:8px}
-.fake-qr:after{bottom:8px;right:8px}
-.qr-label{
-    background:#171a20;
-    border:1px solid rgba(212,176,106,.25);
-    border-radius:16px;
-    padding:16px;
-    text-align:center
-}
-.qr-label strong{
-    display:block;
-    color:#d4b06a;
-    margin-bottom:6px
-}
-.qr-label p{
-    margin:0;
-    color:#cfcfcf;
-    font-size:14px;
-    line-height:1.6
-}
-
-.section{
-    margin-top:32px;
-    background:#17191d;
-    border:1px solid rgba(212,176,106,.25);
-    border-radius:22px;
-    padding:28px
-}
-.section h2{
-    color:#d4b06a;
-    margin:0 0 12px
-}
-.features{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-    gap:16px;
-    margin-top:18px
-}
-.feature{
-    background:#111318;
-    border:1px solid rgba(255,255,255,.05);
-    border-radius:18px;
-    padding:18px
-}
-.feature h3{
-    margin:0 0 8px;
-    color:#fff
-}
-.feature p{
-    margin:0;
-    color:#cfcfcf;
-    line-height:1.6
-}
-
-.demo-box{
-    margin-top:18px;
-    background:#111318;
-    border:1px solid rgba(212,176,106,.22);
-    border-radius:20px;
-    padding:24px
-}
-.order-card{
-    background:#181b22;
-    border:1px solid rgba(255,255,255,.05);
-    border-radius:18px;
-    padding:18px;
-    margin-top:14px
-}
-.status{
-    font-size:28px;
-    color:#d4b06a;
-    font-weight:800;
-    margin:12px 0
-}
-.demo-actions{
-    display:flex;
-    gap:12px;
-    flex-wrap:wrap;
-    margin-top:14px
-}
-footer{
-    text-align:center;
-    color:#999;
-    padding:28px 0 10px
-}
-footer a{color:#d4b06a}
-
-@media (max-width: 900px){
-    .hero{
-        grid-template-columns:1fr;
-        padding-top:32px
-    }
-    .mock-grid{
-        grid-template-columns:1fr
-    }
-    .qr-box{min-height:150px}
-}
-</style>
+<meta name="description" content="NAWFIX Restaurant : menu digital, QR Code, commandes et gestion intelligente.">
+<title>NAWFIX Restaurant | Premium Experience</title>
+<link rel="stylesheet" href="demo-v3.css">
 </head>
-<body>
-<main>
 
-<header>
-    <div class="logo">NAWFIX</div>
-    <a class="top-link" href="/">Retour au site</a>
+<body>
+
+<header class="header">
+<a class="logo" href="/">NAWFIX<span>.</span></a>
+
+<nav>
+<a href="#menu">Menu</a>
+<a href="#tracking">Suivi</a>
+<a href="#business">Dashboard</a>
+<a href="/#contact">Contact</a>
+</nav>
 </header>
 
+<main>
+
 <section class="hero">
-    <div>
-        <div class="tag">Solution digitale pour restaurants</div>
-        <h1>Menu digital, QR Code et commandes en ligne.</h1>
-        <p class="lead">
-            NAWFIX Restaurant aide les restaurants a digitaliser leur menu,
-            simplifier la prise de commande, suivre les livraisons
-            et gerer leur activite depuis une interface moderne.
-        </p>
 
-        <div class="hero-actions">
-            <a class="btn btn-gold" href="#demo">Tester la demo</a>
-            <a class="btn btn-dark" href="/#contact">Demander une demonstration</a>
-        </div>
-    </div>
+<div class="hero-copy">
 
-    <div class="visual-card">
-        <div class="visual-top">
-            <div class="visual-title">NAWFIX Restaurant</div>
-            <div style="color:#cfcfcf;font-size:13px">Digital Menu + QR</div>
-        </div>
+<span class="tag">NAWFIX BUSINESS SOLUTIONS</span>
 
-        <div class="mock-grid">
-            <div class="menu-phone">
-                <div class="phone-bar"></div>
-                <div class="menu-screen">
-                    <div class="menu-item">
-                        <div>
-                            <strong>Burger Atlas</strong>
-                            <span>Burger premium maison</span>
-                        </div>
-                        <div class="price">40 DH</div>
-                    </div>
+<h1>Votre restaurant.<br>
+<span>Une nouvelle dimension.</span></h1>
 
-                    <div class="menu-item">
-                        <div>
-                            <strong>Pizza Royal</strong>
-                            <span>Pizza creme fraiche & fromage</span>
-                        </div>
-                        <div class="price">55 DH</div>
-                    </div>
+<p>
+Menu digital, commandes interactives, suivi des
+livraisons et pilotage commercial dans une
+solution intelligente.
+</p>
 
-                    <div class="menu-item">
-                        <div>
-                            <strong>Tacos Poulet</strong>
-                            <span>Tacos croustillant</span>
-                        </div>
-                        <div class="price">35 DH</div>
-                    </div>
+<div class="actions">
+<a class="btn" href="#menu">Tester la demo</a>
+<a class="btn secondary" href="/#contact">Demander un devis</a>
+</div>
 
-                    <div class="menu-item">
-                        <div>
-                            <strong>Jus Orange</strong>
-                            <span>Boisson fraiche</span>
-                        </div>
-                        <div class="price">18 DH</div>
-                    </div>
-                </div>
-            </div>
+<div class="chips">
+<span>Menu QR</span>
+<span>Live Tracking</span>
+<span>Business Dashboard</span>
+</div>
 
-            <div class="qr-side">
-                <div class="qr-box">
-                    <img src="qr-demo.png" alt="QR Code NAWFIX Demo" style="width:100%;max-width:185px;height:auto">
-                </div>
+</div>
 
-                <div class="qr-label">
-                    <strong>QR Digital</strong>
-                    <p>Scannez ce QR Code pour ouvrir la demonstration NAWFIX Restaurant.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+<div class="cinematic">
 
-<section class="section" id="demo">
-    <h2>Tester la demo</h2>
-    <p style="color:#cfcfcf;line-height:1.8;margin:0">
-        Simulation simple du parcours d'une commande dans un restaurant.
-    </p>
+<div class="glow"></div>
 
-    <div class="demo-box">
-        <h3 style="margin:0 0 8px">Commande DEMO-001</h3>
-        <div class="order-card">
-            <div><strong>Client :</strong> Atlas Client</div>
-            <div style="margin-top:8px"><strong>Produits :</strong> 2x Burger Atlas + 1x Jus Orange</div>
-            <div style="margin-top:8px"><strong>Total :</strong> 98 DH</div>
-            <div class="status" id="status">Commande recue</div>
-            <div id="desc" style="color:#cfcfcf;line-height:1.7">
-                La commande vient d'etre envoyee par le client.
-            </div>
+<div class="phone">
+<div class="phone-screen">
 
-            <div class="demo-actions">
-                <button class="btn btn-gold" id="next" type="button">Etape suivante</button>
-                <button class="btn btn-dark" id="reset" type="button">Recommencer</button>
-            </div>
-        </div>
-    </div>
+<div class="phone-logo">NAWFIX.</div>
+<small>CAFE ATLAS</small>
+
+<img class="phone-cover"
+src="burger.jpg" alt="Burger">
+
+<div class="phone-item">
+Burger Atlas <b>40 DH</b>
+</div>
+
+<img class="phone-cover small"
+src="pizza.jpg" alt="Pizza">
+
+<div class="phone-item">
+Pizza Royale <b>55 DH</b>
+</div>
+
+<a class="phone-btn" href="#menu">COMMANDER</a>
+
+</div>
+</div>
+
+<div class="qr-stand">
+<strong>SCAN & ORDER</strong>
+<img src="qr-demo.png" alt="QR Code de la demonstration">
+<small>MENU DIGITAL</small>
+</div>
+
+<div class="visual-label">DIGITAL RESTAURANT EXPERIENCE</div>
+
+</div>
+
 </section>
 
 <section class="section">
-    <h2>Fonctionnalites principales</h2>
-    <div class="features">
-        <div class="feature">
-            <h3>Menu QR</h3>
-            <p>Le client consulte le menu digital via smartphone.</p>
-        </div>
-        <div class="feature">
-            <h3>Commandes</h3>
-            <p>Reception et suivi des commandes en temps reel.</p>
-        </div>
-        <div class="feature">
-            <h3>Livraison</h3>
-            <p>Gestion simple du statut et des livreurs.</p>
-        </div>
-        <div class="feature">
-            <h3>Recu PDF</h3>
-            <p>Generation automatique des recus et documents.</p>
-        </div>
-    </div>
+
+<div class="section-heading">
+<span class="tag">01 / EXPERIENCE CLIENT</span>
+<h2>Un menu qui donne envie.</h2>
+<p>Testez le parcours de commande de vos clients.</p>
+</div>
+
+<div id="menu" class="menu-layout">
+
+<div class="products">
+
+<article class="product">
+<img src="burger.jpg" alt="Burger Atlas" loading="lazy">
+<div class="product-body">
+<small>BURGER</small>
+<h3>Burger Atlas</h3>
+<p>Burger maison, fromage et sauce signature.</p>
+<strong>40 DH</strong>
+<button data-add="0" class="btn">+ Ajouter</button>
+</div>
+</article>
+
+<article class="product">
+<img src="pizza.jpg" alt="Pizza Royale" loading="lazy">
+<div class="product-body">
+<small>PIZZA</small>
+<h3>Pizza Royale</h3>
+<p>Tomates, mozzarella et basilic.</p>
+<strong>55 DH</strong>
+<button data-add="1" class="btn">+ Ajouter</button>
+</div>
+</article>
+
+<article class="product">
+<img src="juice.jpg" alt="Jus orange" loading="lazy">
+<div class="product-body">
+<small>BOISSON</small>
+<h3>Jus d'orange</h3>
+<p>Jus frais presse.</p>
+<strong>18 DH</strong>
+<button data-add="2" class="btn">+ Ajouter</button>
+</div>
+</article>
+
+</div>
+
+<aside class="cart">
+
+<span class="tag">VOTRE COMMANDE</span>
+<h2>Panier</h2>
+
+<div id="cart-items"></div>
+
+<label for="mode">Type de commande</label>
+
+<select id="mode">
+<option value="table">Sur place</option>
+<option value="takeaway">A emporter</option>
+<option value="delivery">Livraison</option>
+</select>
+
+<div class="total-line">
+<span>Sous-total</span>
+<strong id="subtotal">0 DH</strong>
+</div>
+
+<div class="total-line">
+<span>Livraison</span>
+<strong id="delivery">0 DH</strong>
+</div>
+
+<div class="grand-total">
+<span>Total</span>
+<strong id="total">0 DH</strong>
+</div>
+
+<button id="order" class="btn full" disabled>
+Valider la commande demo
+</button>
+
+<p class="muted">
+Simulation uniquement. Aucun paiement reel.
+</p>
+
+</aside>
+
+</div>
+
 </section>
 
-<footer>
-    NAWFIX Restaurant Â· Maroc Â· <a href="/">Retour a l'accueil</a>
-</footer>
+<section id="tracking" class="section">
+
+<div class="section-heading">
+<span class="tag">02 / LIVE TRACKING</span>
+<h2>Suivez votre commande.</h2>
+<p>Une experience transparente, de la cuisine au client.</p>
+</div>
+
+<div class="panel tracking-panel">
+
+<div>
+<span class="tag">COMMANDE DEMONSTRATION</span>
+<h3 id="order-ref">Aucune commande</h3>
+<h2 id="status">En attente</h2>
+<p id="notice" role="status">
+Ajoutez des produits au panier pour commencer.
+</p>
+</div>
+
+<div id="timeline"></div>
+
+<div class="actions">
+<button id="next" class="btn" disabled>
+Etape suivante
+</button>
+
+<button id="receipt" class="btn secondary" disabled>
+Telecharger le recu PDF
+</button>
+
+<button id="reset" class="btn secondary">
+Recommencer
+</button>
+</div>
+
+</div>
+
+</section>
+
+<section id="business" class="section">
+
+<div class="section-heading">
+<span class="tag">03 / BUSINESS INTELLIGENCE</span>
+<h2>Pilotez votre restaurant.</h2>
+<p>Exemple de tableau de bord avec donnees fictives.</p>
+</div>
+
+<div class="panel">
+
+<div class="business-top">
+<div>
+<small>NAWFIX COMMAND CENTER</small>
+<h3>Cafe Atlas</h3>
+</div>
+<span class="live">DEMONSTRATION</span>
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<span>Ventes du jour</span>
+<strong id="sales">2 450 DH</strong>
+</div>
+
+<div class="stat">
+<span>Commandes terminees</span>
+<strong id="completed">34</strong>
+</div>
+
+<div class="stat">
+<span>Panier moyen</span>
+<strong id="average">72,06 DH</strong>
+</div>
+
+<div class="stat">
+<span>Commande demo active</span>
+<strong id="active">0</strong>
+</div>
+
+</div>
+
+<div class="dashboard-grid">
+
+<div class="chart-box">
+<h3>Performance de la semaine</h3>
+
+<div class="chart">
+<div><i class="b1"></i><small>Lun</small></div>
+<div><i class="b2"></i><small>Mar</small></div>
+<div><i class="b3"></i><small>Mer</small></div>
+<div><i class="b4"></i><small>Jeu</small></div>
+<div><i class="b5"></i><small>Ven</small></div>
+<div><i class="b6"></i><small>Sam</small></div>
+<div><i class="b7"></i><small>Dim</small></div>
+</div>
+
+<small>Graphique illustratif</small>
+</div>
+
+<div class="chart-box">
+<h3>Gestion centralisee</h3>
+<div class="feature-row">Menu QR multilingue</div>
+<div class="feature-row">Gestion des commandes</div>
+<div class="feature-row">Gestion des livreurs</div>
+<div class="feature-row">Documents PDF</div>
+<div class="feature-row">Multi-restaurants</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="qr-section panel">
+
+<div>
+<span class="tag">04 / SMART QR</span>
+<h2>Scannez. Decouvrez. Commandez.</h2>
+<p>Ouvrez cette demonstration directement
+depuis votre smartphone.</p>
+<a class="btn" href="qr-demo.png" download="NAWFIX-QR.png">
+Telecharger le QR Code
+</a>
+</div>
+
+<img src="qr-demo.png" alt="QR de la demonstration NAWFIX" loading="lazy">
+
+</section>
+
+<section class="cta">
+
+<span class="tag">TRANSFORMEZ VOTRE RESTAURANT</span>
+
+<h2>Passez au digital avec NAWFIX.</h2>
+
+<p>Une solution adaptable aux besoins de votre etablissement.</p>
+
+<a class="btn" href="/#contact">
+Demander une demonstration personnalisee
+</a>
+
+</section>
 
 </main>
 
-<script>
-const steps = [
-    {
-        title:'Commande recue',
-        desc:"La commande vient d'etre envoyee par le client."
-    },
-    {
-        title:'Commande acceptee',
-        desc:"Le restaurant a accepte la commande."
-    },
-    {
-        title:'En preparation',
-        desc:"La cuisine prepare la commande."
-    },
-    {
-        title:'Commande prete',
-        desc:"La commande est prete pour retrait ou livraison."
-    },
-    {
-        title:'En livraison',
-        desc:"Le livreur est en route vers le client."
-    },
-    {
-        title:'Commande terminee',
-        desc:"La commande a ete livree avec succes."
-    }
-];
+<footer>
+<a class="logo" href="/">NAWFIX.</a>
+<p>Restaurant Solutions - Maroc - 2026</p>
+<small>Demonstration commerciale - Donnees fictives</small>
+<p><a href="https://unsplash.com/license">Photos illustratives : Unsplash</a></p>
+</footer>
 
-let current = 0;
+<script src="jspdf-demo.js"></script>
+<script src="demo-v3.js"></script>
 
-const statusEl = document.getElementById('status');
-const descEl = document.getElementById('desc');
-const nextBtn = document.getElementById('next');
-const resetBtn = document.getElementById('reset');
-
-function renderStep(){
-    statusEl.textContent = steps[current].title;
-    descEl.textContent = steps[current].desc;
-    nextBtn.disabled = current === steps.length - 1;
-    nextBtn.style.opacity = current === steps.length - 1 ? '.5' : '1';
-}
-
-nextBtn.onclick = () => {
-    if (current < steps.length - 1) {
-        current++;
-        renderStep();
-    }
-};
-
-resetBtn.onclick = () => {
-    current = 0;
-    renderStep();
-};
-
-renderStep();
-</script>
 </body>
 </html>
