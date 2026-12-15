@@ -1,343 +1,57 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="NAWFIX Restaurant : menu digital, QR Code, commandes et gestion intelligente.">
-<title>NAWFIX Restaurant | Premium Experience</title>
-<link rel="stylesheet" href="demo-v3.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NAWFIX Restaurant | Menu digital &amp; gestion des commandes</title>
+<meta name="description" content="Découvrez NAWFIX Restaurant : menu digital, QR par table et démonstration du suivi des commandes pour les restaurants et cafés.">
+<meta name="theme-color" content="#101113">
+<!-- NAWFIX_RESTAURANT_PREMIUM_V4 -->
+<style>
+:root{color-scheme:dark;--bg:#101113;--panel:#191b1e;--line:#34312b;--gold:#e4bd77;--text:#f8f5ef;--muted:#bcb9b2;--green:#a3d6ae;--max:1120px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 'Segoe UI',system-ui,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:disabled{cursor:default;opacity:.5}a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.15}img{display:block;max-width:100%}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}.skip{position:absolute;left:12px;top:-100px;z-index:10;background:var(--gold);color:#15120e;padding:12px}.skip:focus{top:10px}.nav{position:sticky;top:0;z-index:8;background:#101113f5;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:2px}.brand small{display:block;font-size:10px;letter-spacing:1.6px;color:var(--muted);font-weight:500}.brand-mark{display:grid;place-items:center;border:1px solid #8f754a;border-radius:11px;width:38px;height:38px;color:var(--gold);font-size:22px;letter-spacing:0}.navlinks{display:flex;gap:24px;align-items:center;color:var(--muted);font-size:13px}.navlinks a:hover{color:var(--gold)}.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:44px;padding:11px 19px;border:1px solid #62523b;border-radius:9px;font-weight:700;font-size:14px;background:transparent;color:var(--text);transition:transform .22s,background .22s,box-shadow .22s}.btn.primary{background:var(--gold);color:#17130e;border-color:var(--gold)}.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 18px #0004}.btn.primary:hover{background:#f1d49d}.eyebrow{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}.hero{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:48px;padding:54px 0 34px}.hero h1{font-size:clamp(34px,4.2vw,52px);letter-spacing:-1.9px;margin:12px 0 16px}.hero h1 span{color:var(--gold)}.lead{color:var(--muted);max-width:53ch;font-size:16px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.hero-visual{width:min(100%,420px);justify-self:end;position:relative;margin:0;border:1px solid #685333;border-radius:16px;overflow:hidden;background:#171819;box-shadow:0 18px 42px #0005}.hero-visual .picture{overflow:hidden}.hero-visual img{width:100%;height:clamp(200px,23vw,270px);object-fit:cover;object-position:center;animation:hero-in .9s ease-out both}.hero-visual figcaption{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:11px 14px;color:var(--muted);font-size:11px}.hero-visual figcaption strong{color:var(--gold)}@keyframes hero-in{from{transform:scale(1.06);opacity:.6}to{transform:scale(1);opacity:1}}.strip{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;gap:12px}.strip div{display:flex;align-items:center;justify-content:center;gap:9px;color:var(--muted);font-size:13px}.strip div+div{border-left:1px solid var(--line)}.dot{width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none}.section{padding:48px 0 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:20px}.section h2{font-size:clamp(26px,3vw,34px);letter-spacing:-.8px;margin-top:6px}.section-head>p{color:var(--muted);font-size:14px;max-width:40ch}.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{min-width:0;margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel);transition:border-color .25s,transform .25s,box-shadow .25s}.thumb{overflow:hidden;background:#24201a}.card img{width:100%;height:130px;object-fit:cover;transition:transform .55s cubic-bezier(.2,.7,.3,1)}.card figcaption{padding:14px}.card h3{font-size:16px;margin:5px 0 8px}.card p{font-size:13px;color:var(--muted);line-height:1.55}.index{color:var(--gold);font-size:11px;letter-spacing:1px}.note{margin-top:12px;color:var(--muted);font-size:12px}.demo-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:16px}.demo-panel{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:22px;min-width:0}.label{color:var(--muted);font-size:12px}.order-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 16px}.order-top strong{font-size:16px}.badge{border:1px solid #74603d;border-radius:5px;padding:4px 8px;font-size:11px;color:var(--gold)}.item{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding:12px 0;font-size:14px}.item span{color:var(--muted)}.total{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px;font-weight:700}.total strong{color:var(--gold);font-size:22px}.status-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.status-top span{font-size:12px;color:var(--muted)}.bar{height:5px;background:#33312b;border-radius:9px;margin:14px 0 16px;overflow:hidden}.bar-fill{height:100%;width:16.6667%;background:var(--gold);transition:width .45s ease}.steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0;margin:0 0 16px}.steps li{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--muted);min-width:0;padding:7px 5px}.step-dot{flex:none;width:19px;height:19px;border:1px solid #77736c;border-radius:50%;display:grid;place-items:center;font-size:10px}.steps .done{color:var(--green)}.steps .done .step-dot{border-color:var(--green);color:var(--green)}.steps .active{color:var(--gold);font-weight:700}.steps .active .step-dot{background:var(--gold);color:#18130d;border-color:var(--gold)}.status{font-size:22px;color:var(--gold);margin:8px 0}.status.flash{animation:status-in .3s ease-out}@keyframes status-in{from{transform:translateY(5px);opacity:.5}to{transform:none;opacity:1}}#desc{font-size:13px;color:var(--muted);min-height:42px}.demo-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.demo-actions .btn{font-size:13px;padding:9px 12px}.cta{display:flex;justify-content:space-between;align-items:center;gap:24px;margin:44px 0 0;padding:25px 28px;border:1px solid #685333;border-radius:14px;background:linear-gradient(120deg,#262017,#17191b)}.cta h2{font-size:25px;letter-spacing:-.5px}.cta p{color:var(--muted);font-size:14px;margin-top:8px}.cta .btn{flex:none}footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px;padding:24px 0 32px}footer a:hover{color:var(--gold)}.reveal{opacity:1;transform:none}.reveal.motion-ready:not(.shown){opacity:.2;transform:translateY(16px)}.reveal.motion-ready{transition:opacity .55s ease,transform .55s ease;transition-delay:var(--delay,0ms)}.reveal.motion-ready.shown{opacity:1;transform:none}.reveal:focus-within{opacity:1!important;transform:none!important}
+@media(hover:hover){.card:hover{transform:translateY(-4px);border-color:#8f754a;box-shadow:0 10px 24px #0003}.card:hover img{transform:scale(1.045)}}
+@media(max-width:900px){.navlinks{gap:12px}.hero{gap:24px;padding-top:36px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.card img{height:135px}.demo-grid{grid-template-columns:1fr 1.2fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.wrap{width:calc(100% - 32px)}.nav-inner{min-height:60px;gap:8px}.navlinks{display:none}.brand{font-size:13px}.brand-mark{width:32px;height:32px;font-size:18px}.nav .btn{padding:8px 12px;font-size:12px}.hero{grid-template-columns:1fr;gap:20px;padding:30px 0 22px}.hero h1{font-size:36px;letter-spacing:-1.2px}.hero-visual{justify-self:center;width:100%;max-width:420px}.hero-visual img{height:190px}.lead{font-size:14px}.strip{gap:6px}.strip div{font-size:11px;text-align:center;line-height:1.4}.strip .dot{display:none}.section{padding-top:34px}.section-head{display:block}.section-head>p{margin-top:8px}.gallery{gap:10px}.card img{height:105px}.card figcaption{padding:10px}.card h3{font-size:14px}.card p{font-size:12px}.demo-grid{grid-template-columns:1fr}.demo-panel{padding:16px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.cta{display:block;padding:20px;margin-top:32px}.cta .btn{margin-top:16px}.cta h2{font-size:22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.reveal.motion-ready:not(.shown){opacity:1;transform:none}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="NAWFIX Restaurant — Votre restaurant, plus connecté">
+<meta property="og:description" content="Menu QR, gestion des tables et démonstration interactive du suivi des commandes.">
+<style>
+.hero-visual{isolation:isolate}.hero-visual .picture{position:relative}.hero-visual .picture::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,#fff2 48%,transparent 68%);transform:translateX(-120%);animation:nfx-sheen 2.2s .5s ease-in-out 1;pointer-events:none}@keyframes nfx-sheen{to{transform:translateX(120%)}}.card .thumb button{display:block;width:100%;padding:0;border:0;background:none;position:relative;color:white}.zoom-hint{position:absolute;bottom:7px;right:7px;padding:4px 8px;border-radius:6px;background:#101113e8;border:1px solid #ffffff50;font-size:11px;line-height:1.4}.card .thumb button:focus-visible{outline-offset:-4px}.faq-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}.faq-list details{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:0 16px}.faq-list summary{cursor:pointer;min-height:48px;padding:15px 0;font-weight:650;color:var(--text)}.faq-list summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.faq-list details[open] summary{color:var(--gold)}.faq-list details p{padding:0 0 15px;color:var(--muted);font-size:14px}.preview-dialog{width:min(760px,calc(100% - 32px));max-height:90dvh;padding:16px;border:1px solid #8f754a;background:#18191b;color:var(--text);border-radius:16px;overflow:auto}.preview-dialog::backdrop{background:#000c;backdrop-filter:blur(5px)}.preview-dialog[open]{animation:status-in .25s ease-out}.preview-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.preview-dialog img{width:100%;max-height:65dvh;object-fit:contain;background:#101113;border-radius:8px}.preview-dialog p{margin-top:10px;color:var(--muted);font-size:13px}.preview-controls{display:flex;justify-content:space-between;gap:8px;margin-top:12px}.navlinks{gap:16px}.card img{height:118px}.hero-visual img{height:clamp(180px,21vw,238px)}@media(max-width:650px){.faq-list{grid-template-columns:1fr}.card img{height:100px}.hero-visual img{height:180px}}@media(prefers-reduced-motion:reduce){.hero-visual .picture::after{animation:none;display:none}}
+</style>
 </head>
-
 <body>
-
-<header class="header">
-<a class="logo" href="/">NAWFIX<span>.</span></a>
-
-<nav>
-<a href="#menu">Menu</a>
-<a href="#tracking">Suivi</a>
-<a href="#business">Dashboard</a>
-<a href="/#contact">Contact</a>
-</nav>
-</header>
-
-<main>
-
-<section class="hero">
-
-<div class="hero-copy">
-
-<span class="tag">NAWFIX BUSINESS SOLUTIONS</span>
-
-<h1>Votre restaurant.<br>
-<span>Une nouvelle dimension.</span></h1>
-
-<p>
-Menu digital, commandes interactives, suivi des
-livraisons et pilotage commercial dans une
-solution intelligente.
-</p>
-
-<div class="actions">
-<a class="btn" href="#menu">Tester la demo</a>
-<a class="btn secondary" href="/#contact">Demander un devis</a>
-</div>
-
-<div class="chips">
-<span>Menu QR</span>
-<span>Live Tracking</span>
-<span>Business Dashboard</span>
-</div>
-
-</div>
-
-<div class="cinematic">
-
-<div class="glow"></div>
-
-<div class="phone">
-<div class="phone-screen">
-
-<div class="phone-logo">NAWFIX.</div>
-<small>CAFE ATLAS</small>
-
-<img class="phone-cover"
-src="burger.jpg" alt="Burger">
-
-<div class="phone-item">
-Burger Atlas <b>40 DH</b>
-</div>
-
-<img class="phone-cover small"
-src="pizza.jpg" alt="Pizza">
-
-<div class="phone-item">
-Pizza Royale <b>55 DH</b>
-</div>
-
-<a class="phone-btn" href="#menu">COMMANDER</a>
-
-</div>
-</div>
-
-<div class="qr-stand">
-<strong>SCAN & ORDER</strong>
-<img src="qr-demo.png" alt="QR Code de la demonstration">
-<small>MENU DIGITAL</small>
-</div>
-
-<div class="visual-label">DIGITAL RESTAURANT EXPERIENCE</div>
-
-</div>
-
-</section>
-
-<section class="section">
-
-<div class="section-heading">
-<span class="tag">01 / EXPERIENCE CLIENT</span>
-<h2>Un menu qui donne envie.</h2>
-<p>Testez le parcours de commande de vos clients.</p>
-</div>
-
-<div id="menu" class="menu-layout">
-
-<div class="products">
-
-<article class="product">
-<img src="burger.jpg" alt="Burger Atlas" loading="lazy">
-<div class="product-body">
-<small>BURGER</small>
-<h3>Burger Atlas</h3>
-<p>Burger maison, fromage et sauce signature.</p>
-<strong>40 DH</strong>
-<button data-add="0" class="btn">+ Ajouter</button>
-</div>
-</article>
-
-<article class="product">
-<img src="pizza.jpg" alt="Pizza Royale" loading="lazy">
-<div class="product-body">
-<small>PIZZA</small>
-<h3>Pizza Royale</h3>
-<p>Tomates, mozzarella et basilic.</p>
-<strong>55 DH</strong>
-<button data-add="1" class="btn">+ Ajouter</button>
-</div>
-</article>
-
-<article class="product">
-<img src="juice.jpg" alt="Jus orange" loading="lazy">
-<div class="product-body">
-<small>BOISSON</small>
-<h3>Jus d'orange</h3>
-<p>Jus frais presse.</p>
-<strong>18 DH</strong>
-<button data-add="2" class="btn">+ Ajouter</button>
-</div>
-</article>
-
-</div>
-
-<aside class="cart">
-
-<span class="tag">VOTRE COMMANDE</span>
-<h2>Panier</h2>
-
-<div id="cart-items"></div>
-
-<label for="mode">Type de commande</label>
-
-<select id="mode">
-<option value="table">Sur place</option>
-<option value="takeaway">A emporter</option>
-<option value="delivery">Livraison</option>
-</select>
-
-<div class="total-line">
-<span>Sous-total</span>
-<strong id="subtotal">0 DH</strong>
-</div>
-
-<div class="total-line">
-<span>Livraison</span>
-<strong id="delivery">0 DH</strong>
-</div>
-
-<div class="grand-total">
-<span>Total</span>
-<strong id="total">0 DH</strong>
-</div>
-
-<button id="order" class="btn full" disabled>
-Valider la commande demo
-</button>
-
-<p class="muted">
-Simulation uniquement. Aucun paiement reel.
-</p>
-
-</aside>
-
-</div>
-
-</section>
-
-<section id="tracking" class="section">
-
-<div class="section-heading">
-<span class="tag">02 / LIVE TRACKING</span>
-<h2>Suivez votre commande.</h2>
-<p>Une experience transparente, de la cuisine au client.</p>
-</div>
-
-<div class="panel tracking-panel">
-
-<div>
-<span class="tag">COMMANDE DEMONSTRATION</span>
-<h3 id="order-ref">Aucune commande</h3>
-<h2 id="status">En attente</h2>
-<p id="notice" role="status">
-Ajoutez des produits au panier pour commencer.
-</p>
-</div>
-
-<div id="timeline"></div>
-
-<div class="actions">
-<button id="next" class="btn" disabled>
-Etape suivante
-</button>
-
-<button id="receipt" class="btn secondary" disabled>
-Telecharger le recu PDF
-</button>
-
-<button id="reset" class="btn secondary">
-Recommencer
-</button>
-</div>
-
-</div>
-
-</section>
-
-<section id="business" class="section">
-
-<div class="section-heading">
-<span class="tag">03 / BUSINESS INTELLIGENCE</span>
-<h2>Pilotez votre restaurant.</h2>
-<p>Exemple de tableau de bord avec donnees fictives.</p>
-</div>
-
-<div class="panel">
-
-<div class="business-top">
-<div>
-<small>NAWFIX COMMAND CENTER</small>
-<h3>Cafe Atlas</h3>
-</div>
-<span class="live">DEMONSTRATION</span>
-</div>
-
-<div class="stats">
-
-<div class="stat">
-<span>Ventes du jour</span>
-<strong id="sales">2 450 DH</strong>
-</div>
-
-<div class="stat">
-<span>Commandes terminees</span>
-<strong id="completed">34</strong>
-</div>
-
-<div class="stat">
-<span>Panier moyen</span>
-<strong id="average">72,06 DH</strong>
-</div>
-
-<div class="stat">
-<span>Commande demo active</span>
-<strong id="active">0</strong>
-</div>
-
-</div>
-
-<div class="dashboard-grid">
-
-<div class="chart-box">
-<h3>Performance de la semaine</h3>
-
-<div class="chart">
-<div><i class="b1"></i><small>Lun</small></div>
-<div><i class="b2"></i><small>Mar</small></div>
-<div><i class="b3"></i><small>Mer</small></div>
-<div><i class="b4"></i><small>Jeu</small></div>
-<div><i class="b5"></i><small>Ven</small></div>
-<div><i class="b6"></i><small>Sam</small></div>
-<div><i class="b7"></i><small>Dim</small></div>
-</div>
-
-<small>Graphique illustratif</small>
-</div>
-
-<div class="chart-box">
-<h3>Gestion centralisee</h3>
-<div class="feature-row">Menu QR multilingue</div>
-<div class="feature-row">Gestion des commandes</div>
-<div class="feature-row">Gestion des livreurs</div>
-<div class="feature-row">Documents PDF</div>
-<div class="feature-row">Multi-restaurants</div>
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<section class="qr-section panel">
-
-<div>
-<span class="tag">04 / SMART QR</span>
-<h2>Scannez. Decouvrez. Commandez.</h2>
-<p>Ouvrez cette demonstration directement
-depuis votre smartphone.</p>
-<a class="btn" href="qr-demo.png" download="NAWFIX-QR.png">
-Telecharger le QR Code
-</a>
-</div>
-
-<img src="qr-demo.png" alt="QR de la demonstration NAWFIX" loading="lazy">
-
-</section>
-
-<section class="cta">
-
-<span class="tag">TRANSFORMEZ VOTRE RESTAURANT</span>
-
-<h2>Passez au digital avec NAWFIX.</h2>
-
-<p>Une solution adaptable aux besoins de votre etablissement.</p>
-
-<a class="btn" href="/#contact">
-Demander une demonstration personnalisee
-</a>
-
-</section>
-
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="nav"><div class="wrap nav-inner"><a class="brand" href="https://nawfix.com/" aria-label="NAWFIX, accueil"><span class="brand-mark" aria-hidden="true">N</span><span>NAWFIX<small>RESTAURANT</small></span></a><nav class="navlinks" aria-label="Navigation principale"><a href="#solutions">Solutions</a><a href="#demo">Démo</a><a href="#faq">FAQ</a><a href="https://nawfix.com/">Accueil</a></nav><a class="btn primary" href="https://nawfix.com/#contact">Demander un devis</a></div></header>
+<main id="main" class="wrap">
+<section class="hero" aria-labelledby="hero-title"><div class="reveal"><div class="eyebrow">Solutions digitales · Maroc</div><h1 id="hero-title">Votre restaurant.<br><span>Plus connecté.</span></h1><p class="lead">Un menu digital accessible par QR code, des commandes mieux organisées et une expérience pensée pour les cafés et restaurants.</p><div class="actions"><a class="btn primary" href="#demo">Tester la démo <span aria-hidden="true">↗</span></a><a class="btn" href="#solutions">Découvrir les solutions</a></div></div><figure class="hero-visual"><div class="picture"><img src="./nawfix-media/digital-menu.webp" width="1100" height="825" fetchpriority="high" alt="Illustration d'un menu digital sur smartphone dans un restaurant"></div><figcaption><strong>Menu digital &amp; QR</strong><span>Visuel conceptuel</span></figcaption></figure></section>
+<div class="strip" aria-label="Points clés"><div><span class="dot"></span>QR par table</div><div><span class="dot"></span>Menu sur smartphone</div><div><span class="dot"></span>Suivi des commandes</div></div>
+<section id="solutions" class="section" aria-labelledby="solutions-title"><div class="section-head reveal"><div><p class="eyebrow">01 / Les solutions</p><h2 id="solutions-title">De la table à la cuisine.</h2></div><p>Quatre usages pour simplifier le parcours client et le travail de votre équipe.</p></div><div class="gallery">
+<figure class="card reveal"><div class="thumb"><button type="button" class="preview-open"><img src="./nawfix-media/qr-menu.webp" width="1100" height="825" loading="lazy" decoding="async" alt="Support QR noir et or sur une table"><span class="zoom-hint" aria-hidden="true">Agrandir ↗</span></button></div><figcaption><span class="index">01 / QR</span><h3>QR Menu Premium</h3><p>Un accès au menu depuis chaque table.</p></figcaption></figure>
+<figure class="card reveal"><div class="thumb"><button type="button" class="preview-open"><img src="./nawfix-media/digital-menu.webp" width="1100" height="825" loading="lazy" decoding="async" alt="Concept de menu numérique sur smartphone"><span class="zoom-hint" aria-hidden="true">Agrandir ↗</span></button></div><figcaption><span class="index">02 / MENU</span><h3>Digital Menu</h3><p>Une consultation adaptée au smartphone.</p></figcaption></figure>
+<figure class="card reveal"><div class="thumb"><button type="button" class="preview-open"><img src="./nawfix-media/dashboard.webp" width="1100" height="825" loading="lazy" decoding="async" alt="Concept de tableau de bord sur tablette"><span class="zoom-hint" aria-hidden="true">Agrandir ↗</span></button></div><figcaption><span class="index">03 / GESTION</span><h3>Smart Dashboard</h3><p>Un aperçu de la gestion des tables et des commandes.</p></figcaption></figure>
+<figure class="card reveal"><div class="thumb"><button type="button" class="preview-open"><img src="./nawfix-media/kitchen.webp" width="1100" height="825" loading="lazy" decoding="async" alt="Concept d'écran de suivi des commandes en cuisine"><span class="zoom-hint" aria-hidden="true">Agrandir ↗</span></button></div><figcaption><span class="index">04 / CUISINE</span><h3>Kitchen Manager</h3><p>Une visualisation des étapes de préparation.</p></figcaption></figure>
+</div><p class="note">Visuels conceptuels générés par IA. Les QR représentés ne sont pas destinés à être scannés. Certaines fonctions, dont la synchronisation cloud des tables, restent en développement.</p></section>
+<section class="section" id="demo" aria-labelledby="demo-title"><div class="section-head reveal"><div><p class="eyebrow">02 / Démonstration interactive</p><h2 id="demo-title">Suivez une commande.</h2></div><p>Testez les six étapes du suivi, sans envoyer de commande réelle.</p></div><div class="demo-grid"><div class="demo-panel reveal"><div class="order-top"><strong>Commande DEMO-001</strong><span class="badge">Simulation</span></div><p class="label">Client : Atlas Client · Livraison</p><div class="item"><span>2 × Burger Atlas</span><strong>80 DH</strong></div><div class="item"><span>1 × Jus Orange</span><strong>18 DH</strong></div><div class="total"><span>Total démo</span><strong>98 DH</strong></div></div><div class="demo-panel reveal"><div class="status-top"><strong>Suivi de commande</strong><span id="counter">1 / 6</span></div><div class="bar" id="progress" role="progressbar" aria-label="Progression de la commande" aria-valuemin="0" aria-valuemax="6" aria-valuenow="1"><div class="bar-fill"></div></div><ol class="steps" id="steps"><li class="active" aria-current="step"><span class="step-dot">1</span>Reçue</li><li><span class="step-dot">2</span>Acceptée</li><li><span class="step-dot">3</span>Préparation</li><li><span class="step-dot">4</span>Prête</li><li><span class="step-dot">5</span>Livraison</li><li><span class="step-dot">6</span>Terminée</li></ol><div role="status" aria-live="polite"><h3 class="status" id="status">Commande reçue</h3><p id="desc">La commande vient d'être envoyée par le client.</p></div><div class="demo-actions"><button class="btn primary" id="next" type="button">Étape suivante →</button><button class="btn" id="auto" type="button" aria-pressed="false">Lecture auto</button><button class="btn" id="reset" type="button">Recommencer</button></div></div></div><noscript><p class="note">Activez JavaScript pour utiliser la simulation.</p></noscript><p class="note">Cette simulation fonctionne localement, sans Supabase ni paiement. Les modules de livraison et de reçu PDF sont présentés dans le projet global.</p></section>
+<section id="faq" class="section" aria-labelledby="faq-title"><div class="section-head reveal"><div><p class="eyebrow">03 / Questions fréquentes</p><h2 id="faq-title">Tout savoir avant de commencer.</h2></div><p>Des réponses simples pour préparer votre projet.</p></div><div class="faq-list reveal">
+<details><summary>Faut-il installer une application ?</summary><p>Le principe du menu QR est de consulter une page web sur smartphone, sans installer d’application dédiée.</p></details>
+<details><summary>Puis-je personnaliser mon menu ?</summary><p>Le contenu, les tarifs et l’identité visuelle peuvent être définis selon les besoins de votre établissement lors de la mise en place.</p></details>
+<details><summary>La démo envoie-t-elle une vraie commande ?</summary><p>Non. Elle simule les six étapes d’une commande, sans paiement ni envoi à un restaurant.</p></details>
+<details><summary>La solution est-elle déjà prête pour mon restaurant ?</summary><p>Une démonstration est disponible. La synchronisation cloud des tables et les tests de production restent à finaliser avant un déploiement réel.</p></details>
+<details><summary>Combien coûte la solution ?</summary><p>Le devis dépend du nombre de tables, du contenu du menu et des modules souhaités.</p></details>
+<details><summary>Comment demander une démonstration ?</summary><p>Utilisez le bouton de contact pour présenter votre établissement et vos besoins.</p></details>
+</div></section>
+<section class="cta reveal" aria-labelledby="cta-title"><div><p class="eyebrow">04 / Votre projet</p><h2 id="cta-title">Une solution adaptée à votre établissement.</h2><p>Parlons de votre carte, de vos tables et de votre organisation.</p></div><a class="btn primary" href="https://nawfix.com/#contact">Demander une démonstration ↗</a></section>
+<footer><span>© 2026 NAWFIX · Restaurant · Maroc</span><a href="https://nawfix.com/">Retour au site principal ↗</a></footer>
 </main>
-
-<footer>
-<a class="logo" href="/">NAWFIX.</a>
-<p>Restaurant Solutions - Maroc - 2026</p>
-<small>Demonstration commerciale - Donnees fictives</small>
-<p><a href="https://unsplash.com/license">Photos illustratives : Unsplash</a></p>
-</footer>
-
-<script src="jspdf-demo.js"></script>
-<script src="demo-v3.js"></script>
-
-</body>
-</html>
+<dialog id="photo-preview" class="preview-dialog" aria-labelledby="photo-title"><div class="preview-head"><h2 id="photo-title">Aperçu</h2><button class="btn" type="button" id="photo-close">Fermer ×</button></div><img id="photo-image" alt=""><p id="photo-desc"></p><div class="preview-controls"><button class="btn" id="photo-prev" type="button">← Précédent</button><button class="btn" id="photo-next" type="button">Suivant →</button></div></dialog>
+<script>
+(()=>{'use strict';const steps=[['Commande reçue',"La commande vient d'être envoyée par le client."],['Commande acceptée','Le restaurant a accepté la commande.'],['En préparation','La cuisine prépare la commande.'],['Commande prête','La commande est prête pour retrait ou livraison.'],['En livraison','Le livreur est en route vers le client.'],['Commande terminée','La commande a été livrée avec succès.']];let current=0,timer=null;const $=id=>document.getElementById(id),next=$('next'),auto=$('auto'),reset=$('reset'),status=$('status'),desc=$('desc'),list=Array.from($('steps').children);function stop(){if(timer!==null){clearInterval(timer);timer=null}auto.textContent='Lecture auto';auto.setAttribute('aria-pressed','false')}function render(animate=true){status.textContent=steps[current][0];desc.textContent=steps[current][1];$('counter').textContent=`${current+1} / ${steps.length}`;$('progress').setAttribute('aria-valuenow',String(current+1));$('progress').firstElementChild.style.width=`${(current+1)/steps.length*100}%`;list.forEach((el,i)=>{el.classList.toggle('done',i<current);el.classList.toggle('active',i===current);if(i===current)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');el.firstElementChild.textContent=i<current?'✓':String(i+1)});next.disabled=current===steps.length-1;auto.disabled=next.disabled;if(next.disabled)stop();if(animate){status.classList.remove('flash');void status.offsetWidth;status.classList.add('flash')}}function advance(){if(current<steps.length-1){current++;render()}}next.addEventListener('click',()=>{stop();advance()});reset.addEventListener('click',()=>{stop();current=0;render()});auto.addEventListener('click',()=>{if(timer!==null){stop();return}if(current===steps.length-1)return;auto.textContent='Pause';auto.setAttribute('aria-pressed','true');timer=setInterval(advance,1600)});document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});render(false);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window){const els=Array.from(document.querySelectorAll('.reveal'));const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');observer.unobserve(e.target)}})},{threshold:.12});els.forEach((el,i)=>{el.style.setProperty('--delay',`${Math.min(i%4*70,210)}ms`);el.classList.add('motion-ready');observer.observe(el)})}
+})();
+</script>
+<script>
+(()=>{'use strict';const dialog=document.querySelector('#photo-preview'),buttons=[...document.querySelectorAll('.preview-open')];if(typeof dialog.showModal!=='function'){buttons.forEach(b=>{b.disabled=true;b.querySelector('.zoom-hint').hidden=true});return}let selected=0,trigger=null;const title=document.querySelector('#photo-title'),img=document.querySelector('#photo-image'),desc=document.querySelector('#photo-desc'),close=document.querySelector('#photo-close');function display(i){selected=(i+buttons.length)%buttons.length;const b=buttons[selected],source=b.querySelector('img'),card=b.closest('figure');title.textContent=card.querySelector('h3').textContent;img.src=source.src;img.alt=source.alt;desc.textContent=card.querySelector('figcaption p').textContent+' · Visuel conceptuel ('+(selected+1)+'/'+buttons.length+')'}buttons.forEach((b,i)=>{b.setAttribute('aria-label','Agrandir : '+b.closest('figure').querySelector('h3').textContent);b.addEventListener('click',()=>{trigger=b;display(i);dialog.showModal();close.focus()})});close.addEventListener('click',()=>dialog.close());document.querySelector('#photo-prev').addEventListener('click',()=>display(selected-1));document.querySelector('#photo-next').addEventListener('click',()=>display(selected+1));dialog.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();display(selected+1)}if(e.key==='ArrowLeft'){e.preventDefault();display(selected-1)}});dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});dialog.addEventListener('close',()=>{if(trigger)trigger.focus()});})();
+</script>
+</body></html>
