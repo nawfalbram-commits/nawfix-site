@@ -1,0 +1,10 @@
+NAWFIX V18 — illustrative stock images, not NAWFIX premises or client work.
+The installer downloads them into public/assets/nx-v18/ before modifying the site.
+Hero: https://www.pexels.com/photo/stylish-modern-office-lounge-with-warm-lighting-30212568/
+Web: https://www.pexels.com/photo/modern-workspace-with-laptop-and-code-display-34804003/
+E-commerce: https://www.pexels.com/photo/golden-perfume-bottle-12999009/
+AI (illustration): https://www.pexels.com/photo/abstract-digital-circuitry-with-glowing-effects-30547568/
+Branding: https://www.pexels.com/photo/empty-business-cards-on-floor-6373925/
+Marketing: https://www.pexels.com/photo/crop-analyst-typing-on-laptop-while-working-with-graphs-4405367/
+License: https://www.pexels.com/license/
+Showreel: local montage of existing NAWFIX V17 demo screenshots, no audio.

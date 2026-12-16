@@ -1,0 +1,469 @@
+.nr-card{
+ position:relative;
+ overflow:hidden;
+ border:1px solid #9c7c43!important;
+ background:linear-gradient(145deg,#252016,#111)!important;
+ border-radius:18px!important;
+}
+.nr-visual{
+ display:block;
+ position:relative;
+ height:265px;
+ overflow:hidden;
+ isolation:isolate;
+ perspective:850px;
+ direction:ltr;
+ background:radial-gradient(ellipse at 48% 45%,#66502a,#1b1812 55%,#090909 90%);
+}
+.nr-visual:before{
+ content:"";
+ position:absolute;
+ width:95%;
+ height:40%;
+ left:2.5%;
+ bottom:2%;
+ border:1px solid #b9975266;
+ border-radius:50%;
+ background:#0004;
+ transform:rotateX(55deg);
+}
+.nr-phone{
+ position:absolute;
+ left:15%;
+ top:9%;
+ width:120px;
+ padding:6px;
+ border-radius:22px;
+ background:linear-gradient(135deg,#f1d59c,#826332,#d4b06a);
+ box-shadow:15px 28px 35px #0009;
+ transform:rotate(-9deg) rotateY(-14deg);
+ animation:nrFloat 4.5s ease-in-out;
+}
+.nr-screen{
+ background:#101114;
+ border-radius:17px;
+ padding:12px 8px;
+ color:#fff;
+}
+.nr-logo{
+ text-align:center;
+ color:#e6c47e;
+ font-size:12px;
+ letter-spacing:2px;
+ font-weight:800;
+}
+.nr-small{
+ text-align:center;
+ color:#ddd;
+ font-size:8px;
+ margin:5px 0 12px;
+}
+.nr-food{
+ display:flex;
+ align-items:center;
+ gap:6px;
+ padding:7px 4px;
+ margin:6px 0;
+ border-radius:7px;
+ background:#24211c;
+ font-size:8px;
+}
+.nr-food i{
+ font-style:normal;
+ font-size:22px;
+}
+.nr-food b{
+ display:block;
+ color:#d4b06a;
+ font-size:9px;
+}
+.nr-order{
+ display:block;
+ background:#d4b06a;
+ color:#111;
+ padding:6px;
+ margin-top:10px;
+ font-size:8px;
+ text-align:center;
+ border-radius:5px;
+ font-weight:bold;
+}
+.nr-qr{
+ position:absolute;
+ right:9%;
+ bottom:14%;
+ width:102px;
+ padding:9px;
+ border:1px solid #d4b06a;
+ border-radius:10px;
+ background:linear-gradient(140deg,#272117,#080808);
+ box-shadow:12px 20px 30px #0009;
+ transform:rotate(7deg) rotateY(-12deg);
+}
+.nr-qr img{
+ display:block;
+ width:100%;
+ height:auto;
+ border-radius:3px;
+ background:white;
+}
+.nr-qr span{
+ display:block;
+ margin:7px 0 0;
+ font-size:8px;
+ letter-spacing:1px;
+ text-align:center;
+ color:#e6c47e;
+}
+.nr-copy{
+ padding:23px;
+}
+.nr-copy h3{
+ font-size:23px;
+ color:#e6c47e;
+ margin:12px 0;
+}
+.nr-label{
+ color:#d4b06a;
+ letter-spacing:2px;
+ font-size:10px;
+}
+.nr-copy p{
+ font-size:14px;
+ line-height:1.7;
+ color:#ddd;
+ margin:0 0 18px;
+}
+.nr-button{
+ display:inline-block;
+ background:linear-gradient(125deg,#f0d69c,#b8924c);
+ color:#111!important;
+ padding:12px 18px;
+ border-radius:7px;
+ text-decoration:none;
+ font-weight:700;
+}
+.nr-card [lang="en"],
+.nr-card [lang="ar"]{display:none}
+html[lang="en"] .nr-card [lang="fr"],
+html[lang="ar"] .nr-card [lang="fr"]{display:none}
+html[lang="en"] .nr-card [lang="en"],
+html[lang="ar"] .nr-card [lang="ar"]{display:inline}
+@keyframes nrFloat{
+ 0%,100%{
+ transform:translateY(0) rotate(-9deg) rotateY(-14deg);
+ }
+ 50%{
+ transform:translateY(-11px) rotate(-5deg) rotateY(5deg);
+ }
+}
+@keyframes nrHover{
+ 0%,100%{
+ transform:translateY(0) rotate(-9deg) rotateY(-14deg);
+ }
+ 50%{
+ transform:translateY(-11px) rotate(-5deg) rotateY(5deg);
+ }
+}
+.nr-card:hover .nr-phone,
+.nr-card:focus-within .nr-phone{
+ animation:nrHover 4s ease-in-out;
+}
+@media(max-width:360px){
+ .nr-phone{left:8%}
+ .nr-qr{right:5%;width:85px}
+}
+@media(prefers-reduced-motion:reduce){
+ .nr-card *{animation:none!important;transition:none!important}
+}
+/* NAWFIX CINEMATIC FIX */
+
+.nr-phone {
+    top: 6%;
+    left: 18%;
+    transform-origin: top left;
+    transform: scale(.82) rotate(-9deg);
+    animation: nrCinema 5s ease-in-out;
+}
+
+.nr-card:hover .nr-phone,
+.nr-card:focus-within .nr-phone {
+    animation: nrCinema 5s ease-in-out;
+}
+
+.nr-qr {
+    right: 14%;
+    bottom: 17%;
+    transition: transform .6s ease;
+}
+
+.nr-card:hover .nr-qr {
+    transform: translateY(-5px) rotate(3deg);
+}
+
+@keyframes nrCinema {
+    0%,100% {
+        transform: scale(.82) rotate(-9deg);
+    }
+    50% {
+        transform: translateY(-5px) scale(.82) rotate(-5deg);
+    }
+}
+
+@media(max-width:360px) {
+    .nr-phone { left: 7%; }
+    .nr-qr { right: 6%; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .nr-card * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* NAWFIX MOTION V2 */
+
+.nr-visual {
+ background: linear-gradient(120deg,#000b,#0006),url("restaurant.jpg") center/cover;
+}
+
+.nr-card .nr-phone {
+ animation: nxPhone 5s ease-in-out 2;
+}
+
+.nr-card:hover .nr-phone {
+ animation: nxPhone 5s ease-in-out infinite;
+}
+
+.nr-card .nr-qr {
+ animation: nxQR 4s ease-in-out 2;
+}
+
+.nr-food i {
+ font-size:0;
+ width:30px;
+ height:30px;
+ flex-shrink:0;
+ border-radius:6px;
+ background-size:cover;
+ background-position:center;
+}
+
+.nr-food:nth-child(3) i {
+ background-image:url("burger.jpg");
+}
+
+.nr-food:nth-child(4) i {
+ background-image:url("pizza.jpg");
+}
+
+.nr-food:nth-child(5) i {
+ background-image:url("juice.jpg");
+}
+
+.nx17-preview,.nx-preview-card .project-art {
+ overflow:hidden;
+}
+
+.nx17-preview img,.nx-preview-card .project-art img {
+ transition:transform .8s ease;
+ animation:nxPhoto 7s ease-in-out 2;
+}
+
+.project:hover .nx17-preview img,
+.project:hover .project-art img {
+ transform:scale(1.08);
+}
+
+.project,.nr-card {
+ transition:box-shadow .4s ease;
+}
+
+.project:hover {
+ box-shadow:0 12px 35px #c9a45b30;
+}
+
+@keyframes nxPhone {
+ 0%,100% {transform:scale(.82) rotate(-9deg)}
+ 50% {transform:translateY(-10px) scale(.85) rotate(-4deg)}
+}
+
+@keyframes nxQR {
+ 0%,100% {transform:rotate(7deg)}
+ 50% {transform:translateY(-7px) rotate(3deg)}
+}
+
+@keyframes nxPhoto {
+ 0%,100% {transform:scale(1)}
+ 50% {transform:scale(1.05)}
+}
+
+@media(prefers-reduced-motion:reduce){
+ .project *,.nr-card * {
+ animation:none!important;
+ transition:none!important;
+ }
+}
+
+
+/* NAWFIX PREMIUM PORTFOLIO V15 */
+
+section.projects {
+ padding-top:45px;
+ padding-bottom:45px;
+}
+
+section.projects .grid {
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:22px;
+}
+
+section.projects .project:not([hidden]),
+.project.nx-preview-card,
+.project.nr-card {
+ display:flex;
+ flex-direction:column;
+ border-radius:16px;
+ overflow:hidden;
+ transition:transform .35s ease,box-shadow .35s ease;
+}
+
+.project[hidden] {
+ display:none!important;
+}
+
+.project:hover {
+ transform:translateY(-4px);
+ box-shadow:0 14px 35px #c9a66b22;
+}
+
+.project .content,
+.project .nr-copy,
+.project .project-caption {
+ flex:1;
+ display:flex;
+ flex-direction:column;
+ align-items:flex-start;
+ padding:22px;
+}
+
+.project .content p,
+.project .nr-copy p,
+.project .project-caption p {
+ flex:1;
+}
+
+.project .preview.nx17-preview,
+.project .project-art,
+.project .nr-visual {
+ width:100%;
+ height:auto;
+ min-height:220px;
+ aspect-ratio:16/10;
+ overflow:hidden;
+}
+
+.project .nx17-preview img,
+.project .project-art img {
+ display:block;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ transition:transform .8s ease;
+ animation:none;
+}
+
+.project:hover .nx17-preview img,
+.project:hover .project-art img {
+ transform:scale(1.06);
+}
+
+.nr-visual {
+ background:linear-gradient(120deg,#0008,#000b),
+ url('/assets/home-signature/restaurant-demo/restaurant.jpg') center/cover;
+}
+
+.nr-card .nr-phone {
+ left:12%;
+ top:8%;
+ transform:scale(.82) rotate(-7deg);
+ animation:nxPremiumPhone 4.5s ease-in-out 1;
+}
+
+.nr-card .nr-qr {
+ right:10%;
+ bottom:14%;
+ animation:nxPremiumQR 4.5s ease-in-out 1;
+}
+
+.nr-card:hover .nr-phone,
+.nr-card:focus-within .nr-phone {
+ animation:nxPremiumPhoneHover 4.5s ease-in-out 1;
+}
+
+.nr-food i {
+ display:block;
+ font-size:0;
+ width:27px;
+ height:27px;
+ flex-shrink:0;
+ border-radius:5px;
+ background-size:cover;
+ background-position:center;
+}
+
+.nr-food:nth-child(3) i {
+ background-image:url('/assets/home-signature/restaurant-demo/burger.jpg');
+}
+
+.nr-food:nth-child(4) i {
+ background-image:url('/assets/home-signature/restaurant-demo/pizza.jpg');
+}
+
+.nr-food:nth-child(5) i {
+ background-image:url('/assets/home-signature/restaurant-demo/juice.jpg');
+}
+
+@keyframes nxPremiumPhone {
+ 0%,100% {transform:scale(.82) rotate(-7deg)}
+ 50% {transform:translateY(-7px) scale(.84) rotate(-3deg)}
+}
+
+@keyframes nxPremiumPhoneHover {
+ 0%,100% {transform:scale(.82) rotate(-7deg)}
+ 50% {transform:translateY(-7px) scale(.84) rotate(-3deg)}
+}
+
+@keyframes nxPremiumQR {
+ 0%,100% {transform:rotate(7deg)}
+ 50% {transform:translateY(-6px) rotate(2deg)}
+}
+
+@media(max-width:1050px){
+ section.projects .grid {
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ }
+}
+
+@media(max-width:650px){
+ section.projects .grid {
+ grid-template-columns:1fr;
+ }
+ .project .content,
+ .project .nr-copy,
+ .project .project-caption {
+ padding:18px;
+ }
+}
+
+@media(prefers-reduced-motion:reduce){
+ .project,.project * {
+ animation:none!important;
+ transition:none!important;
+ }
+ .project:hover {
+ transform:none!important;
+ }
+}
+
