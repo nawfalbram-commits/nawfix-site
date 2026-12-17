@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script>
+(()=>{
+ const originalFetch=window.fetch.bind(window);
+
+ window.fetch=async function(input,options){
+  const response=await originalFetch(input,options);
+
+  try{
+   const address=new URL(
+    typeof input==='string'?input:input.url||input.toString(),
+    location.href
+   );
+
+   if(address.origin===location.origin &&
+      address.pathname==='/api/restaurant-order-demo' && response.ok){
+
+    const raw=await response.clone().json();
+    const result=Array.isArray(raw)?raw[0]:raw;
+
+    if(result && result.tracking_url){
+     setTimeout(()=>{
+      document.getElementById('nw-track-link')?.remove();
+      const a=document.createElement('a');
+      a.id='nw-track-link';
+      a.href=result.tracking_url;
+      a.target='_blank';
+      a.rel='noopener noreferrer';
+      a.textContent='Suivre ma commande';
+      a.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#d4b06a;color:#111;padding:18px 24px;border-radius:15px;z-index:99999;font-weight:bold;text-decoration:none;white-space:nowrap';
+      document.body.appendChild(a);
+     },300);
+    }
+   }
+  }catch{}
+  return response;
+ };
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAWFIX SMART CHECKOUT</title>
+<style>
+*{box-sizing:border-box}
+body{
+background:#101010;color:#eee;
+font:15px Arial,sans-serif;
+margin:0;padding:24px
+}
+main{max-width:650px;margin:auto}
+h1,h2,.gold{color:#d4af70}
+small{color:#aaa;letter-spacing:2px}
+section{
+background:#1b1b1b;padding:22px;
+border:1px solid #594a30;
+border-radius:16px;margin:18px 0
+}
+input,select,textarea,button{
+font:inherit;padding:13px;
+border:1px solid #80683f;
+border-radius:9px;
+background:#252525;color:#fff
+}
+input,select,textarea{width:100%;margin:8px 0 16px}
+label{display:block}
+button{cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+.item{
+display:flex;align-items:center;
+justify-content:space-between;
+gap:12px;padding:16px 0;
+border-bottom:1px solid #383838
+}
+.controls{display:flex;align-items:center;gap:9px}
+.total{font-size:29px;color:#d4af70;font-weight:bold}
+.submit{
+width:100%;background:#d4af70;
+color:#111;font-weight:bold;padding:17px
+}
+[hidden]{display:none!important}
+#message{overflow-wrap:anywhere;color:#d4af70}
+</style>
+
+<!-- NAWFIX_MEDIA_HD_PATCH -->
+<style>
+.nx-checkout-hero{display:flex;flex-direction:column;justify-content:flex-end;min-height:190px;padding:26px;border:1px solid #594a30;border-radius:18px;background:linear-gradient(90deg,#101010ed,#10101055),url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920&auto=format&fit=crop&q=85') center/cover;overflow:hidden}
+.nx-checkout-hero h1{margin:10px 0 0;font-size:clamp(28px,6vw,42px)}
+.nx-checkout-hero p{margin:9px 0 0;color:#e1dacd}
+.nx-item-label{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+.nx-item-label span{overflow-wrap:anywhere}
+.nx-item-photo{width:76px;height:64px;object-fit:cover;flex:none;border-radius:10px;border:1px solid #594a30}
+.controls{flex-shrink:0}
+.controls button{min-width:44px;min-height:44px;padding:9px}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #d4af70;outline-offset:3px}
+@media(max-width:480px){body{padding:12px}section{padding:15px}.nx-checkout-hero{min-height:145px;padding:18px}.nx-item-photo{width:54px;height:54px}.nx-item-label{gap:8px}.controls{gap:5px}.item{gap:8px}}
+</style>
+</head>
+
+<body>
+<main>
+
+<header class="nx-checkout-hero">
+<small>NAWFIX DIGITAL & AI</small>
+<h1>Smart Checkout</h1>
+<p>V2.0.16 - Demonstration Cloud</p>
+</header>
+
+<section>
+<label>Restaurant</label>
+<select id="restaurant">
+<option value="cafe-atlas">Cafe Atlas</option>
+<option value="maison-safran">Maison Safran</option>
+</select>
+<h2>Notre menu</h2>
+<div id="menu"></div>
+</section>
+
+<section>
+
+<h2>Votre commande</h2>
+
+<label>Mode de commande</label>
+<select id="mode">
+<option value="delivery">Livraison a domicile</option>
+<option value="takeaway">A emporter</option>
+<option value="table">Sur place</option>
+</select>
+
+<div id="contact">
+<label>Nom du client - Demo</label>
+<input id="name" value="Client Demo" readonly>
+
+<label>Telephone - Demo</label>
+<input id="phone" value="0600000000" readonly>
+</div>
+
+<div id="address">
+<label>Adresse de livraison - Demo</label>
+<textarea id="street" readonly>Adresse de test</textarea>
+</div>
+
+<div id="table" hidden>
+<label>Numero de table</label>
+<input id="number" inputmode="numeric" value="5" maxlength="4">
+</div>
+
+<p id="subtotal"></p>
+<p id="fee"></p>
+<p class="total" id="total"></p>
+
+<button class="submit" id="send">
+Confirmer la commande demo
+</button>
+
+<p id="message" role="status"></p>
+
+<p>Paiement a la reception - Simulation uniquement</p>
+
+</section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+
+let items=[];
+let quantities={};
+let busy=false;
+
+
+function nxCheckoutPhoto(item){
+ const photo=typeof item.photo==='string'?item.photo:'';
+ const slug=$('restaurant').value;
+ const parts=photo.split('/');
+ if(parts.length===2 && parts[0]===slug && /^[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp)$/.test(parts[1])){
+  return 'https://jmhzwdgtibrbjzjcuaxa.supabase.co/storage/v1/object/public/smart-menu-media/'+parts.map(encodeURIComponent).join('/');
+ }
+ const demo={
+ 'petit-dejeuner signature':'1533089860892-a7c6f0a88666',
+ 'petit-dejeuner atlas':'1533089860892-a7c6f0a88666',
+ 'burger signature':'1568901346375-23c9450c58cd',
+ 'burger atlas':'1568901346375-23c9450c58cd',
+ 'pizza maison':'1574071318508-1cdbab80d002',
+ 'pancakes gourmands':'1528207776546-365bb710ee93',
+ 'pancakes':'1528207776546-365bb710ee93',
+ 'cappuccino':'1509042239860-f550ce710b93',
+ "jus d'orange":'1600271886742-f049cd451bba'
+ };
+ const name=String(item.name_fr||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/’/g,"'");
+ const id=/^[0-9]+-[a-f0-9]+$/.test(photo)?photo:(Object.prototype.hasOwnProperty.call(demo,name)?demo[name]:'');
+ return id?'https://images.unsplash.com/photo-'+id+'?w=480&auto=format&fit=crop&q=85':'';
+}
+
+function render(){
+
+    $('menu').replaceChildren();
+
+    let total=0;
+    let count=0;
+
+    for(const i of items){
+
+        const q=quantities[i.item_id]||0;
+        total+=Number(i.price)*q;
+        count+=q;
+
+        const row=document.createElement('div');
+        row.className='item';
+
+        const label=document.createElement('div');
+        label.className='nx-item-label';
+        const photo=nxCheckoutPhoto(i);
+        if(photo){
+            const img=document.createElement('img');
+            img.className='nx-item-photo';
+            img.alt='';
+            img.loading='lazy';
+            img.decoding='async';
+            img.onerror=()=>img.remove();
+            img.src=photo;
+            label.append(img);
+        }
+        const name=document.createElement('span');
+        name.textContent=i.name_fr+' - '+i.price+' DH';
+        label.append(name);
+
+        const controls=document.createElement('div');
+        controls.className='controls';
+
+        const minus=document.createElement('button');
+        minus.textContent='-';
+        minus.disabled=busy||q===0;
+
+        minus.onclick=()=>{
+            quantities[i.item_id]=Math.max(0,q-1);
+            render();
+        };
+
+        const qty=document.createElement('span');
+        qty.textContent=q;
+
+        const plus=document.createElement('button');
+        plus.textContent='+';
+        plus.disabled=busy||q>=20;
+
+        plus.onclick=()=>{
+            quantities[i.item_id]=Math.min(20,q+1);
+            render();
+        };
+
+        controls.append(minus,qty,plus);
+        row.append(label,controls);
+        $('menu').append(row);
+    }
+
+    const mode=$('mode').value;
+    const fee=mode==='delivery'&&count>0?15:0;
+
+    $('contact').hidden=mode==='table';
+    $('address').hidden=mode!=='delivery';
+    $('table').hidden=mode!=='table';
+
+    $('subtotal').textContent=
+    'Sous-total : '+total.toFixed(2)+' DH';
+
+    $('fee').textContent=
+    'Livraison : '+fee.toFixed(2)+' DH';
+
+    $('total').textContent=
+    'Total : '+(total+fee).toFixed(2)+' DH';
+
+    $('send').disabled=busy||count===0;
+    $('restaurant').disabled=busy;
+    $('mode').disabled=busy;
+}
+
+async function load(){
+
+    busy=true;
+    quantities={};
+    items=[];
+    $('message').textContent='Chargement...';
+
+    render();
+
+    try{
+
+        const r=await fetch('/.netlify/functions/nawfix-restaurant-demo?restaurant='+
+            encodeURIComponent($('restaurant').value));
+
+        const data=await r.json();
+
+        if(!r.ok||!Array.isArray(data)){
+            throw Error('Menu indisponible');
+        }
+
+        items=data;
+        $('message').textContent='';
+
+    }catch{
+        $('message').textContent='Menu indisponible';
+    }finally{
+        busy=false;
+        render();
+    }
+}
+
+$('restaurant').onchange=load;
+$('mode').onchange=render;
+
+$('send').onclick=async()=>{
+
+    if(busy)return;
+
+    const mode=$('mode').value;
+
+    const details=mode==='table'
+    ? {table:$('number').value.trim()}
+    : {
+        name:$('name').value,
+        phone:$('phone').value,
+        address:mode==='delivery'?$('street').value:''
+    };
+
+    if(mode==='table'&&
+       !/^[0-9]{1,4}$/.test(details.table)){
+
+        $('message').textContent='Numero de table invalide';
+        return;
+    }
+
+    const cart=items
+    .filter(i=>quantities[i.item_id]>0)
+    .map(i=>({
+        item_id:i.item_id,
+        quantity:quantities[i.item_id]
+    }));
+
+    if(!cart.length)return;
+
+    if(!confirm('Enregistrer la commande demo ?'))return;
+
+    busy=true;
+    render();
+
+    try{
+
+        const r=await fetch('/api/restaurant-order-demo',{
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({
+                restaurant:$('restaurant').value,
+                type:mode,
+                items:cart,
+                details:details
+            })
+        });
+
+        const result=await r.json();
+
+        if(!r.ok||!result.order_id){
+            throw Error(result.error||'Non confirmee');
+        }
+
+        quantities={};
+
+        $('message').textContent=
+        'Commande enregistree : '+
+        Number(result.total).toFixed(2)+' DH';
+
+    }catch(e){
+        $('message').textContent=
+        e.message+' - Verifiez le Dashboard avant de renvoyer.';
+    }finally{
+        busy=false;
+        render();
+    }
+};
+
+const selectedRestaurant =
+new URLSearchParams(location.search).get('restaurant');
+if(Array.from($('restaurant').options).some(
+o=>o.value===selectedRestaurant)){
+ $('restaurant').value=selectedRestaurant;
+}
+load();
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>NAWFIX Live Tracking</title>
+<style>
+*{box-sizing:border-box}
+body{background:#101010;color:#eee;font:16px Arial;padding:24px}
+main{max-width:520px;margin:40px auto}
+section{background:#1b1b1b;border:1px solid #594a30;border-radius:18px;padding:25px}
+h1,h2{color:#d4af70}
+.step{padding:16px;border-bottom:1px solid #383838;color:#999}
+.active{color:#d4af70;font-weight:bold}
+.done{color:#8fd19e}
+button{background:#d4af70;color:#111;padding:15px;border:0;border-radius:9px;width:100%;font-weight:bold;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<small>NAWFIX RESTAURANT</small>
+<h1>Suivi de commande</h1>
+<section>
+<p id="ref"></p>
+<h2 id="status">Chargement...</h2>
+<div id="steps"></div>
+<p id="notice" role="status"></p>
+<button id="refresh">Actualiser</button>
+</section>
+</main>
+<script>
+const token=location.hash.slice(1);
+const labels={
+ pending:'Commande recue',
+ accepted:'Commande acceptee',
+ preparing:'En preparation',
+ ready:'Commande prete',
+ delivering:'En livraison',
+ completed:'Commande terminee',
+ cancelled:'Commande annulee'
+};
+const $=id=>document.getElementById(id);
+$('ref').textContent='Commande #'+token.slice(0,8);
+let busy=false;
+async function update(){
+ if(busy)return;
+ busy=true;
+ try{
+  if(!token)throw Error('Lien de suivi manquant');
+  const r=await fetch('/api/restaurant-order-status',{
+   headers:{'X-Tracking-Token':token},
+   cache:'no-store'
+  });
+  const data=await r.json();
+  if(!r.ok)throw Error(data.error);
+  $('status').textContent=labels[data.status]||'Statut inconnu';
+  $('steps').replaceChildren();
+  const keys=Object.keys(labels).slice(0,6);
+  const pos=keys.indexOf(data.status);
+  if(data.status!=='cancelled'){
+   keys.forEach((key,i)=>{
+    const el=document.createElement('div');
+    el.className='step '+(i<pos?'done':i===pos?'active':'');
+    el.textContent=(i<pos?'OK - ':'')+labels[key];
+    $('steps').append(el);
+   });
+  }
+  $('notice').textContent='Actualisation automatique active';
+ }catch(e){
+  $('notice').textContent=e.message;
+ }finally{busy=false}
+}
+$('refresh').onclick=update;
+update();
+setInterval(update,20000);
+</script>
+</body>
+</html>
