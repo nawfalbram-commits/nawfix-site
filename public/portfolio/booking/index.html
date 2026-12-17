@@ -1,0 +1,473 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NAWFIX BOOKING | Smart Reservation</title>
+
+<style>
+:root{
+--gold:#d4af37;
+--bg:#090909;
+--panel:#141414;
+--border:#383125;
+--muted:#aaa;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;
+background:var(--bg);
+color:#f5f5f5;
+font-family:Arial,sans-serif;
+line-height:1.6;
+}
+a{color:var(--gold);text-decoration:none}
+nav{
+display:flex;justify-content:space-between;
+align-items:center;gap:15px;flex-wrap:wrap;
+padding:24px 6%;
+border-bottom:1px solid var(--border);
+}
+.logo{
+font-weight:bold;font-size:22px;
+letter-spacing:3px;
+}
+.notice{
+background:#292315;color:#e7ce8e;
+padding:10px;text-align:center;font-size:12px;
+}
+.hero{
+padding:100px 6%;
+background:radial-gradient(ellipse at right,#44371d,#090909 65%);
+}
+.hero h1{
+font-family:Georgia,serif;
+font-size:clamp(40px,7vw,84px);
+line-height:1.1;margin:20px 0;
+max-width:900px;
+}
+.gold{color:var(--gold)}
+p{color:var(--muted)}
+button,.btn{
+background:var(--gold);color:#111;
+border:0;border-radius:8px;
+padding:14px 22px;font-weight:bold;
+cursor:pointer;font-size:14px;
+display:inline-block;
+}
+button:disabled{
+opacity:.45;cursor:not-allowed;
+}
+section{padding:45px 6%}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));
+gap:18px;
+}
+.card{
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:15px;padding:25px;
+}
+.card h3{margin:8px 0}
+.service{width:100%;text-align:left;color:white}
+.service:hover,.service[aria-pressed="true"]{
+border-color:var(--gold);
+}
+.price{
+font-size:25px;font-weight:bold;
+color:var(--gold);
+}
+.layout{
+display:grid;
+grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
+gap:24px;
+}
+label{display:block;margin-bottom:10px}
+input{
+color:white;background:#202020;
+border:1px solid #544b37;
+padding:15px;border-radius:8px;
+font-size:16px;width:100%;
+color-scheme:dark;
+}
+.slots{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(85px,1fr));
+gap:10px;margin:20px 0;
+}
+.slot{
+background:#242424;color:white;
+border:1px solid #444;padding:12px;
+}
+.slot[aria-pressed="true"]{
+background:var(--gold);color:black;
+border-color:var(--gold);
+}
+.summary{
+display:flex;
+justify-content:space-between;
+gap:10px;padding:15px 0;
+border-bottom:1px solid #333;
+}
+.metrics{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));
+gap:15px;margin-bottom:25px;
+}
+.metric{
+background:#171717;
+padding:25px;border-radius:12px;
+border:1px solid var(--border);
+}
+.metric strong{
+font-size:30px;color:var(--gold);
+display:block;
+}
+.reservation{
+display:flex;align-items:center;
+justify-content:space-between;flex-wrap:wrap;
+gap:15px;padding:20px 0;
+border-bottom:1px solid #333;
+}
+.cancel{
+background:transparent;color:#ffaaaa;
+border:1px solid #884444;
+}
+footer{
+text-align:center;padding:40px;
+border-top:1px solid var(--border);
+}
+button:focus-visible,a:focus-visible,input:focus-visible{
+outline:3px solid white;
+outline-offset:4px;
+}
+@media(max-width:750px){
+.layout{grid-template-columns:1fr}
+.hero{padding:65px 6%}
+.logo{font-size:16px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="notice">
+DEMONSTRATION INTERACTIVE - Aucune reservation reelle
+</div>
+
+<nav>
+<a href="index.html" class="logo">NAWFIX BOOKING</a>
+<a href="#dashboard">Dashboard</a>
+<a href="../index.html">Portfolio</a>
+</nav>
+
+<header class="hero">
+<span class="gold">SMART BUSINESS SOLUTIONS</span>
+<h1>Votre temps.<br><span class="gold">Notre intelligence.</span></h1>
+<p>Une experience de reservation moderne et intuitive.</p>
+<a href="#services" class="btn">Reserver maintenant</a>
+</header>
+
+<section id="services">
+<span class="gold">01 / SERVICES</span>
+<h2>Choisissez votre prestation</h2>
+<div class="grid" id="serviceList"></div>
+</section>
+
+<section id="booking">
+<span class="gold">02 / RESERVATION</span>
+<h2>Planifiez votre rendez-vous</h2>
+
+<div class="layout">
+
+<div class="card">
+<label for="date">Choisissez une date</label>
+<input type="date" id="date">
+<p>Horaires : 09h00 - 18h00</p>
+<h3>Creneaux disponibles</h3>
+<div class="slots" id="slots"></div>
+<p id="availability" aria-live="polite"></p>
+</div>
+
+<div class="card">
+<h2 class="gold">Votre reservation</h2>
+
+<div class="summary">
+<span>Service</span>
+<strong id="selectedService">-</strong>
+</div>
+
+<div class="summary">
+<span>Date</span>
+<strong id="selectedDate">-</strong>
+</div>
+
+<div class="summary">
+<span>Heure</span>
+<strong id="selectedTime">-</strong>
+</div>
+
+<div class="summary">
+<span>Duree</span>
+<strong id="selectedDuration">-</strong>
+</div>
+
+<div class="summary">
+<span>Total</span>
+<strong class="gold" id="selectedPrice">0 DH</strong>
+</div>
+
+<br>
+<button id="confirm" disabled>
+Confirmer la simulation
+</button>
+
+<p id="message" role="status"></p>
+</div>
+
+</div>
+</section>
+
+<section id="dashboard">
+<span class="gold">03 / SMART DASHBOARD</span>
+<h2>Gestion des reservations</h2>
+
+<div class="metrics">
+<div class="metric">
+Reservations demo
+<strong id="totalBookings">0</strong>
+</div>
+
+<div class="metric">
+Montant simule
+<strong id="revenue">0 DH</strong>
+</div>
+
+<div class="metric">
+Temps reserve
+<strong id="totalTime">0 min</strong>
+</div>
+</div>
+
+<div class="card">
+<h3>Historique des rendez-vous</h3>
+<div id="bookingList"></div>
+</div>
+</section>
+
+<footer>
+<h2 class="gold">NAWFIX BOOKING</h2>
+<p>Solution digitale de reservation developpee par NAWFIX.</p>
+<a href="../index.html">Retour au Portfolio</a>
+<p>2026 NAWFIX - Demonstration commerciale</p>
+</footer>
+
+<script>
+"use strict";
+
+const services=[
+{id:1,name:"Consultation Standard",duration:30,price:150},
+{id:2,name:"Service Premium",duration:60,price:350},
+{id:3,name:"Session Executive",duration:90,price:550},
+{id:4,name:"Accompagnement VIP",duration:120,price:800}
+];
+
+const $=id=>document.getElementById(id);
+
+let selected=services[0];
+let selectedTime=null;
+let bookings=[];
+let nextId=1;
+
+const money=n=>n.toLocaleString("fr-MA")+" DH";
+
+function localDate(d){
+return [
+d.getFullYear(),
+String(d.getMonth()+1).padStart(2,"0"),
+String(d.getDate()).padStart(2,"0")
+].join("-");
+}
+
+function formatTime(minutes){
+return String(Math.floor(minutes/60)).padStart(2,"0")
++":"+String(minutes%60).padStart(2,"0");
+}
+
+function validDate(){
+return $("date").value>=localDate(new Date())
+&& $("date").value<=$("date").max;
+}
+
+function freeSlot(start){
+const date=$("date").value;
+const end=start+selected.duration;
+
+if(!validDate() || end>1080 || start<540)
+return false;
+
+const now=new Date();
+
+if(date===localDate(now) &&
+start<=now.getHours()*60+now.getMinutes())
+return false;
+
+return !bookings.some(b=>
+b.date===date &&
+start<b.start+b.duration &&
+end>b.start
+);
+}
+
+function renderServices(){
+$("serviceList").innerHTML=services.map(s=>`
+<button type="button" class="card service"
+aria-pressed="${s.id===selected.id}"
+onclick="chooseService(${s.id})">
+<span class="gold">SERVICE 0${s.id}</span>
+<h3>${s.name}</h3>
+<p>${s.duration} minutes</p>
+<span class="price">${money(s.price)}</span>
+</button>
+`).join("");
+}
+
+function chooseService(id){
+selected=services.find(s=>s.id===id);
+selectedTime=null;
+$("message").textContent="";
+renderServices();
+renderSlots();
+}
+
+function renderSlots(){
+const available=[];
+
+for(let t=540;t<1080;t+=30){
+if(freeSlot(t))available.push(t);
+}
+
+if(!available.includes(selectedTime))
+selectedTime=null;
+
+$("slots").innerHTML=available.map(t=>`
+<button class="slot"
+aria-pressed="${selectedTime===t}"
+onclick="chooseTime(${t})">
+${formatTime(t)}
+</button>
+`).join("");
+
+$("availability").textContent=available.length
+? available.length+" creneau(x) disponible(s)."
+: "Aucun creneau. Choisissez une autre date.";
+
+renderSummary();
+}
+
+function chooseTime(t){
+if(!freeSlot(t))return;
+selectedTime=t;
+$("message").textContent="";
+renderSlots();
+}
+
+function renderSummary(){
+$("selectedService").textContent=selected.name;
+$("selectedDate").textContent=$("date").value||"-";
+$("selectedTime").textContent=selectedTime===null
+? "-" : formatTime(selectedTime);
+$("selectedDuration").textContent=selected.duration+" min";
+$("selectedPrice").textContent=money(selected.price);
+
+$("confirm").disabled=
+selectedTime===null || !freeSlot(selectedTime);
+}
+
+$("confirm").onclick=()=>{
+if(selectedTime===null||!freeSlot(selectedTime)){
+renderSlots();
+$("message").textContent="Creneau indisponible.";
+return;
+}
+
+bookings.push({
+id:nextId++,
+name:selected.name,
+date:$("date").value,
+start:selectedTime,
+duration:selected.duration,
+price:selected.price
+});
+
+selectedTime=null;
+
+renderSlots();
+renderDashboard();
+
+$("message").textContent=
+"Simulation confirmee. Aucun rendez-vous reel.";
+};
+
+function cancelBooking(id){
+bookings=bookings.filter(b=>b.id!==id);
+selectedTime=null;
+$("message").textContent="Reservation demo annulee.";
+renderSlots();
+renderDashboard();
+}
+
+function renderDashboard(){
+$("totalBookings").textContent=bookings.length;
+
+$("revenue").textContent=money(
+bookings.reduce((sum,b)=>sum+b.price,0)
+);
+
+$("totalTime").textContent=
+bookings.reduce((sum,b)=>sum+b.duration,0)+" min";
+
+$("bookingList").innerHTML=bookings.map(b=>`
+<div class="reservation">
+<div>
+<strong>NX-${String(b.id).padStart(4,"0")}</strong>
+<h3>${b.name}</h3>
+<p>${b.date} |
+${formatTime(b.start)} -
+${formatTime(b.start+b.duration)}</p>
+<span class="gold">${money(b.price)}</span>
+</div>
+<button class="cancel"
+onclick="cancelBooking(${b.id})">
+Annuler
+</button>
+</div>
+`).join("")||"<p>Aucune reservation pour le moment.</p>";
+}
+
+const today=new Date();
+const tomorrow=new Date();
+tomorrow.setDate(today.getDate()+1);
+
+const maxDate=new Date();
+maxDate.setDate(today.getDate()+30);
+
+$("date").min=localDate(today);
+$("date").max=localDate(maxDate);
+$("date").value=localDate(tomorrow);
+
+$("date").onchange=()=>{
+selectedTime=null;
+$("message").textContent="";
+renderSlots();
+};
+
+renderServices();
+renderSlots();
+renderDashboard();
+
+</script>
+</body>
+</html>

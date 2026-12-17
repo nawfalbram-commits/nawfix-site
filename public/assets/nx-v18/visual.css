@@ -1,0 +1,45 @@
+/* NAWFIX V18 — progressive visual layer, homepage only */
+[data-nx18]{--gold:#e7c782;--line:#4d4030;--bg:#0a0a09;background:var(--bg)}
+[data-nx18] .wrap{width:min(1240px,calc(100% - 56px))}
+[data-nx18] .header{position:sticky;top:0;z-index:20;background:rgba(12,12,11,.96);backdrop-filter:blur(16px)}
+[data-nx18] .header-inner{min-height:76px;gap:18px}
+html:has([data-nx18]){scroll-padding-top:110px}
+.nx18-progress{position:fixed;inset:0 0 auto;height:2px;background:linear-gradient(90deg,#96703e,#ffe5ad);z-index:50;transform:scaleX(0);transform-origin:left;pointer-events:none}
+[dir=rtl] .nx18-progress{transform-origin:right}
+[data-nx18] .hero{background:radial-gradient(ellipse at 75% 35%,#352a1a,transparent 65%),#0b0b0a}
+[data-nx18] .hero-grid{grid-template-columns:1fr 1.1fr;gap:clamp(25px,5vw,72px);padding-block:clamp(46px,8vw,112px)}
+[data-nx18] .hero h1{font-size:clamp(3rem,6.1vw,6.2rem);max-width:none;line-height:1.02}
+[data-nx18] .hero-art{aspect-ratio:1.08;border-radius:14px;box-shadow:0 35px 90px #0009;display:block;min-height:0;background:#231d15;isolation:isolate}
+[data-nx18] .hero-art:before{inset:0;transform:none;border:0;opacity:1;z-index:1;background:linear-gradient(0deg,#080706e0 0%,transparent 40%),linear-gradient(120deg,#4c321c30,transparent 70%);pointer-events:none}
+[data-nx18] .hero-art:after{inset:12px;transform:none;border:1px solid #e9d7a650;opacity:1;z-index:2;pointer-events:none;border-radius:7px}
+.nx18-hero-image{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.78) contrast(1.06);animation:nx18-intro 1.6s ease-out both}
+.nx18-hero-caption{position:absolute;inset:auto 28px 28px;display:flex;justify-content:space-between;gap:12px;align-items:end;z-index:3;font-size:.7rem;letter-spacing:.11em;color:#f6e1b4;text-transform:uppercase}
+.nx18-film-trigger{gap:9px;background:transparent;cursor:pointer}
+[data-nx18] section.band{padding-block:clamp(48px,7vw,94px)}
+[data-nx18] .services-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+[data-nx18] .nx18-service{grid-column:span 2;padding:0;overflow:hidden;border-radius:12px;display:flex;flex-direction:column;position:relative;isolation:isolate;background:#171512;transition:border-color .25s,box-shadow .25s,transform .25s}
+[data-nx18] .nx18-service:nth-child(n+4){grid-column:span 3}
+.nx18-service-image{position:relative;aspect-ratio:1.65;overflow:hidden;background:#29241b}
+.nx18-service:nth-child(n+4) .nx18-service-image{aspect-ratio:2.15}
+.nx18-service-image:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0b0907a0,transparent 50%);pointer-events:none}
+.nx18-service-image img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.72) contrast(1.07);transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.nx18-service-image>span{position:absolute;bottom:13px;inset-inline-start:16px;z-index:1;font-size:.7rem;letter-spacing:.12em;color:#fff1cd;background:#0b0a09ba;padding:4px 8px;border-radius:4px}
+.nx18-service-copy{padding:22px 24px 26px;flex:1}
+[data-nx18] .nx18-service-copy svg{width:26px;height:26px;margin-bottom:10px}
+.nx18-service-copy h3{font:400 clamp(1.3rem,2vw,1.65rem)/1.2 var(--serif);color:#f8ebd3}
+.nx18-credit{font-size:.72rem;margin-top:12px;color:#bcb3a1}
+[data-nx18] .projects{gap:22px}
+[data-nx18] .nx-preview-card{border-radius:12px;transition:border-color .25s,box-shadow .25s,transform .25s}
+[data-nx18] .project-caption h3{font:400 1.5rem/1.2 var(--serif)}
+@media(hover:hover) and (pointer:fine){[data-nx18] .nx18-service:hover,[data-nx18] .nx-preview-card:hover{border-color:#c7a66a;box-shadow:0 16px 40px #0007;transform:translateY(-4px)}.nx18-service:hover img{transform:scale(1.045)}}
+.nx18-menu{display:none;background:#171512;border:1px solid var(--line);color:var(--gold);border-radius:5px;padding:10px;min-height:44px;cursor:pointer}
+.nx18-dialog{width:min(900px,calc(100% - 32px));max-height:90vh;overflow:auto;background:#15130f;color:#f7f1e5;border:1px solid #9f8050;border-radius:12px;padding:20px;box-shadow:0 22px 80px #0009}
+.nx18-dialog::backdrop{background:#000c;backdrop-filter:blur(5px)}.nx18-dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.nx18-dialog h2{font-size:clamp(1.1rem,3vw,1.7rem)}.nx18-dialog video{display:block;width:100%;max-height:65vh;background:#000;border-radius:6px}.nx18-dialog p{margin-top:10px;font-size:.8rem}.nx18-close{background:transparent;cursor:pointer}
+[data-nx18] [hidden]{display:none!important}
+.nx18-enter{animation:nx18-enter .65s cubic-bezier(.2,.7,.2,1) both}
+@keyframes nx18-enter{from{opacity:.45;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes nx18-intro{from{transform:scale(1.045)}to{transform:scale(1)}}
+@media(max-width:980px){[data-nx18] .header-inner{gap:12px}[data-nx18] .hero-grid{gap:28px}.nx18-menu:not([hidden]){display:inline-flex;align-items:center;gap:6px;margin-inline-start:auto}[data-nx18] .nav{order:10;flex-basis:100%;justify-content:flex-start;gap:5px 20px}[data-nx18] .nav.nx18-collapsed{display:none}[data-nx18] .nav a{min-height:44px;display:flex;align-items:center}}
+@media(max-width:760px){[data-nx18] .wrap{width:calc(100% - 32px)}[data-nx18] .hero-grid{grid-template-columns:1fr;padding-block:42px;gap:28px}[data-nx18] .hero h1{font-size:clamp(2.7rem,10vw,4.6rem)}[data-nx18] .hero-art{aspect-ratio:1.35}.nx18-hero-caption{inset:auto 20px 20px;letter-spacing:.04em}[data-nx18] .services-grid{grid-template-columns:1fr 1fr;gap:12px}[data-nx18] .nx18-service,[data-nx18] .nx18-service:nth-child(n+4){grid-column:span 1}.nx18-service:nth-child(n+4) .nx18-service-image{aspect-ratio:1.65}[data-nx18] .nx18-service:last-child{grid-column:1/-1}.nx18-service-copy{padding:16px}.nx18-service-copy h3{font-size:1.25rem}.nx18-hero-caption{font-size:.62rem}}
+@media(max-width:420px){[data-nx18] .services-grid{grid-template-columns:1fr}[data-nx18] .nx18-service{grid-column:1/-1}[data-nx18] .header .primary{display:none}[data-nx18] .hero .actions .button{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){html:has([data-nx18]){scroll-behavior:auto}.nx18-enter,.nx18-hero-image{animation:none!important}[data-nx18] .nx18-service,[data-nx18] .nx-preview-card,.nx18-service-image img{transition:none!important;transform:none!important}}

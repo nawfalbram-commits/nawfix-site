@@ -1,0 +1,260 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAWFIX IMMO | Immobilier au Maroc</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;background:#101410;color:#f5f1e9;
+font-family:Arial,sans-serif
+}
+nav{
+display:flex;justify-content:space-between;
+align-items:center;padding:25px 6%;
+border-bottom:1px solid #343a30
+}
+a{color:#d8be84;text-decoration:none}
+.logo{font-size:23px;font-weight:bold;letter-spacing:3px}
+.hero{
+padding:110px 6%;
+background:linear-gradient(90deg,#101410e8,#10141055),
+url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1600&auto=format&fit=crop') center/cover;
+}
+.hero h1{
+font-family:Georgia,serif;
+font-size:clamp(40px,7vw,85px);
+max-width:850px;margin:20px 0
+}
+.gold{color:#d8be84}
+p{color:#bfc4ba;line-height:1.7}
+button,.btn{
+display:inline-block;
+background:#d8be84;color:#111;
+border:0;border-radius:7px;
+padding:15px 22px;font-weight:bold;
+cursor:pointer;font-size:14px
+}
+.filters{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+gap:12px;padding:25px;background:#222a22;
+margin:30px 6%;border-radius:12px
+}
+select{
+width:100%;padding:15px;
+background:#121712;color:#fff;
+border:1px solid #434b40;border-radius:6px
+}
+.section{padding:30px 6% 70px}
+.section h2{font-size:36px}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));
+gap:24px
+}
+.property{
+background:#1b221b;
+border:1px solid #343e33;
+border-radius:14px;overflow:hidden
+}
+.property:hover{border-color:#d8be84}
+.property img{
+width:100%;height:230px;object-fit:cover;
+background:#343e33;display:block
+}
+.info{padding:24px}
+.price{font-size:25px;color:#d8be84;font-weight:bold}
+.tag{font-size:12px;letter-spacing:2px;color:#d8be84}
+.notice{text-align:center;padding:15px;background:#222a22;color:#ddd;font-size:13px}
+footer{text-align:center;padding:40px;border-top:1px solid #343e33;color:#aaa}
+dialog{
+background:#1b221b;color:#fff;
+border:1px solid #d8be84;border-radius:14px;
+padding:30px;width:min(90%,500px)
+}
+dialog::backdrop{background:#000b}
+button:focus-visible,a:focus-visible,select:focus-visible{
+outline:3px solid white;outline-offset:4px
+}
+@media(max-width:600px){
+nav{padding:20px;gap:15px}
+.logo{font-size:16px}
+.hero{padding:70px 6%}
+.section h2{font-size:28px}
+}
+</style>
+</head>
+<body>
+
+<div class="notice">
+Site de demonstration - Annonces fictives
+</div>
+
+<nav>
+<a class="logo" href="index.html">NAWFIX IMMO</a>
+<a href="../index.html">Portfolio</a>
+</nav>
+
+<section class="hero">
+<span class="gold">IMMOBILIER PREMIUM | MAROC</span>
+<h1>Trouvez le bien<br>de vos <span class="gold">reves.</span></h1>
+<p>Une nouvelle experience immobiliere.</p>
+<a class="btn" href="#biens">Explorer les biens</a>
+</section>
+
+<section class="filters">
+<select id="city" aria-label="Ville">
+<option value="">Toutes les villes</option>
+<option>Casablanca</option>
+<option>Marrakech</option>
+<option>Tetouan</option>
+<option>Rabat</option>
+</select>
+
+<select id="type" aria-label="Transaction">
+<option value="">Vente et location</option>
+<option>Vente</option>
+<option>Location</option>
+</select>
+
+<select id="budget" aria-label="Budget maximum">
+<option value="0">Tous les budgets</option>
+<option value="10000">10 000 DH maximum</option>
+<option value="1000000">1 000 000 DH maximum</option>
+<option value="2000000">2 000 000 DH maximum</option>
+<option value="5000000">5 000 000 DH maximum</option>
+</select>
+
+<button id="search">Rechercher</button>
+</section>
+
+<section class="section" id="biens">
+<span class="gold">NOTRE SELECTION</span>
+<h2>Biens immobiliers</h2>
+<p id="count" aria-live="polite"></p>
+<div class="grid" id="properties"></div>
+</section>
+
+<dialog id="details">
+<h2 id="detailTitle"></h2>
+<p id="detailText"></p>
+<p class="gold" id="detailPrice"></p>
+<button id="visit">Simuler une visite</button>
+<p id="visitStatus" role="status"></p>
+<form method="dialog">
+<button>Fermer</button>
+</form>
+</dialog>
+
+<footer>
+<p>NAWFIX IMMO - Concept immobilier</p>
+<a href="../index.html">Retour au portfolio NAWFIX</a>
+<p>2026 NAWFIX - Projet de demonstration</p>
+</footer>
+
+<script>
+const properties = [
+{
+name:"Appartement moderne",
+city:"Casablanca",
+type:"Vente",
+price:1450000,
+area:120,
+rooms:3,
+image:"photo-1600210492486-724fe5c67fb0"
+},
+{
+name:"Villa Prestige",
+city:"Marrakech",
+type:"Vente",
+price:3800000,
+area:350,
+rooms:5,
+image:"photo-1600596542815-ffad4c1539a9"
+},
+{
+name:"Appartement avec terrasse",
+city:"Tetouan",
+type:"Vente",
+price:850000,
+area:95,
+rooms:3,
+image:"photo-1600607687939-ce8a6c25118c"
+},
+{
+name:"Residence Executive",
+city:"Rabat",
+type:"Location",
+price:7500,
+area:110,
+rooms:3,
+image:"photo-1600566753086-00f18fb6b3ea"
+}
+];
+
+const money = n => n.toLocaleString("fr-MA") + " DH";
+
+function render(){
+const city = document.getElementById("city").value;
+const type = document.getElementById("type").value;
+const budget = Number(document.getElementById("budget").value);
+
+const results = properties.filter(p =>
+(!city || p.city === city) &&
+(!type || p.type === type) &&
+(!budget || p.price <= budget)
+);
+
+document.getElementById("count").textContent =
+results.length + " bien(s) disponible(s) - Demo";
+
+document.getElementById("properties").innerHTML =
+results.map(p => `
+<article class="property">
+<img loading="lazy"
+src="https://images.unsplash.com/${p.image}?w=900&auto=format&fit=crop"
+alt="Illustration immobiliere">
+<div class="info">
+<span class="tag">${p.type.toUpperCase()}</span>
+<h3>${p.name}</h3>
+<p>${p.city} | ${p.area} m2 | ${p.rooms} pieces</p>
+<p class="price">${money(p.price)}
+${p.type==="Location"?"/ mois":""}</p>
+<button onclick="openProperty(${properties.indexOf(p)})">
+Voir les details
+</button>
+</div>
+</article>
+`).join("") || "<p>Aucun bien ne correspond aux filtres.</p>";
+}
+
+function openProperty(index){
+const p = properties[index];
+
+document.getElementById("detailTitle").textContent=p.name;
+document.getElementById("detailText").textContent=
+p.city+" | "+p.area+" m2 | "+p.rooms+" pieces";
+document.getElementById("detailPrice").textContent=
+money(p.price)+(p.type==="Location"?" / mois":"");
+document.getElementById("visitStatus").textContent="";
+document.getElementById("details").showModal();
+}
+
+document.getElementById("visit").onclick=()=>{
+document.getElementById("visitStatus").textContent=
+"Simulation reussie. Aucune demande reelle envoyee.";
+};
+
+document.getElementById("search").onclick=render;
+
+document.querySelectorAll(".filters select").forEach(s=>{
+s.addEventListener("change",render);
+});
+
+render();
+</script>
+</body>
+</html>

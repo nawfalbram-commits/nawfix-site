@@ -1,148 +1,471 @@
 <!DOCTYPE html>
+
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NAWFIX - Interactive Portfolio</title>
-<link rel="stylesheet" href="portfolio-v113.css">
-</head>
-<body class="nwp-demo">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Découvrez les solutions digitales et démonstrations interactives de NAWFIX." name="description"/>
+<title>Portfolio Premium | NAWFIX</title>
+<style>
+:root{
+--gold:#d4af37;
+--bg:#080808;
+--panel:#131313;
+--border:#343025;
+--text:#f4f4f4;
+--muted:#aaa;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;background:var(--bg);color:var(--text);
+font-family:Arial,sans-serif;line-height:1.65
+}
+a{color:inherit;text-decoration:none}
+button,a{ -webkit-tap-highlight-color:transparent }
+button{font:inherit;cursor:pointer}
+nav{
+display:flex;justify-content:space-between;
+align-items:center;gap:18px;flex-wrap:wrap;
+padding:24px 6%;border-bottom:1px solid var(--border)
+}
+.logo{
+color:var(--gold);font-weight:800;
+font-size:25px;letter-spacing:5px
+}
+.languages{display:flex;gap:6px}
+.languages button,.filter{
+background:transparent;color:#bbb;
+border:1px solid #393939;
+padding:9px 16px;border-radius:6px
+}
+.languages button.active,.filter.active{
+border-color:var(--gold);color:var(--gold)
+}
+.hero{
+padding:105px 6% 80px;text-align:center;
+background:radial-gradient(ellipse at top,#3b301a,#080808 70%)
+}
+.eyebrow{
+color:var(--gold);font-size:12px;
+letter-spacing:3px;font-weight:bold
+}
+h1{
+font-size:clamp(42px,7vw,86px);
+line-height:1.1;margin:24px 0;
+font-family:Georgia,serif
+}
+h2{font-size:clamp(26px,4vw,42px)}
+.gold{color:var(--gold)}
+p{color:var(--muted)}
+.hero p{max-width:700px;margin:20px auto}
+.btn{
+display:inline-block;
+background:var(--gold);color:#111;
+padding:14px 24px;border-radius:6px;
+font-weight:bold;margin-top:12px
+}
+.outline{
+background:transparent;color:var(--gold);
+border:1px solid var(--gold)
+}
+.stats{
+display:grid;grid-template-columns:repeat(3,1fr);
+max-width:1000px;margin:auto;
+padding:35px 6%;gap:20px;text-align:center
+}
+.stat strong{
+display:block;color:var(--gold);font-size:36px
+}
+.stat span{color:#aaa;font-size:14px}
+section.projects{
+padding:65px 6%;max-width:1600px;margin:auto
+}
+.filters{
+display:flex;flex-wrap:wrap;gap:10px;margin:28px 0
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));
+gap:25px
+}
+.project{
+border:1px solid var(--border);
+border-radius:18px;overflow:hidden;
+background:var(--panel);transition:.25s
+}
+.project:hover{
+transform:translateY(-5px);border-color:var(--gold)
+}
+.project[hidden]{display:none}
+.preview{
+height:240px;overflow:hidden;
+background:#101010;position:relative;
+border-bottom:1px solid var(--border)
+}
+.preview iframe{
+width:200%;height:200%;border:0;
+transform:scale(.5);transform-origin:top left;
+pointer-events:none
+}
+.concept{
+height:100%;display:grid;place-content:center;
+text-align:center;
+background:radial-gradient(ellipse,#49391b,#101010 80%)
+}
+.concept strong{font-size:36px;letter-spacing:5px;color:var(--gold)}
+.concept span{color:#ccc;letter-spacing:2px}
+.browser{
+background:#222;padding:9px 15px;
+color:#999;font-size:11px
+}
+.content{padding:26px}
+.content h3{font-size:25px;margin:10px 0}
+.tag{
+color:var(--gold);font-size:11px;
+letter-spacing:2px;font-weight:bold
+}
+.content p{min-height:55px}
+.cta{
+text-align:center;padding:90px 6%;
+background:linear-gradient(120deg,#15120d,#080808)
+}
+footer{
+padding:35px;text-align:center;
+border-top:1px solid var(--border);
+color:#888
+}
+:focus-visible{
+outline:3px solid white;outline-offset:4px
+}
+[dir="rtl"]{font-family:Tahoma,Arial,sans-serif}
+[dir="rtl"] h1{font-family:Tahoma,Arial,sans-serif}
+.preview{direction:ltr}
+@media(max-width:600px){
+nav{padding:18px}
+.logo{font-size:19px}
+.hero{padding:65px 6%}
+.stats{gap:6px}
+.stat strong{font-size:27px}
+.stat span{font-size:12px}
+.preview{height:200px}
+}
+@media(prefers-reduced-motion:reduce){
+*{scroll-behavior:auto!important;transition:none!important}
+}
+</style>
+<link href="https://www.nawfix.com/portfolio/" rel="canonical"/>
+<meta content="Portfolio | NAWFIX Digital &amp; AI Agency" property="og:title"/>
+<meta content="Explorez les demonstrations interactives NAWFIX : immobilier, e-commerce, reservation et intelligence artificielle." property="og:description"/>
+<meta content="https://www.nawfix.com/portfolio/" property="og:url"/>
+<meta content="website" property="og:type"/>
+<meta content="NAWFIX" property="og:site_name"/>
+<link href="../assets/nx-v17/master.css" rel="stylesheet"/><link href="../assets/nx-v17/executive-fix.css" rel="stylesheet"/><link rel="stylesheet" href="/restaurant-demo/portfolio-motion.css"></head>
+<body>
+<nav>
+<a class='logo' href='/'>NAWFIX</a>
+<a data-t='home' href='/'>Accueil</a>
+<div aria-label="Languages" class="languages">
+<button class="active" data-lang="fr">FR</button>
+<button data-lang="en">EN</button>
+<button data-lang="ar">AR</button>
+</div>
+</nav>
+<header class="hero">
+<span class="eyebrow">NAWFIX / PORTFOLIO 2026</span>
+<h1>
+<span data-t="hero1">Nos créations.</span><br/>
+<span class="gold" data-t="hero2">Votre inspiration.</span>
+</h1>
+<p data-t="intro">
+Découvrez nos solutions digitales et testez nos démonstrations interactives.
+</p>
+<a class="btn" data-t="explore" href="#projects">Explorer nos projets</a>
+</header>
+<div class="stats">
+<div class="stat">
+<strong>06</strong>
+<span data-t="projects">Projets présentés</span>
+</div>
+<div class="stat">
+<strong>04</strong>
+<span data-t="demos">Démos interactives</span>
+</div>
+<div class="stat">
+<strong>FR/EN/AR</strong>
+<span data-t="languages">Langues du portfolio</span>
+</div>
+</div>
+<section class="projects" id="projects">
+<span class="eyebrow" data-t="collection">NOTRE COLLECTION</span>
+<h2 data-t="expertise">Découvrez notre expertise.</h2>
+<div class="filters">
+<button class="filter active" data-filter="all" data-t="all">Tous</button>
+<button class="filter" data-filter="web">Web</button>
+<button class="filter" data-filter="ai" data-t="ai">Intelligence artificielle</button>
+<button class="filter" data-filter="shop">E-commerce</button>
+<button class="filter" data-filter="booking" data-t="booking">Réservation</button>
+</div>
+<div class="grid">
+<article class="project nr-card" data-category="web" id="nawfix-restaurant-card">
 
-<main class="nwp-section">
-<div class="nwp-wrap">
+<a class="nr-visual" href="/restaurant-demo/" aria-label="NAWFIX Restaurant">
 
-<a class="nwp-btn" href="index.html#nawfix-portfolio">
-Retour a NAWFIX
+<div class="nr-phone">
+<div class="nr-screen">
+
+<div class="nr-logo">NAWFIX</div>
+<div class="nr-small">DIGITAL MENU</div>
+
+<div class="nr-food">
+<i aria-hidden="true">&#127828;</i>
+<div>Burger Atlas<b>40 DH</b></div>
+</div>
+
+<div class="nr-food">
+<i aria-hidden="true">&#127829;</i>
+<div>Pizza Royale<b>55 DH</b></div>
+</div>
+
+<div class="nr-food">
+<i aria-hidden="true">&#127818;</i>
+<div>Fresh Juice<b>18 DH</b></div>
+</div>
+
+<div class="nr-order">COMMANDER</div>
+
+</div>
+</div>
+
+<div class="nr-qr">
+<img src="/restaurant-demo/qr-demo.png"
+alt="QR Code NAWFIX Restaurant"
+width="185" height="185" loading="lazy">
+<span>SCAN &amp; ORDER</span>
+</div>
+
 </a>
 
-<h2>NAWFIX Interactive Portfolio</h2>
-<p>Prototypes fictifs. Aucun paiement, aucune commande reelle et aucune collecte de donnees.</p>
+<div class="nr-copy">
 
-<nav class="nwp-project-nav" aria-label="Portfolio">
-<a href="#immo">01 - Immobilier</a>
-<a href="#shop">02 - E-commerce</a>
-<a href="#ai">03 - Smart AI</a>
-</nav>
-<article id="immo" class="nwp-card">
-<div class="nwp-cover nwp-immo">NAWFIX IMMO</div>
-<h2>Immobilier</h2>
+<span class="nr-label">BUSINESS SOLUTION</span>
 
-<label for="filter">Type de bien :</label>
-<select id="filter">
-<option value="all">Tous les biens</option>
-<option value="villa">Villa</option>
-<option value="apartment">Appartement</option>
-</select>
+<h3>NAWFIX Restaurant</h3>
 
-<div class="nwp-grid">
-<div class="nwp-card" data-property="villa">
-<h3>Villa Horizon</h3>
-<p>Exemple - Marrakech</p>
-<p>3 200 000 MAD</p>
-</div>
-<div class="nwp-card" data-property="apartment">
-<h3>Appartement Marina</h3>
-<p>Exemple - Tanger</p>
-<p>950 000 MAD</p>
-</div>
-<div class="nwp-card" data-property="villa">
-<h3>Villa Ocean</h3>
-<p>Exemple - Casablanca</p>
-<p>4 100 000 MAD</p>
-</div>
+<p>
+<span lang="fr">Menu QR, commandes, livraison, suivi en direct, re&ccedil;us PDF et statistiques.</span>
+<span lang="en">Digital QR menu, orders, delivery, live tracking, PDF receipts and analytics.</span>
+<span lang="ar">&#1602;&#1575;&#1574;&#1605;&#1577; &#1585;&#1602;&#1605;&#1610;&#1577; &#1608;&#1573;&#1583;&#1575;&#1585;&#1577; &#1575;&#1604;&#1591;&#1604;&#1576;&#1575;&#1578; &#1608;&#1575;&#1604;&#1578;&#1608;&#1589;&#1610;&#1604; &#1608;&#1575;&#1604;&#1573;&#1581;&#1589;&#1575;&#1574;&#1610;&#1575;&#1578;.</span>
+</p>
+
+<a class="nr-button" href="/restaurant-demo/">
+<span lang="fr">D&eacute;couvrir la d&eacute;mo</span>
+<span lang="en">Explore the demo</span>
+<span lang="ar">&#1580;&#1585;&#1576; &#1575;&#1604;&#1606;&#1605;&#1608;&#1584;&#1580;</span>
+&#8599;
+</a>
+
 </div>
 </article>
 
-<article id="shop" class="nwp-card">
-<div class="nwp-cover nwp-shop">NAWFIX SHOP</div>
-<h2>Boutique en ligne</h2>
-
-<div class="nwp-grid">
-
-<div class="nwp-card">
-<h3>Casque Audio</h3>
-<p>299 MAD</p>
-<button class="nwp-btn" data-price="299">Ajouter</button>
+<article class="project" data-category="web">
+<div class="browser">NAWFIX.COM</div>
+<div class="preview nx17-preview"><img alt="NAWFIX AGENCY" decoding="async" height="900" loading="lazy" src="../assets/nx-v17/agency.jpg" width="1440"/></div>
+<div class="content">
+<span class="tag" data-t="live">EN LIGNE</span>
+<h3>NAWFIX Agency</h3>
+<p data-t="agencyDesc">Site vitrine, identité visuelle et expérience digitale premium.</p>
+<a class='btn' data-t='discover' href='/'>Découvrir</a>
 </div>
-
-<div class="nwp-card">
-<h3>Sac Premium</h3>
-<p>199 MAD</p>
-<button class="nwp-btn" data-price="199">Ajouter</button>
-</div>
-
-<div class="nwp-card">
-<h3>Montre Design</h3>
-<p>399 MAD</p>
-<button class="nwp-btn" data-price="399">Ajouter</button>
-</div>
-
-</div>
-
-<p id="cart" aria-live="polite">Panier : 0 article | 0 MAD</p>
-<button id="reset" class="nwp-btn">Vider le panier</button>
 </article>
-
-<article id="ai" class="nwp-card">
-<div class="nwp-cover nwp-ai">NAWFIX SMART AI</div>
-<h2>Assistant client</h2>
-<p>Simulation locale avec reponses predefinies.</p>
-
-<label for="question">Votre question :</label>
-<select id="question">
-<option value="web">Quels services proposez-vous ?</option>
-<option value="price">Combien coute un site ?</option>
-<option value="contact">Comment vous contacter ?</option>
-</select>
-
-<button id="ask" class="nwp-btn">Demander</button>
-<p id="answer" aria-live="polite"></p>
-</article>
-
+<article class="project" data-category="ai">
+<div class="browser">NAWFIX / AI BETA</div>
+<div class="preview nx17-preview"><img alt="NAWFIX AI" decoding="async" height="900" loading="lazy" src="../assets/nx-v17/ai-preview.svg" width="1440"/></div>
+<div class="content">
+<span class="tag">BETA</span>
+<h3>NAWFIX AI</h3>
+<p data-t="aiDesc">Assistant intelligent et démonstration de solutions IA.</p>
+<a class='btn' data-t='discover' href='/ai-beta/'>Découvrir</a>
 </div>
-</main>
-
+</article>
+<article class="project" data-category="web">
+<div class="browser">NAWFIX / IMMO</div>
+<div class="preview nx17-preview"><img alt="NAWFIX IMMO" decoding="async" height="900" loading="lazy" src="../assets/nx-v17/immo.jpg" width="1440"/></div>
+<div class="content">
+<span class="tag" data-t="demo">DEMO INTERACTIVE</span>
+<h3>NAWFIX IMMO</h3>
+<p data-t="immoDesc">Plateforme immobilière avec catalogue, recherche et filtres.</p>
+<a class='btn' data-t='test' href='/portfolio/immo/'>Tester la démo</a>
+</div>
+</article>
+<article class="project" data-category="shop">
+<div class="browser">NAWFIX / SHOP</div>
+<div class="preview nx17-preview"><img alt="NAWFIX SHOP" decoding="async" height="900" loading="lazy" src="../assets/nx-v17/shop.jpg" width="1440"/></div>
+<div class="content">
+<span class="tag" data-t="demo">DEMO INTERACTIVE</span>
+<h3>NAWFIX SHOP</h3>
+<p data-t="shopDesc">Boutique premium avec catalogue et panier interactif.</p>
+<a class='btn' data-t='test' href='/portfolio/shop/'>Tester la démo</a>
+</div>
+</article>
+<article class="project" data-category="booking">
+<div class="browser">NAWFIX / BOOKING</div>
+<div class="preview nx17-preview"><img alt="NAWFIX BOOKING" decoding="async" height="900" loading="lazy" src="../assets/nx-v17/booking.jpg" width="1440"/></div>
+<div class="content">
+<span class="tag" data-t="demo">DEMO INTERACTIVE</span>
+<h3>NAWFIX BOOKING</h3>
+<p data-t="bookingDesc">Réservation intelligente, calendrier et tableau de bord.</p>
+<a class='btn' data-t='test' href='/portfolio/booking/'>Tester la démo</a>
+</div>
+</article>
+</div>
+</section>
+<section class="cta">
+<span class="eyebrow">NAWFIX / BUSINESS</span>
+<h2 data-t="ctaTitle">Vous imaginez. Nous créons.</h2>
+<p data-t="ctaText">Vous souhaitez une solution similaire, adaptée à votre entreprise ?</p>
+<a class='btn' data-t='contact' href='/devis'>Parlons de votre projet</a>
+<br/>
+<a class='btn outline' data-t='back' href='/'>Retour à l'accueil</a>
+</section>
+<footer>
+<p data-t="notice">Les démonstrations utilisent des données fictives.</p>
+© 2026 NAWFIX
+</footer>
 <script>
-document.getElementById("filter").onchange = function () {
-    document.querySelectorAll("[data-property]").forEach(card => {
-        card.hidden = this.value !== "all" &&
-        card.dataset.property !== this.value;
-    });
+const T={
+fr:{
+home:"Accueil",
+hero1:"Nos créations.",
+hero2:"Votre inspiration.",
+intro:"Découvrez nos solutions digitales et testez nos démonstrations interactives.",
+explore:"Explorer nos projets",
+projects:"Projets présentés",
+demos:"Démos interactives",
+languages:"Langues du portfolio",
+collection:"NOTRE COLLECTION",
+expertise:"Découvrez notre expertise.",
+all:"Tous",
+ai:"Intelligence artificielle",
+booking:"Réservation",
+live:"EN LIGNE",
+demo:"DEMO INTERACTIVE",
+agencyDesc:"Site vitrine, identité visuelle et expérience digitale premium.",
+aiDesc:"Assistant intelligent et démonstration de solutions IA.",
+immoDesc:"Plateforme immobilière avec catalogue, recherche et filtres.",
+shopDesc:"Boutique premium avec catalogue et panier interactif.",
+bookingDesc:"Réservation intelligente, calendrier et tableau de bord.",
+discover:"Découvrir",
+test:"Tester la démo",
+ctaTitle:"Vous imaginez. Nous créons.",
+ctaText:"Vous souhaitez une solution similaire, adaptée à votre entreprise ?",
+contact:"Parlons de votre projet",
+back:"Retour à l'accueil",
+notice:"Les démonstrations utilisent des données fictives."
+},
+en:{
+home:"Home",
+hero1:"Our creations.",
+hero2:"Your inspiration.",
+intro:"Discover our digital solutions and explore our interactive demonstrations.",
+explore:"Explore our projects",
+projects:"Featured projects",
+demos:"Interactive demos",
+languages:"Portfolio languages",
+collection:"OUR COLLECTION",
+expertise:"Discover our expertise.",
+all:"All",
+ai:"Artificial intelligence",
+booking:"Booking",
+live:"LIVE",
+demo:"INTERACTIVE DEMO",
+agencyDesc:"Premium website, visual identity and digital experience.",
+aiDesc:"Intelligent assistant and AI solution demonstration.",
+immoDesc:"Real estate platform with listings, search and filters.",
+shopDesc:"Premium online store with an interactive shopping cart.",
+bookingDesc:"Smart booking, calendar and management dashboard.",
+discover:"Discover",
+test:"Try the demo",
+ctaTitle:"You imagine. We create.",
+ctaText:"Would you like a similar solution tailored to your business?",
+contact:"Let's discuss your project",
+back:"Back to home",
+notice:"Demonstrations use fictional data."
+},
+ar:{
+home:"الرئيسية",
+hero1:"إبداعاتنا.",
+hero2:"إلهام لمشروعك.",
+intro:"اكتشف حلولنا الرقمية وجرب نماذجنا التفاعلية.",
+explore:"استكشف مشاريعنا",
+projects:"مشاريع معروضة",
+demos:"نماذج تفاعلية",
+languages:"لغات معرض الأعمال",
+collection:"مجموعة أعمالنا",
+expertise:"اكتشف خبراتنا.",
+all:"الكل",
+ai:"الذكاء الاصطناعي",
+booking:"الحجز",
+live:"متاح الآن",
+demo:"نموذج تفاعلي",
+agencyDesc:"موقع احترافي وهوية بصرية وتجربة رقمية متميزة.",
+aiDesc:"مساعد ذكي ونموذج لحلول الذكاء الاصطناعي.",
+immoDesc:"منصة عقارية تشمل عرض العقارات والبحث والتصفية.",
+shopDesc:"متجر إلكتروني احترافي مع سلة تسوق تفاعلية.",
+bookingDesc:"نظام ذكي للحجز والمواعيد ولوحة التحكم.",
+discover:"اكتشف المشروع",
+test:"جرب النموذج",
+ctaTitle:"أنت تتخيل ونحن نبدع.",
+ctaText:"هل ترغب في حل رقمي مماثل يناسب مشروعك؟",
+contact:"لنتحدث عن مشروعك",
+back:"العودة إلى الرئيسية",
+notice:"تستخدم النماذج التجريبية بيانات افتراضية."
+}
 };
 
-let total = 0;
-let count = 0;
+function setLang(lang){
+if(!T[lang])return;
 
-function updateCart() {
-    document.getElementById("cart").textContent =
-    "Panier : " + count + " article(s) | " + total + " MAD";
-}
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="ar"?"rtl":"ltr";
 
-document.querySelectorAll("[data-price]").forEach(button => {
-    button.onclick = function () {
-        total += Number(this.dataset.price);
-        count++;
-        updateCart();
-    };
+document.querySelectorAll("[data-t]").forEach(el=>{
+el.textContent=T[lang][el.dataset.t]||el.textContent;
 });
 
-document.getElementById("reset").onclick = function () {
-    total = 0;
-    count = 0;
-    updateCart();
-};
+document.querySelectorAll("[data-lang]").forEach(btn=>{
+const active=btn.dataset.lang===lang;
+btn.classList.toggle("active",active);
+btn.setAttribute("aria-pressed",String(active));
+});
 
-const answers = {
-    web: "NAWFIX propose des sites web, des boutiques et des solutions d'automatisation.",
-    price: "Le prix depend des besoins et des fonctionnalites du projet.",
-    contact: "Contactez-nous a contact@nawfix.com."
-};
+try{localStorage.setItem("nawfixPortfolioLang",lang)}catch(e){}
+}
 
-document.getElementById("ask").onclick = function () {
-    const key = document.getElementById("question").value;
-    document.getElementById("answer").textContent = answers[key];
+document.querySelectorAll("[data-lang]").forEach(btn=>{
+btn.onclick=()=>setLang(btn.dataset.lang);
+});
+
+document.querySelectorAll("[data-filter]").forEach(btn=>{
+btn.onclick=()=>{
+const category=btn.dataset.filter;
+
+document.querySelectorAll("[data-filter]").forEach(b=>{
+const active=b===btn;
+b.classList.toggle("active",active);
+b.setAttribute("aria-pressed",String(active));
+});
+
+document.querySelectorAll(".project").forEach(card=>{
+card.hidden=category!=="all"&&card.dataset.category!==category;
+});
 };
+btn.setAttribute("aria-pressed",String(btn.dataset.filter==="all"));
+});
+
+let lang="fr";
+try{lang=localStorage.getItem("nawfixPortfolioLang")||"fr"}catch(e){}
+setLang(T[lang]?lang:"fr");
 </script>
-
 </body>
 </html>

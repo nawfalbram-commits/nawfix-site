@@ -1,0 +1,10 @@
+(()=>{'use strict';
+ const menu=document.querySelector('.nx18-menu'),nav=document.getElementById('nx18-nav'),mobile=matchMedia('(max-width:980px)');
+ function setMenu(open){nav.classList.toggle('nx18-collapsed',mobile.matches&&!open);menu.setAttribute('aria-expanded',String(mobile.matches&&open));}
+ if(menu&&nav){menu.hidden=false;setMenu(false);menu.addEventListener('click',()=>setMenu(menu.getAttribute('aria-expanded')!=='true'));nav.addEventListener('click',e=>{if(e.target.closest('a')&&mobile.matches)setMenu(false);});mobile.addEventListener('change',()=>setMenu(false));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){setMenu(false);menu.focus();}});}
+ const dialog=document.getElementById('nx18-film'),trigger=document.querySelector('.nx18-film-trigger');
+ if(dialog&&trigger&&typeof dialog.showModal==='function'){const video=dialog.querySelector('video');trigger.hidden=false;trigger.addEventListener('click',()=>{dialog.showModal();video.play().catch(()=>{});});dialog.querySelector('.nx18-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>{video.pause();trigger.focus();});}
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ if('IntersectionObserver'in window&&!reduced.matches){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('nx18-enter');observer.unobserve(e.target);}}),{threshold:.12});document.querySelectorAll('.section-head,.nx18-service,.nx-preview-card,.price-card,.step').forEach(el=>observer.observe(el));}
+ const bar=document.querySelector('.nx18-progress');let pending=false;function draw(){pending=false;const max=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${max>0?Math.min(1,Math.max(0,scrollY/max)):0})`;};function request(){if(!pending){pending=true;requestAnimationFrame(draw);}}if(bar){addEventListener('scroll',request,{passive:true});addEventListener('resize',request);request();}
+})();
