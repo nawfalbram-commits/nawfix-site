@@ -1,0 +1,639 @@
+﻿﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NAWFIX Order Manager</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:#101010;color:white;
+font:16px Arial,sans-serif
+}
+main{max-width:1000px;margin:auto;padding:24px}
+h1,h2,h3{color:#d4af70}
+h1{letter-spacing:4px}
+.card{
+background:#191919;
+border:1px solid #675334;
+border-radius:16px;padding:20px;
+margin:15px 0
+}
+input,button{
+font:inherit;padding:14px;
+border-radius:10px;margin:6px 0;
+border:1px solid #80683f
+}
+input{
+width:100%;background:#222;color:white
+}
+button{
+background:#d4af70;color:#111;
+font-weight:bold;cursor:pointer
+}
+button:disabled{opacity:.5;cursor:default}
+.stats{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px
+}
+.stat{
+background:#191919;padding:20px;
+border-radius:12px;border:1px solid #333
+}
+.stat strong{
+display:block;font-size:30px;
+color:#d4af70;margin-top:10px
+}
+.status{color:#85db91}
+.muted{color:#aaa;font-size:14px}
+.total{color:#d4af70;font-size:24px}
+[hidden]{display:none!important}
+</style>
+<style>
+.nxActions{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-top:20px;
+}
+.nxAction{
+flex:1;
+min-width:130px;
+padding:15px;
+border-radius:10px;
+}
+.nxDanger{
+background:#281919;
+color:#ff9999;
+border:1px solid #984444;
+}
+.nxAction:disabled{
+opacity:.45;
+cursor:not-allowed;
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<h1>NAWFIX</h1>
+<p class="muted">
+RESTAURANT ORDER MANAGER V2.0.13
+</p>
+
+<form id="login" class="card">
+
+<h2>Connexion restaurant</h2>
+
+<label for="email">Email</label>
+<input id="email" type="email"
+autocomplete="username" required>
+
+<label for="password">Mot de passe</label>
+<input id="password" type="password"
+autocomplete="current-password" required>
+
+<button id="loginButton" type="submit">
+Se connecter
+</button>
+
+</form>
+
+<section id="dashboard" hidden>
+
+<h2>Gestion des commandes</h2>
+
+<p id="account"></p>
+
+<button id="refresh">Actualiser</button>
+<button id="logout">Deconnexion</button>
+
+<div class="stats">
+<div class="stat">
+Nouvelles
+<strong id="pending">0</strong>
+</div>
+<div class="stat">
+En preparation
+<strong id="preparing">0</strong>
+</div>
+<div class="stat">
+En livraison
+<strong id="delivering">0</strong>
+</div>
+<div class="stat">
+Terminees
+<strong id="completed">0</strong>
+</div>
+</div>
+
+<h2>Dernieres commandes</h2>
+
+<div id="orders"></div>
+
+</section>
+
+<p id="message" role="status"></p>
+
+<footer class="muted">
+NAWFIX CLOUD - DEMO LOCALE
+</footer>
+
+</main>
+
+<script>
+
+const cloud =
+'https://jmhzwdgtibrbjzjcuaxa.supabase.co';
+
+const key = 'sb_publishable_a-NzNU-I_rMOH7pkN-nCgQ_Oeb3wId0';
+
+const $ = id => document.getElementById(id);
+
+let token = null;
+let busy = false;
+
+const labels = {
+pending:'Nouvelle',
+accepted:'Acceptee',
+preparing:'En preparation',
+ready:'Prete',
+delivering:'En livraison',
+completed:'Terminee',
+cancelled:'Annulee'
+};
+
+const modes = {
+delivery:'Livraison a domicile',
+takeaway:'A emporter',
+table:'Sur place'
+};
+
+function element(tag,text,className){
+
+    const el=document.createElement(tag);
+    el.textContent=text;
+
+    if(className) el.className=className;
+
+    return el;
+}
+
+function clearSession(){
+nxKnownOrders=null;
+
+    token=null;
+
+    $('orders').replaceChildren();
+    $('account').textContent='';
+    $('password').value='';
+
+    $('dashboard').hidden=true;
+    $('login').hidden=false;
+
+}
+
+async function request(route,options={}){
+
+    const headers={
+        apikey:key,
+        'Content-Type':'application/json'
+    };
+
+    if(token){
+        headers.Authorization='Bearer '+token;
+    }
+
+    const response=await fetch(cloud+route,{
+        ...options,
+        headers,
+        cache:'no-store',
+        signal:AbortSignal.timeout(15000)
+    });
+
+    if(!response.ok){
+
+        if(response.status===401 && token){
+            clearSession();
+            throw Error('Session expiree');
+        }
+
+        throw Error('Erreur HTTP '+response.status);
+    }
+
+    return response.json();
+}
+
+
+/* NAWFIX_STATUS_V2012 */
+
+function nextActions(order){
+
+    switch(order.status){
+
+        case 'pending':
+            return [
+                ['accepted','Accepter'],
+                ['cancelled','Refuser']
+            ];
+
+        case 'accepted':
+            return [
+                ['preparing','Commencer la preparation'],
+                ['cancelled','Annuler']
+            ];
+
+        case 'preparing':
+            return [
+                ['ready','Commande prete']
+            ];
+
+        case 'ready':
+            return order.order_type==='delivery'
+            ? [['delivering','En livraison']]
+            : [['completed','Terminer']];
+
+        case 'delivering':
+            return [
+                ['completed','Terminer la livraison']
+            ];
+
+        default:
+            return [];
+    }
+}
+
+async function changeStatus(order,next){
+
+    if(busy || !token)return;
+
+    if(!confirm('Confirmer cette action ?'))return;
+
+    busy=true;
+
+    $('refresh').disabled=true;
+    $('logout').disabled=true;
+
+    document.querySelectorAll('.nxAction')
+        .forEach(b=>b.disabled=true);
+
+    let updated=false;
+
+    try{
+
+        const result=await request(
+            '/rest/v1/rpc/smart_update_order_status',{
+                method:'POST',
+                body:JSON.stringify({
+                    p_order_id:order.id,
+                    p_expected_status:order.status,
+                    p_status:next
+                })
+            }
+        );
+
+        if(result.status!==next){
+            throw Error('Statut non confirme');
+        }
+
+        updated=true;
+
+        await loadOrders();
+
+        $('message').textContent=
+            'Commande mise a jour avec succes';
+
+        $('message').style.color='#79d98b';
+
+    }catch(error){
+
+        if(token){
+            try{
+                await loadOrders();
+            }catch{}
+        }
+
+        $('message').textContent=
+            updated
+            ? 'Statut enregistre. Actualiser le tableau.'
+            : 'Action non confirmee. Verifier le statut.';
+
+        $('message').style.color='#ff9999';
+
+    }finally{
+
+        busy=false;
+
+        $('refresh').disabled=false;
+        $('logout').disabled=false;
+
+        document.querySelectorAll('.nxAction')
+            .forEach(b=>b.disabled=false);
+    }
+}
+
+function addOrderActions(card,order){
+
+    const actions=nextActions(order);
+
+    if(!actions.length)return;
+
+    const panel=element('div','','nxActions');
+
+    for(const [next,label] of actions){
+
+        const button=element(
+            'button',label,'nxAction'
+        );
+
+        button.type='button';
+
+        if(next==='cancelled'){
+            button.classList.add('nxDanger');
+        }
+
+        button.onclick=()=>changeStatus(order,next);
+
+        panel.append(button);
+    }
+
+    card.append(panel);
+}
+
+
+/* NAWFIX_LIVE_V2013 */
+
+let nxKnownOrders = null;
+
+function nxLiveBanner(){
+
+    let box = document.getElementById('nxLiveBanner');
+
+    if(!box){
+
+        box = document.createElement('div');
+        box.id = 'nxLiveBanner';
+        box.setAttribute('role','status');
+
+        box.style.cssText =
+        'padding:16px;margin:15px 0;'+
+        'border:1px solid #d4af70;'+
+        'border-radius:12px;background:#20251f;'+
+        'color:#79d98b;';
+
+        $('dashboard').prepend(box);
+    }
+
+    return box;
+}
+
+function nxCheckOrders(orders){
+
+    const current = new Set(
+        orders.map(o=>o.id)
+    );
+
+    const banner = nxLiveBanner();
+
+    if(nxKnownOrders !== null){
+
+        const fresh = orders.filter(o=>
+            o.status==='pending' &&
+            !nxKnownOrders.has(o.id)
+        );
+
+        if(fresh.length){
+
+            const amount = fresh.reduce(
+                (s,o)=>s+Number(o.total),0
+            );
+
+            banner.textContent =
+                'Nouvelle commande : '+
+                fresh.length+' | '+
+                amount.toFixed(2)+' DH';
+
+        }
+
+    }else{
+
+        banner.textContent =
+            'NAWFIX LIVE - Surveillance active';
+
+    }
+
+    nxKnownOrders = current;
+}
+
+async function nxAutoRefresh(){
+
+    if(!token || busy || document.hidden)return;
+
+    busy = true;
+
+    try{
+
+        await loadOrders();
+
+    }catch(error){
+
+        if(token){
+
+            nxLiveBanner().textContent =
+                'Connexion interrompue - nouvelle tentative';
+
+        }
+
+    }finally{
+
+        busy = false;
+
+    }
+
+}
+
+setInterval(nxAutoRefresh,15000);
+
+document.addEventListener(
+    'visibilitychange',
+    ()=>{
+
+        if(!document.hidden){
+            nxAutoRefresh();
+        }
+
+    }
+);
+
+async function loadOrders(){
+
+    const session=token;
+
+    const query=
+        '/rest/v1/smart_orders?select='+
+        'id,restaurant_id,order_type,status,'+
+        'total,created_at,'+
+        'smart_order_items(product_name,quantity,unit_price)'+
+        '&order=created_at.desc&limit=100';
+
+    const orders=await request(query);
+
+    if(token!==session)return;
+nxCheckOrders(orders);
+
+    for(const status of [
+        'pending','preparing','delivering','completed'
+    ]){
+        $(status).textContent=orders.filter(
+            o=>o.status===status
+        ).length;
+    }
+
+    $('orders').replaceChildren();
+
+    if(!orders.length){
+        $('orders').append(
+            element('p','Aucune commande')
+        );
+    }
+
+    for(const order of orders){
+
+        const card=element('article','','card');
+
+        card.append(element(
+            'h3',
+            'Commande #'+order.id.slice(0,8)
+        ));
+
+        card.append(element(
+            'p',order.restaurant_id
+        ));
+
+        card.append(element(
+            'p',
+            labels[order.status]||order.status,
+            'status'
+        ));
+
+        card.append(element(
+            'p',modes[order.order_type]||
+            order.order_type
+        ));
+
+        card.append(element(
+            'p',
+            new Date(order.created_at)
+                .toLocaleString('fr-FR'),
+            'muted'
+        ));
+
+        for(const item of
+            order.smart_order_items||[]){
+
+            card.append(element(
+                'p',
+                item.product_name+' x '+
+                item.quantity+' - '+
+                (Number(item.unit_price)*
+                item.quantity).toFixed(2)+' DH'
+            ));
+        }
+
+        card.append(element(
+            'strong',
+            Number(order.total).toFixed(2)+' DH',
+            'total'
+        ));
+
+        addOrderActions(card,order);
+$('orders').append(card);
+    }
+
+    $('message').textContent=
+        orders.length+
+        ' commande(s) chargee(s) - NAWFIX CLOUD';
+
+}
+
+$('login').onsubmit=async event=>{
+
+    event.preventDefault();
+
+    if(busy)return;
+
+    busy=true;
+    $('loginButton').disabled=true;
+
+    try{
+
+        const data=await request(
+            '/auth/v1/token?grant_type=password',{
+                method:'POST',
+                body:JSON.stringify({
+                    email:$('email').value.trim(),
+                    password:$('password').value
+                })
+            }
+        );
+
+        if(!data.access_token){
+            throw Error('Connexion refusee');
+        }
+
+        token=data.access_token;
+
+        $('password').value='';
+        $('account').textContent=data.user.email;
+
+        $('login').hidden=true;
+        $('dashboard').hidden=false;
+
+        await loadOrders();
+
+    }catch(error){
+
+        clearSession();
+        $('message').textContent=error.message;
+
+    }finally{
+
+        $('password').value='';
+        $('loginButton').disabled=false;
+        busy=false;
+
+    }
+};
+
+$('refresh').onclick=async()=>{
+
+    if(busy||!token)return;
+
+    busy=true;
+
+    try{
+        await loadOrders();
+    }catch(error){
+        $('message').textContent=error.message;
+    }finally{
+        busy=false;
+    }
+};
+
+$('logout').onclick=()=>{
+
+    clearSession();
+
+    $('message').textContent='Session fermee';
+
+};
+
+</script>
+</body>
+</html>
+
+
+
