@@ -160,7 +160,17 @@ nav{padding:18px}
 <meta content="https://www.nawfix.com/portfolio/" property="og:url"/>
 <meta content="website" property="og:type"/>
 <meta content="NAWFIX" property="og:site_name"/>
-<link href="../assets/nx-v17/master.css" rel="stylesheet"/><link href="../assets/nx-v17/executive-fix.css" rel="stylesheet"/><link rel="stylesheet" href="/restaurant-demo/portfolio-motion.css"></head>
+<link href="../assets/nx-v17/master.css" rel="stylesheet"/><link href="../assets/nx-v17/executive-fix.css" rel="stylesheet"/><link rel="stylesheet" href="/restaurant-demo/portfolio-motion.css"><style id="nd-v3">
+#nawfix-dental-card .preview{display:block;overflow:hidden}
+#nawfix-dental-card img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 35%;transition:transform .4s}
+#nawfix-dental-card .nd-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#nawfix-dental-card .nd-quote{font-size:.9rem;color:inherit;text-decoration:underline;text-underline-offset:4px}
+#nawfix-dental-card:not([hidden]) .nd-actions .btn{margin:0}
+#nawfix-dental-card[hidden],#nawfix-dental-card [lang]{display:none!important}
+html:lang(fr) #nawfix-dental-card [lang=fr],html:lang(en) #nawfix-dental-card [lang=en],html:lang(ar) #nawfix-dental-card [lang=ar]{display:inline!important}
+@media(prefers-reduced-motion:no-preference){#nawfix-dental-card:hover img,#nawfix-dental-card:focus-within img{transform:scale(1.045)}}
+</style>
+</head>
 <body>
 <nav>
 <a class="logo" href="../index.html">NAWFIX</a>
@@ -318,6 +328,20 @@ width="185" height="185" loading="lazy">
 <a class="btn" data-t="test" href="booking/index.html">Tester la démo</a>
 </div>
 </article>
+<article class="project" data-category="web" id="nawfix-dental-card">
+<div class="browser">DENTAL.NAWFIX.COM</div>
+<a class="preview nx17-preview" href="https://dental.nawfix.com/" target="_self" aria-label="NAWFIX Dental PRO">
+<img width="1120" height="700" loading="lazy" decoding="async" src="./nawfix-dental-v3.webp" alt="Clinique dentaire Al Kamal">
+</a>
+<div class="content">
+<span class="tag"><span lang="fr">SITE VITRINE · DÉMO</span><span lang="en">CLINIC WEBSITE · DEMO</span><span lang="ar">موقع عيادة · نموذج</span></span>
+<h3 dir="ltr">NAWFIX Dental PRO</h3>
+<p><span lang="fr">Site bilingue pour cabinet dentaire avec galerie, présentation des soins et simulation de demande de rendez-vous.</span><span lang="en">Bilingual dental website with a gallery, treatment overview and a simulated appointment request.</span><span lang="ar">موقع عيادة أسنان بالعربية والفرنسية مع صور العيادة والخدمات وتجربة طلب موعد.</span></p>
+<div class="nd-actions">
+<a class="btn" href="https://dental.nawfix.com/" target="_self"><span lang="fr">Ouvrir Dental</span><span lang="en">Open Dental</span><span lang="ar">فتح موقع العيادة</span></a>
+<a class="nd-quote" href="https://nawfix.com/devis"><span lang="fr">Demander un devis</span><span lang="en">Request a quote</span><span lang="ar">طلب عرض سعر</span></a>
+</div></div></article>
+
 </div>
 </section>
 <section class="cta">

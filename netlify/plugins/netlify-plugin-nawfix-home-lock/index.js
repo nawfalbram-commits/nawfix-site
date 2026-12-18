@@ -4,7 +4,7 @@ const root=path.resolve(__dirname,'../../..');
 const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
 const norm=f=>fs.readFileSync(f,'utf8').replace(/\r\n/g,'\n');
 const hash=f=>/\.(html?|css|js|cjs|mjs|json|svg|txt)$/i.test(f)?sha(norm(f)):sha(fs.readFileSync(f));
-const expected='a2a017ab6d13a5b80fe5e1e4bc08af97274bbc4ad009f46af5a30a354791b759';
+const expected='0c6d39fd479b6bd17ca84e74e2a3cc697aba997fa88c7c94aef3abf97c33dc3d';
 function verify(publish){
  const raw=norm(path.join(root,'tools/home-signature.sha256.json'));
  if(sha(raw)!==expected)throw Error('Approved manifest changed');
