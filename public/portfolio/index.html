@@ -171,14 +171,15 @@ html:lang(fr) #nawfix-dental-card [lang=fr],html:lang(en) #nawfix-dental-card [l
 @media(prefers-reduced-motion:no-preference){#nawfix-dental-card:hover img,#nawfix-dental-card:focus-within img{transform:scale(1.045)}}
 </style>
 <style id="salon-style">
-#nawfix-salon-card .preview{display:block;overflow:hidden}
-#nawfix-salon-card img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 35%;transition:transform .4s}
-#nawfix-salon-card .nd-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-#nawfix-salon-card .nd-quote{font-size:.9rem;color:inherit;text-decoration:underline;text-underline-offset:4px}
-#nawfix-salon-card:not([hidden]) .nd-actions .btn{margin:0}
-#nawfix-salon-card[hidden],#nawfix-salon-card [lang]{display:none!important}
-html:lang(fr) #nawfix-salon-card [lang=fr],html:lang(en) #nawfix-salon-card [lang=en],html:lang(ar) #nawfix-salon-card [lang=ar]{display:inline!important}
-@media(prefers-reduced-motion:no-preference){#nawfix-salon-card:hover img,#nawfix-salon-card:focus-within img{transform:scale(1.045)}}
+#nawfix-immobilier-3d-card .content p{min-height:0}
+:is(#nawfix-salon-card,#nawfix-immobilier-3d-card) .preview{display:block;overflow:hidden}
+:is(#nawfix-salon-card,#nawfix-immobilier-3d-card) img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 35%;transition:transform .4s}
+:is(#nawfix-salon-card,#nawfix-immobilier-3d-card) .nd-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+:is(#nawfix-salon-card,#nawfix-immobilier-3d-card) .nd-quote{font-size:.9rem;color:inherit;text-decoration:underline;text-underline-offset:4px}
+:is(#nawfix-salon-card,#nawfix-immobilier-3d-card):not([hidden]) .nd-actions .btn{margin:0}
+:is(#nawfix-salon-card,#nawfix-immobilier-3d-card)[hidden],:is(#nawfix-salon-card,#nawfix-immobilier-3d-card) [lang]{display:none!important}
+html:lang(fr) :is(#nawfix-salon-card,#nawfix-immobilier-3d-card) [lang=fr],html:lang(en) :is(#nawfix-salon-card,#nawfix-immobilier-3d-card) [lang=en],html:lang(ar) :is(#nawfix-salon-card,#nawfix-immobilier-3d-card) [lang=ar]{display:inline!important}
+@media(prefers-reduced-motion:no-preference){:is(#nawfix-salon-card,#nawfix-immobilier-3d-card):hover img,:is(#nawfix-salon-card,#nawfix-immobilier-3d-card):focus-within img{transform:scale(1.045)}}
 </style>
 </head>
 <body>
@@ -204,7 +205,7 @@ Découvrez nos solutions digitales et testez nos démonstrations interactives.
 </header>
 <div class="stats">
 <div class="stat">
-<strong>06</strong>
+<strong>09</strong>
 <span data-t="projects">Projets présentés</span>
 </div>
 <div class="stat">
@@ -357,6 +358,17 @@ width="185" height="185" loading="lazy">
 <div class="content"><span class="tag">BEAUTY · DÉMO</span><h3 dir="ltr">Maison Lyna</h3>
 <p><span lang="fr">Salon de beauté bilingue, carte des soins, tarifs et demande de rendez-vous par WhatsApp.</span><span lang="en">Bilingual salon site with services, prices and WhatsApp appointment requests.</span><span lang="ar">صالون تجميل باللغتين مع الخدمات والأثمنة وطلب موعد عبر واتساب.</span></p>
 <div class="nd-actions"><a class="btn" href="/salon-beaute/"><span lang="fr">Voir le salon</span><span lang="en">View salon</span><span lang="ar">زيارة الصالون</span></a><a class="nd-quote" href="https://nawfix.com/devis"><span lang="fr">Demander un devis</span><span lang="en">Request a quote</span><span lang="ar">طلب عرض سعر</span></a></div></div></article>
+<article class="project" data-category="web" id="nawfix-immobilier-3d-card">
+<div class="browser">NAWFIX · REAL ESTATE</div>
+<a class="preview nx17-preview" href="/immobilier-3d/" aria-label="NAWFIX IMMOBILIER 3D LUXURY"><img loading="lazy" src="./nawfix-immobilier-3d.jpg" width="1440" height="900" alt="Villa Aurea · NAWFIX IMMOBILIER 3D LUXURY"></a>
+<div class="content">
+<span class="tag"><span lang="fr">IMMOBILIER · DÉMO</span><span lang="en">REAL ESTATE · DEMO</span><span lang="ar">عقارات · نموذج</span></span>
+<h3 dir="ltr">NAWFIX IMMOBILIER 3D LUXURY</h3>
+<p><span lang="fr">Villa avec piscine, de jour et de nuit.</span><span lang="en">Pool villa by day and night.</span><span lang="ar">فيلا بمسبح في جولة نهارية وليلية.</span></p>
+<div class="nd-actions">
+<a class="btn" href="/immobilier-3d/"><span lang="fr">Visite 3D</span><span lang="en">3D tour</span><span lang="ar">جولة ثلاثية الأبعاد</span></a>
+<a class="nd-quote" href="https://nawfix.com/devis"><span lang="fr">Demander un devis</span><span lang="en">Request a quote</span><span lang="ar">طلب عرض سعر</span></a>
+</div></div></article>
 
 </div>
 </section>
