@@ -1,0 +1,38 @@
+export const words={
+home:'Accueil|Home|الرئيسية',skills:'Expertises|Expertise|خبراتنا',work:'Projets|Work|المشاريع',agency:'Agence|Agency|الوكالة',start:'Démarrer un projet|Start a project|ابدأ مشروعك',tag:'Agence digitale • Maroc|Digital agency • Morocco|وكالة رقمية • المغرب',title:'Expériences|Digital|تجارب',gold:'digitales.|experiences.|رقمية.',
+intro:'Nous créons des sites web, des identités et des solutions IA qui donnent vie à votre vision.|We create websites, brand identities and AI solutions that bring your vision to life.|نصمّم مواقع إلكترونية وهويات بصرية وحلول ذكاء اصطناعي تحوّل رؤيتك إلى واقع.',
+discover:'Nos projets|Explore work|اكتشف مشاريعنا',scroll:'Défiler|Scroll|مرّر للأسفل',drag:'Glisser pour tourner|Drag to rotate|اسحب للتدوير',audio:'Son|Sound|الصوت',on:'activé|on|مفعّل',off:'coupé|off|مغلق',menu:'Menu|Menu|القائمة',
+skillTitle:'Nos savoir-faire.|What we do.|مجالات خبرتنا',workTitle:'Projets choisis.|Selected work.|مختارات من أعمالنا',visit:'Voir le projet|Visit project|عرض المشروع',fiction:'Les démonstrations utilisent des données fictives.|Demos use fictional data.|تستخدم النماذج بيانات افتراضية.',
+agencyTitle:'Vous imaginez. Nous créons.|You imagine. We create.|أنتم تتخيّلون ونحن نبدع.',
+story:'NAWFIX est une agence digitale au Maroc. Nous réunissons design, développement et intelligence artificielle pour accompagner votre marque, de la première esquisse à la mise en ligne.|NAWFIX is a digital agency based in Morocco. We bring design, development and AI together to support your brand from the first sketch to launch.|نوفكس وكالة رقمية في المغرب. نجمع بين التصميم والبرمجة والذكاء الاصطناعي لمرافقة علامتك من أول رسم إلى إطلاق الموقع.',
+helper:'Assistant local|Local assistant|المساعد المحلي',briefTitle:'Parlons de votre projet.|Tell us about your project.|لنناقش مشروعك',privacy:'Simulation privée sur cet appareil. Aucune donnée envoyée. Les budgets sont indicatifs, en dirhams marocains.|Private simulation on this device. No data is sent. Indicative budgets in Moroccan dirhams.|محاكاة خاصة على جهازك. لا تُرسل أي بيانات. الميزانيات تقريبية بالدرهم المغربي.',
+get:'Voir ma recommandation|Get my recommendation|عرض التوصية',top:'Retour en haut ↑|Back to top ↑|العودة للأعلى ↑',
+prev:'Projet précédent|Previous project|المشروع السابق',next:'Projet suivant|Next project|المشروع التالي',sector:'Activité|Industry|المجال',need:'Besoin principal|Primary need|الحاجة الأساسية',budget:'Budget indicatif|Indicative budget|الميزانية التقريبية',features:'Fonctionnalités souhaitées|Desired features|الميزات المطلوبة',rec:'Notre recommandation|Our recommendation|توصيتنا',none:'À définir|To be decided|يُحدّد لاحقاً',
+phase:'Commencez par une version essentielle, puis ajoutez les options par étapes.|Start with the essentials and add options in stages.|ابدأ بالأساسيات ثم أضف الخيارات على مراحل.',
+scope:'Prévoyez un prototype et un test utilisateur avant la mise en ligne.|Plan a prototype and a user test before launch.|خطّط لنموذج أولي واختبار مع المستخدمين قبل الإطلاق.',
+focus:'Complément conseillé|Suggested addition|إضافة مقترحة', graph:'Simulation illustrative, sans résultats commerciaux.|Illustration only. No business results.|محاكاة توضيحية لا تمثل نتائج تجارية.'
+}
+export const services=[
+['Développement web|Web development|تطوير المواقع','Un site rapide et accessible pour présenter votre métier et recevoir des demandes.|A fast, accessible website for your business and incoming inquiries.|موقع سريع وسهل الاستخدام لعرض خدماتك وتلقّي الطلبات.','Changer de site|Switch website|تغيير الموقع'],
+['E-commerce|E-commerce|التجارة الإلكترونية','Un catalogue, un panier et une commande fluide sur mobile.|A catalogue, cart and smooth mobile checkout.|كتالوج وسلة شراء وطلب سهل على الهاتف.','Produit suivant|Next product|المنتج التالي'],
+['Intelligence artificielle|Artificial intelligence|الذكاء الاصطناعي','Un assistant pour orienter les visiteurs et répondre aux questions fréquentes.|An assistant to guide visitors and answer common questions.|مساعد لتوجيه الزوار والإجابة عن الأسئلة المتكررة.','Transformer le réseau|Reshape network|تغيير بنية الشبكة'],
+['Branding|Branding|الهوية البصرية','Une identité cohérente, du logotype au choix des couleurs et des caractères.|A consistent identity from logo to colours and typography.|هوية متناسقة من الشعار إلى الألوان والخطوط.','Identité suivante|Next identity|الهوية التالية'],
+['Marketing|Marketing|التسويق','Des campagnes suivies de la première visite à la demande de devis.|Campaign tracking from first visit to quote request.|متابعة الحملات من الزيارة الأولى إلى طلب عرض السعر.','Simuler une tendance|Simulate a trend|محاكاة اتجاه']
+]
+export const projects=[
+['NAWFIX Restaurant','digital-menu.webp','/restaurant-demo/','Menu numérique par QR code et gestion des commandes.|QR menu and order management.|قائمة رقمية برمز الاستجابة السريعة وإدارة الطلبات.'],
+['NAWFIX Agency','agency.jpg','/','Site vitrine, identité visuelle et expérience digitale premium.|Agency website, visual identity and digital experience.|موقع الوكالة وهويتها البصرية وتجربتها الرقمية.'],
+['NAWFIX AI','ai-preview.svg','/ai-beta/','Assistant intelligent et démonstration de solutions IA.|Interactive assistant and AI solutions demo.|مساعد ذكي ونموذج لحلول الذكاء الاصطناعي.'],
+['NAWFIX IMMO','immo.jpg','/portfolio/immo/','Plateforme immobilière avec catalogue, recherche et filtres.|Property catalogue with search and filters.|منصة عقارية مع كتالوج وبحث وفلاتر.'],
+['NAWFIX SHOP','shop.jpg','/portfolio/shop/','Boutique avec catalogue et panier interactif.|Online store with an interactive cart.|متجر إلكتروني مع كتالوج وسلة تفاعلية.'],
+['NAWFIX BOOKING','booking.jpg','/portfolio/booking/','Réservation intelligente, calendrier et tableau de bord.|Smart booking, calendar and dashboard.|حجوزات ذكية وتقويم ولوحة تحكم.'],
+['NAWFIX Dental PRO','nawfix-dental-v3.webp','https://dental.nawfix.com/','Clinique dentaire et parcours de prise de rendez-vous.|Dental practice and appointment booking.|عيادة أسنان وتجربة حجز موعد.'],
+['Maison Lyna','nawfix-salon.webp','/salon-beaute/','Salon de beauté, sélection de soins et réservation.|Beauty salon, treatment selection and booking.|صالون تجميل واختيار العناية وحجز موعد.'],
+['NAWFIX IMMOBILIER 3D LUXURY','nawfix-immobilier-3d.jpg','/immobilier-3d/','Visite interactive d’une villa en 3D, de jour et de nuit.|Interactive 3D villa tour by day and night.|جولة تفاعلية في فيلا ثلاثية الأبعاد ليلاً ونهاراً.']]
+export const fields={
+sector:['Restauration|Restaurants|المطاعم','Immobilier|Real estate|العقارات','Commerce|Retail|التجارة','Santé et beauté|Health and beauty|الصحة والجمال','Services|Services|الخدمات'],
+need:services.map(s=>s[0]),
+budget:['< 3 000 MAD|Under MAD 3,000|أقل من ٣٬٠٠٠ درهم','3 000 – 10 000 MAD|MAD 3,000 – 10,000|٣٬٠٠٠ إلى ١٠٬٠٠٠ درهم','> 10 000 MAD|Over MAD 10,000|أكثر من ١٠٬٠٠٠ درهم',words.none],
+features:['Réservation|Booking|الحجز','Paiement en ligne|Online payments|الدفع الإلكتروني','Assistant IA|AI assistant|مساعد ذكي','Multilingue|Multilingual|تعدد اللغات','Catalogue|Catalogue|كتالوج']
+}
+export const advice=['Mettez le menu et la prise de commande au premier plan.|Lead with the menu and ordering.|أبرز القائمة وخيارات الطلب.','Privilégiez les filtres et la visite des biens.|Prioritise filters and property tours.|ركّز على الفلاتر وجولات العقارات.','Facilitez la découverte des produits sur mobile.|Make product discovery easy on mobile.|سهّل اكتشاف المنتجات على الهاتف.','Reliez chaque soin à un créneau disponible.|Connect each treatment to an available slot.|اربط كل خدمة بموعد متاح.','Associez chaque prestation à une demande de devis.|Link each service to a quote request.|اربط كل خدمة بطلب عرض سعر.']

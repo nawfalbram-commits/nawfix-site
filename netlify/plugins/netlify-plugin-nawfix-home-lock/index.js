@@ -4,13 +4,13 @@ const root=path.resolve(__dirname,'../../..');
 const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
 const norm=f=>fs.readFileSync(f,'utf8').replace(/\r\n/g,'\n');
 const hash=f=>/\.(html?|css|js|cjs|mjs|json|svg|txt)$/i.test(f)?sha(norm(f)):sha(fs.readFileSync(f));
-const expected='05c4d4d97c590ce26219faa7249e35672b320554a144df30db6e1480d8e7814a';
+const expected='984a1b2731cf5beb6095684cf260af216d4851ab1144b2699cd511a771d5285d';
 function verify(publish){
  const raw=norm(path.join(root,'tools/home-signature.sha256.json'));
  if(sha(raw)!==expected)throw Error('Approved manifest changed');
  const files=JSON.parse(raw);
  for(const [name,digest] of Object.entries(files)){
-  if(name!=='public/index.html'&&!name.startsWith('public/assets/home-signature/'))throw Error('Unexpected protected path');
+  if(name!=='public/index.html'&&name!=='public/agence.html'&&!name.startsWith('public/assets/home-signature/'))throw Error('Unexpected protected path');
   const target=path.join(publish,name.slice(7));
   if(!fs.existsSync(target)||hash(target)!==digest)throw Error('Protected homepage changed: '+name);
  }
